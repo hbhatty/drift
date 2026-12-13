@@ -7,11 +7,19 @@ import {
   Scale,
   Sprout,
   Sun,
+  Trophy,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ExtinctDetailModal } from "./components/ExtinctDetailModal";
 import { SpeciesDetailModal } from "./components/SpeciesDetailModal";
 import { ALL_SPECIES, COMPARISON_PRESETS } from "./data";
-import type { AppView, GameMode, JournalProgress, SpeciesEntry } from "./types";
+import type {
+  AppView,
+  ExtinctSpeciesEntry,
+  GameMode,
+  JournalProgress,
+  SpeciesEntry,
+} from "./types";
 import {
   loadProgress,
   recordDiscovery,
@@ -23,6 +31,7 @@ import { CompareView } from "./views/CompareView";
 import { ExploreView } from "./views/ExploreView";
 import { PartsView } from "./views/PartsView";
 import { PlayView } from "./views/PlayView";
+import { RankingsView } from "./views/RankingsView";
 
 export function App() {
   const [view, setView] = useState<AppView>("explore");
@@ -31,6 +40,9 @@ export function App() {
     return window.localStorage.getItem("wildbranch_theme") !== "light";
   });
   const [selectedSpecies, setSelectedSpecies] = useState<SpeciesEntry | null>(null);
+  const [selectedExtinct, setSelectedExtinct] =
+    useState<ExtinctSpeciesEntry | null>(null);
+  const [rankingsFamilyId, setRankingsFamilyId] = useState<string | null>("bears");
   const [comparedIds, setComparedIds] = useState<string[]>(
     COMPARISON_PRESETS[0].speciesIds
   );
@@ -92,6 +104,11 @@ export function App() {
     setView("parts");
   }
 
+  function handleOpenRankings(familyId?: string | null) {
+    if (familyId) setRankingsFamilyId(familyId);
+    setView("rankings");
+  }
+
   function handleFinishGame(
     mode: GameMode,
     score: number,
@@ -121,6 +138,7 @@ export function App() {
   }> = [
     { id: "explore", label: "Explore", icon: Sprout },
     { id: "parts", label: "Parts Lab", icon: Crosshair },
+    { id: "rankings", label: "Rankings", icon: Trophy },
     { id: "atlas", label: "World Atlas", icon: Globe2 },
     {
       id: "compare",
@@ -226,6 +244,7 @@ export function App() {
             onToggleCompare={handleToggleCompare}
             onCompareBatch={handleCompareBatch}
             onOpenParts={handleOpenParts}
+            onOpenRankings={handleOpenRankings}
             onJumpToPlay={() => setView("play")}
           />
         )}
@@ -235,6 +254,14 @@ export function App() {
             initialFamilyId={partsTarget.familyId}
             initialPartId={partsTarget.partId}
             onSelectSpecies={handleSelectSpecies}
+          />
+        )}
+
+        {view === "rankings" && (
+          <RankingsView
+            initialFamilyId={rankingsFamilyId}
+            onSelectLivingSpecies={handleSelectSpecies}
+            onSelectExtinctSpecies={(ext) => setSelectedExtinct(ext)}
           />
         )}
 
@@ -287,6 +314,17 @@ export function App() {
           setSelectedSpecies(null);
           handleOpenParts(familyId, partId);
         }}
+        onOpenRankings={(familyId) => {
+          setSelectedSpecies(null);
+          handleOpenRankings(familyId);
+        }}
+      />
+
+      {/* Extinct Specimen Detail Modal */}
+      <ExtinctDetailModal
+        extinct={selectedExtinct}
+        onClose={() => setSelectedExtinct(null)}
+        onSelectLivingSpecies={handleSelectSpecies}
       />
     </div>
   );

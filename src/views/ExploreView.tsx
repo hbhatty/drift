@@ -7,6 +7,7 @@ import {
   Search,
   Sparkles,
   Trees,
+  Trophy,
   X,
 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
@@ -29,6 +30,7 @@ interface ExploreViewProps {
   onToggleCompare: (speciesId: string) => void;
   onCompareBatch: (speciesIds: string[]) => void;
   onOpenParts: (familyId: string) => void;
+  onOpenRankings: (familyId?: string) => void;
   onJumpToPlay: () => void;
 }
 
@@ -41,6 +43,7 @@ export function ExploreView({
   onToggleCompare,
   onCompareBatch,
   onOpenParts,
+  onOpenRankings,
   onJumpToPlay,
 }: ExploreViewProps) {
   const [domainFilter, setDomainFilter] = useState<"all" | Domain>("all");
@@ -168,6 +171,14 @@ export function ExploreView({
               >
                 <PawPrint className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
                 Explore Foxes
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenRankings("bears")}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-muted)]"
+              >
+                <Trophy className="h-3.5 w-3.5 text-amber-400" />
+                Power Rankings (Living + Extinct)
               </button>
               <button
                 type="button"
@@ -403,6 +414,14 @@ export function ExploreView({
                 >
                   <Crosshair className="h-3.5 w-3.5" />
                   Click {activeFamily.domain === "tree" ? "Tree Parts" : "Body Parts"} &amp; Evolution
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenRankings(activeFamily.id)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"
+                >
+                  <Trophy className="h-3.5 w-3.5 text-amber-400" />
+                  Power Rankings
                 </button>
                 <button
                   type="button"

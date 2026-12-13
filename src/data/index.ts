@@ -2,6 +2,7 @@ import type { FamilyGroup, MediaCredit, SpeciesEntry } from "../types";
 import { ALL_ANATOMY, ANATOMY_BY_FAMILY_ID } from "./anatomy";
 import { ANIMAL_SPECIES } from "./animals";
 import { BIOMES, CONSERVATION_LABELS, COUNTRIES } from "./countries";
+import { EXTINCT_SPECIES } from "./extinct";
 import { FAMILIES } from "./families";
 import mediaManifestJson from "./media-manifest.json";
 import { COMPARISON_PRESETS } from "./presets";
@@ -43,6 +44,7 @@ export {
   COMPARISON_PRESETS,
   CONSERVATION_LABELS,
   COUNTRIES,
+  EXTINCT_SPECIES,
   FAMILIES,
   TREE_SPECIES,
 };

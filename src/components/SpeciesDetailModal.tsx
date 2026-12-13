@@ -6,6 +6,7 @@ import {
   Scale,
   Sparkles,
   Trees,
+  Trophy,
   X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -20,6 +21,7 @@ import {
 } from "../data";
 import type { SpeciesEntry } from "../types";
 import { formatCoordinates } from "../utils/geo";
+import { evaluateLivingPower } from "../utils/powerRanking";
 import {
   AdaptationMeters,
   LeafShapeGlyph,
@@ -35,6 +37,7 @@ interface SpeciesDetailModalProps {
   onToggleCompare: (speciesId: string) => void;
   onOpenCountryInAtlas: (isoNumeric: string) => void;
   onOpenParts?: (familyId: string, partId?: string | null) => void;
+  onOpenRankings?: (familyId: string) => void;
 }
 
 type SeasonKey = "spring" | "summer" | "autumn" | "winter";
@@ -47,6 +50,7 @@ export function SpeciesDetailModal({
   onToggleCompare,
   onOpenCountryInAtlas,
   onOpenParts,
+  onOpenRankings,
 }: SpeciesDetailModalProps) {
   const [season, setSeason] = useState<SeasonKey>("autumn");
   const [selectedPartId, setSelectedPartId] = useState<string>("");
@@ -71,6 +75,7 @@ export function SpeciesDetailModal({
   const biome = BIOMES[species.biome];
   const conservation = CONSERVATION_LABELS[species.conservationStatus];
   const isTree = species.domain === "tree";
+  const power = evaluateLivingPower(species);
 
   // Other species native to the same primary country (especially opposite domain!)
   const countryNeighbors = ALL_SPECIES.filter(
@@ -165,6 +170,18 @@ export function SpeciesDetailModal({
             </div>
 
             <div className="flex items-center gap-2">
+              {onOpenRankings && (
+                <button
+                  type="button"
+                  onClick={() => onOpenRankings(species.familyId)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/70 px-3 py-2 text-xs font-bold text-white backdrop-blur-sm hover:bg-black/90"
+                  title="Open Power Rankings for this lineage"
+                >
+                  <Trophy className="h-3.5 w-3.5 text-amber-400" />
+                  <span className="font-mono-data">{power.tier}</span>
+                  <span className="font-mono-data text-zinc-300">· {power.overall}</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => onToggleCompare(species.id)}

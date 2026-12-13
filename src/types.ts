@@ -129,7 +129,52 @@ export interface ComparisonPreset {
   speciesIds: string[];
 }
 
-export type AppView = "explore" | "parts" | "atlas" | "compare" | "play";
+export type AppView = "explore" | "parts" | "rankings" | "atlas" | "compare" | "play";
+
+export type PowerTier = "S+" | "S" | "A" | "B" | "C";
+
+export interface PowerBreakdown {
+  overall: number; // 0-100
+  tier: PowerTier;
+  statLabels: [string, string, string, string];
+  stats: [number, number, number, number]; // each 0-100
+  signatureEdge: string;
+}
+
+export interface ExtinctSpeciesEntry {
+  id: string;
+  name: string;
+  scientificName: string;
+  domain: Domain;
+  familyId: string;
+  eraLabel: string;         // e.g. "Pleistocene · Extinct ~11,500 yrs ago"
+  epoch: string;            // e.g. "Pleistocene" | "Eocene" | "Early Cretaceous"
+  regionLabel: string;      // e.g. "North America (Canada & USA)"
+  sizeHeadline: string;     // e.g. "900 kg · 3.4 m standing"
+  whyItDominated: string;
+  whyItVanished: string;
+  closestLivingId: string;
+  powerStats: [number, number, number, number]; // aligned with domain statLabels
+  signatureEdge: string;
+  wikiTitle: string;
+}
+
+export interface RankedSpeciesCard {
+  id: string;
+  name: string;
+  scientificName: string;
+  domain: Domain;
+  familyId: string;
+  isExtinct: boolean;
+  eraBadge: string;
+  locationLabel: string;
+  sizeLabel: string;
+  imagePath: string | null;
+  imageObjectPosition?: string;
+  power: PowerBreakdown;
+  livingSpecies?: SpeciesEntry;
+  extinctSpecies?: ExtinctSpeciesEntry;
+}
 
 export interface PartVariationNote {
   speciesId: string;

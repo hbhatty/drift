@@ -1,0 +1,80 @@
+{
+  "ext-patagonian-giant-fox": {
+    "imagePath": "/images/extinct/ext-patagonian-giant-fox.jpg",
+    "author": "Juandertal",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dusicyon_avus_Wikipedia_Juandertal.jpg"
+  },
+  "ext-short-faced-bear": {
+    "imagePath": "/images/extinct/ext-short-faced-bear.jpg",
+    "author": "Jonathan Chen",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arctodus_simus_Page.jpg"
+  },
+  "ext-cave-bear": {
+    "imagePath": "/images/extinct/ext-cave-bear.jpg",
+    "author": "Ra'ike (see also: de:Benutzer:Ra'ike)",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Teufelsh%C3%B6hle-H%C3%B6hlenb%C3%A4r-Dreiviertelprofil.jpg"
+  },
+  "ext-american-lion": {
+    "imagePath": "/images/extinct/ext-american-lion.jpg",
+    "author": "Jonathan Chen",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panthera_leo_atrox_Page.jpg"
+  },
+  "ext-smilodon": {
+    "imagePath": "/images/extinct/ext-smilodon.jpg",
+    "author": "JJonahJackalope",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Smilodon_populator_fossil,_Tellus_Science_Museum_1.jpg"
+  },
+  "ext-bahamian-giant-barn-owl": {
+    "imagePath": "/images/extinct/ext-bahamian-giant-barn-owl.jpg",
+    "author": "Apokryltaros at English Wikipedia",
+    "license": "CC BY 2.5",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tyto_pollens.jpg"
+  },
+  "ext-irish-elk": {
+    "imagePath": "/images/extinct/ext-irish-elk.jpg",
+    "author": "Franco Atirador",
+    "license": "CC BY-SA 2.5",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Irish_Elk_Side_(white_background).jpg"
+  },
+  "ext-stag-moose": {
+    "imagePath": "/images/extinct/ext-stag-moose.jpg",
+    "author": "Wikimedia Commons contributor",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cervalces_scotti_-_MUSE.JPG"
+  },
+  "ext-kumimanu": {
+    "imagePath": "/images/extinct/ext-kumimanu.jpg",
+    "author": "Nobu Tamura email:nobu.tamura@yahoo.com https://spinops.blogspot.com/",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kumimanu_NT.jpg"
+  },
+  "ext-acer-chaneyi": {
+    "imagePath": "/images/extinct/ext-acer-chaneyi.jpg",
+    "author": "Fred Cochard",
+    "license": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acer_chaneyi_USNM_P38656_v3.tif"
+  },
+  "ext-pinus-yorkshirensis": {
+    "imagePath": "/images/extinct/ext-pinus-yorkshirensis.jpg",
+    "author": "Harold9595959",
+    "license": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pinus_yorkshirensis_holotype.jpg"
+  },
+  "ext-bombacoxylon": {
+    "imagePath": "/images/extinct/ext-bombacoxylon.jpg",
+    "author": "Amanda Grobe",
+    "license": "CC BY-SA 2.5",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ceiba_pentandra_cortex_hg.jpg"
+  },
+  "ext-prunus-cathybrownae": {
+    "imagePath": "/images/extinct/ext-prunus-cathybrownae.jpg",
+    "author": "Kevmin",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prunus_cathybrownae_holotype_SR_96-11-47A_img1.jpg"
+  }
+}
