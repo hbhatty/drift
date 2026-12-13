@@ -1,0 +1,143 @@
+export type Domain = "animal" | "tree";
+
+export type Biome =
+  | "arctic-tundra"
+  | "boreal-taiga"
+  | "temperate-forest"
+  | "tropical-rainforest"
+  | "desert-arid"
+  | "savanna-grassland"
+  | "alpine-montane"
+  | "mediterranean"
+  | "coastal-island";
+
+export type CanopyShape =
+  | "dome"
+  | "umbrella"
+  | "weeping"
+  | "bottle"
+  | "columnar"
+  | "sculpted-bonsai"
+  | "gnarled-ancient"
+  | "vase-spreading";
+
+export type LeafShape =
+  | "palmate-maple"
+  | "lobed-oak"
+  | "needle-cluster"
+  | "lanceolate-gum"
+  | "compound-baobab"
+  | "serrated-blossom"
+  | "spiny-evergreen";
+
+export type SilhouetteGroup = "fox" | "bear" | "cat" | "owl" | "deer" | "penguin";
+
+export type ConservationStatus = "LC" | "NT" | "VU" | "EN" | "CR";
+
+export interface CountryInfo {
+  isoNumeric: string;
+  code: string;
+  name: string;
+  flag: string;
+  region: string;
+  center: [number, number]; // [lng, lat]
+}
+
+export interface MediaCredit {
+  imagePath: string;
+  sourceTitle: string;
+  sourceUrl: string;
+  author: string;
+  license: string;
+  width?: number;
+  height?: number;
+  objectPosition?: string;
+}
+
+export interface AdaptationScores {
+  cold: number;
+  heat: number;
+  altitudeOrWind: number;
+  droughtOrScarcity: number;
+}
+
+export interface TreeVisuals {
+  canopyShape: CanopyShape;
+  leafShape: LeafShape;
+  foliageType: "deciduous" | "evergreen" | "semi-evergreen";
+  maxHeightMeters: number;
+  typicalHeightMeters: number;
+  maxAgeYears: number;
+  barkDescription: string;
+  barkColors: [string, string, string];
+  seasonalPalette: {
+    spring: string;
+    summer: string;
+    autumn: string;
+    winter: string;
+  };
+  leafDetail: string;
+}
+
+export interface AnimalVisuals {
+  silhouetteGroup: SilhouetteGroup;
+  bodyLengthCm: number;
+  heightCm: number;
+  weightKg: number;
+  lifespanYears: number;
+  coatColors: [string, string, string];
+  distinctiveFeature: string;
+  diet: string;
+}
+
+export interface SpeciesEntry {
+  id: string;
+  name: string;
+  scientificName: string;
+  domain: Domain;
+  familyId: string;
+  primaryCountry: string;
+  nativeCountries: string[];
+  coordinates: [number, number]; // [lng, lat]
+  biome: Biome;
+  conservationStatus: ConservationStatus;
+  variationTagline: string;
+  whyItDiverged: string;
+  visualClues: [string, string, string];
+  funFact: string;
+  adaptations: AdaptationScores;
+  treeVisuals?: TreeVisuals;
+  animalVisuals?: AnimalVisuals;
+  wikiTitle: string;
+  imageObjectPosition?: string;
+}
+
+export interface FamilyGroup {
+  id: string;
+  name: string;
+  scientificGroup: string;
+  domain: Domain;
+  tagline: string;
+  evolutionaryStory: string;
+  accentColor: string;
+}
+
+export interface ComparisonPreset {
+  id: string;
+  title: string;
+  subtitle: string;
+  speciesIds: string[];
+}
+
+export type AppView = "explore" | "atlas" | "compare" | "play";
+
+export type GameMode = "where-in-world" | "variation-showdown" | "biome-detective";
+
+export interface JournalProgress {
+  discoveredIds: string[];
+  bestScores: Record<GameMode, number>;
+  gamesPlayed: number;
+  totalCorrect: number;
+  totalAnswered: number;
+  bestStreak: number;
+}

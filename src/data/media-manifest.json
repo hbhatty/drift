@@ -1,0 +1,569 @@
+{
+  "fennec-fox": {
+    "imagePath": "/images/species/fennec-fox.jpg",
+    "sourceTitle": "Fennec_fox",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fennec_Fox_Vulpes_zerda.jpg",
+    "author": "Drew Avery",
+    "license": "CC BY 2.0",
+    "width": 960,
+    "height": 744
+  },
+  "arctic-fox": {
+    "imagePath": "/images/species/arctic-fox.jpg",
+    "sourceTitle": "Arctic_fox",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland_(cropped_3).jpg",
+    "author": "Jonatan Pie (unsplash.com/@r3dmax)",
+    "license": "CC0",
+    "width": 960,
+    "height": 1187
+  },
+  "red-fox": {
+    "imagePath": "/images/species/red-fox.jpg",
+    "sourceTitle": "Red_fox",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_(4%C3%973).jpg",
+    "author": "ClaudiaTen",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 720
+  },
+  "tibetan-sand-fox": {
+    "imagePath": "/images/species/tibetan-sand-fox.jpg",
+    "sourceTitle": "Tibetan_fox",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vulpes_ferrilata.jpg",
+    "author": "James Eaton",
+    "license": "CC0",
+    "width": 551,
+    "height": 450
+  },
+  "bat-eared-fox": {
+    "imagePath": "/images/species/bat-eared-fox.jpg",
+    "sourceTitle": "Bat-eared_fox",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Otocyon_megalotis_-_Etosha_2014.jpg",
+    "author": "Yathin S Krishnappa",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 640
+  },
+  "island-fox": {
+    "imagePath": "/images/species/island-fox.jpg",
+    "sourceTitle": "Island_fox",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Urocyon_littoralis_(Island_fox)_FWS_001.jpg",
+    "author": "Pacific Southwest Region USFWS from Sacramento, US",
+    "license": "CC BY 2.0",
+    "width": 960,
+    "height": 639
+  },
+  "polar-bear": {
+    "imagePath": "/images/species/polar-bear.jpg",
+    "sourceTitle": "Polar_bear",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Polar_Bear_-_Alaska_(cropped).jpg",
+    "author": "Alan Wilson",
+    "license": "CC BY-SA 3.0",
+    "width": 563,
+    "height": 565
+  },
+  "giant-panda": {
+    "imagePath": "/images/species/giant-panda.jpg",
+    "sourceTitle": "Giant_panda",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG",
+    "author": "J. Patrick Fischer",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 640
+  },
+  "sun-bear": {
+    "imagePath": "/images/species/sun-bear.jpg",
+    "sourceTitle": "Sun_bear",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sun-bear.jpg",
+    "author": "Rushenb",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 640
+  },
+  "spectacled-bear": {
+    "imagePath": "/images/species/spectacled-bear.jpg",
+    "sourceTitle": "Spectacled_bear",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tremarctos_ornatus_in_Jardim_Zool%C3%B3gico_de_Curitiba.jpg",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "license": "CC0",
+    "width": 960,
+    "height": 813
+  },
+  "grizzly-bear": {
+    "imagePath": "/images/species/grizzly-bear.jpg",
+    "sourceTitle": "Grizzly_bear",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:GrizzlyBearJeanBeaufort.jpg",
+    "author": "Jean Beaufort",
+    "license": "CC0",
+    "width": 960,
+    "height": 691
+  },
+  "sloth-bear": {
+    "imagePath": "/images/species/sloth-bear.jpg",
+    "sourceTitle": "Sloth_bear",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sloth_Bear_Washington_DC.JPG",
+    "author": "Asiir",
+    "license": "Public domain",
+    "width": 960,
+    "height": 710
+  },
+  "snow-leopard": {
+    "imagePath": "/images/species/snow-leopard.jpg",
+    "sourceTitle": "Snow_leopard",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Irbis4.JPG",
+    "author": "Irbis1983",
+    "license": "Public domain",
+    "width": 960,
+    "height": 720
+  },
+  "jaguar": {
+    "imagePath": "/images/species/jaguar.jpg",
+    "sourceTitle": "Jaguar",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standing_jaguar.jpg",
+    "author": "USFWS",
+    "license": "Public domain",
+    "width": 727,
+    "height": 501
+  },
+  "bengal-tiger": {
+    "imagePath": "/images/species/bengal-tiger.jpg",
+    "sourceTitle": "Bengal_tiger",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg",
+    "author": "Tisha Mukherjee",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 640
+  },
+  "african-lion": {
+    "imagePath": "/images/species/african-lion.jpg",
+    "sourceTitle": "Lion",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 640
+  },
+  "eurasian-lynx": {
+    "imagePath": "/images/species/eurasian-lynx.jpg",
+    "sourceTitle": "Eurasian_lynx",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lynx_Nationalpark_Bayerischer_Wald_01.jpg",
+    "author": "Aconcagua (talk)",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 643
+  },
+  "clouded-leopard": {
+    "imagePath": "/images/species/clouded-leopard.jpg",
+    "sourceTitle": "Clouded_leopard",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Neofelis_nebulosa,_Clouded_leopard.jpg",
+    "author": "Rushenb",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 640
+  },
+  "snowy-owl": {
+    "imagePath": "/images/species/snowy-owl.jpg",
+    "sourceTitle": "Snowy_owl",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SnowyOwlAmericanBlackDuck.jpg",
+    "author": "Chuck Homler d/b/a Focus On Wildlife",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 640
+  },
+  "eurasian-eagle-owl": {
+    "imagePath": "/images/species/eurasian-eagle-owl.jpg",
+    "sourceTitle": "Eurasian_eagle-owl",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bubo_bubo_3_(Martin_Mecnarowski).jpg",
+    "author": "Martin Mecnarowski (http://www.photomecan.eu/)",
+    "license": "CC BY-SA 3.0",
+    "width": 850,
+    "height": 607
+  },
+  "barn-owl": {
+    "imagePath": "/images/species/barn-owl.jpg",
+    "sourceTitle": "Barn_owl",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:American_Barn_Owl_(Tyto_furcata_guatemalae),_Orange_Walk.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 1440
+  },
+  "blakistons-fish-owl": {
+    "imagePath": "/images/species/blakistons-fish-owl.jpg",
+    "sourceTitle": "Blakiston's_fish_owl",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bubo_blakistoni.jpg",
+    "author": "Tokumi",
+    "license": "Public domain",
+    "width": 960,
+    "height": 1280
+  },
+  "burrowing-owl": {
+    "imagePath": "/images/species/burrowing-owl.jpg",
+    "sourceTitle": "Burrowing_owl",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Southern_burrowing_owl_(Athene_cunicularia_cunicularia)_Colonia.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 640
+  },
+  "spectacled-owl": {
+    "imagePath": "/images/species/spectacled-owl.jpg",
+    "sourceTitle": "Spectacled_owl",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pulsatrix_perspicillata_chapmani_(Costa_Rica).jpg",
+    "author": "Hans Hillewaert",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 1280
+  },
+  "moose": {
+    "imagePath": "/images/species/moose.jpg",
+    "sourceTitle": "Moose",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alaska_moose.jpg",
+    "author": "Paxson Woelber",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 640
+  },
+  "reindeer": {
+    "imagePath": "/images/species/reindeer.jpg",
+    "sourceTitle": "Reindeer",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reinbukken_p%C3%A5_frisk_gr%C3%B8nt_beite._-_panoramio.jpg",
+    "author": "Are G Nilsen",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 650
+  },
+  "sika-deer": {
+    "imagePath": "/images/species/sika-deer.jpg",
+    "sourceTitle": "Sika_deer",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cervus_nippon_002.jpg",
+    "author": "Lilly M",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 643
+  },
+  "chital": {
+    "imagePath": "/images/species/chital.jpg",
+    "sourceTitle": "Chital",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:066_Chital_in_Ranthambore_National_Park_Photo_by_Giles_Laurent.jpg",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 1200
+  },
+  "southern-pudu": {
+    "imagePath": "/images/species/southern-pudu.jpg",
+    "sourceTitle": "Southern_pudu",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Southern_pudu_(Pudu_puda)_male_Chiloe.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 640
+  },
+  "red-deer": {
+    "imagePath": "/images/species/red-deer.jpg",
+    "sourceTitle": "Red_deer",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cervus_elaphus_Luc_Viatour_6.jpg",
+    "author": "Lviatour",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 640
+  },
+  "emperor-penguin": {
+    "imagePath": "/images/species/emperor-penguin.jpg",
+    "sourceTitle": "Emperor_penguin",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg",
+    "author": "Ian Duffy from UK",
+    "license": "CC BY 2.0",
+    "width": 872,
+    "height": 1400
+  },
+  "galapagos-penguin": {
+    "imagePath": "/images/species/galapagos-penguin.jpg",
+    "sourceTitle": "Galapagos_penguin",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spheniscus_mendiculus_450655596.jpg",
+    "author": "Ingvild Riska",
+    "license": "CC BY 4.0",
+    "width": 960,
+    "height": 1280
+  },
+  "african-penguin": {
+    "imagePath": "/images/species/african-penguin.jpg",
+    "sourceTitle": "African_penguin",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wikimania_2018,_Cape_Town_(_1050602),_crop.jpg",
+    "author": "Matti Blume",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 1137
+  },
+  "little-penguin": {
+    "imagePath": "/images/species/little-penguin.jpg",
+    "sourceTitle": "Little_penguin",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eudyptula_minor_Bruny_1.jpg",
+    "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 1065
+  },
+  "sugar-maple": {
+    "imagePath": "/images/species/sugar-maple.jpg",
+    "sourceTitle": "Acer_saccharum",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acer_saccharum_1-jgreenlee_(5098070608).jpg",
+    "author": "Superior National Forest",
+    "license": "CC BY 2.0",
+    "width": 960,
+    "height": 720
+  },
+  "japanese-maple": {
+    "imagePath": "/images/species/japanese-maple.jpg",
+    "sourceTitle": "Acer_palmatum",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acer_palmatum0.jpg",
+    "author": "Kurt Stüber [1]",
+    "license": "CC BY-SA 3.0",
+    "width": 640,
+    "height": 480
+  },
+  "paperbark-maple": {
+    "imagePath": "/images/species/paperbark-maple.jpg",
+    "sourceTitle": "Acer_griseum",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acer_griseum_Morton_836-58-7.jpg",
+    "author": "Bruce Marlin",
+    "license": "CC BY-SA 2.5",
+    "width": 960,
+    "height": 1280
+  },
+  "bigleaf-maple": {
+    "imagePath": "/images/species/bigleaf-maple.jpg",
+    "sourceTitle": "Acer_macrophyllum",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acer_macrophyllum_1199.jpg",
+    "author": "Angilbas at English Wikipedia",
+    "license": "Public domain",
+    "width": 960,
+    "height": 878
+  },
+  "sycamore-maple": {
+    "imagePath": "/images/species/sycamore-maple.jpg",
+    "sourceTitle": "Acer_pseudoplatanus",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acer_pseudoplatanus_005.jpg",
+    "author": "Willow",
+    "license": "CC BY 2.5",
+    "width": 960,
+    "height": 720
+  },
+  "english-oak": {
+    "imagePath": "/images/species/english-oak.jpg",
+    "sourceTitle": "Quercus_robur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quercus_robur.jpg",
+    "author": "Wikimedia Commons contributor",
+    "license": "CC BY-SA 3.0",
+    "width": 701,
+    "height": 948
+  },
+  "southern-live-oak": {
+    "imagePath": "/images/species/southern-live-oak.jpg",
+    "sourceTitle": "Quercus_virginiana",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FL_Volusia_Oak03.jpg",
+    "author": "Ebyabe",
+    "license": "CC BY 2.5",
+    "width": 960,
+    "height": 578
+  },
+  "cork-oak": {
+    "imagePath": "/images/species/cork-oak.jpg",
+    "sourceTitle": "Quercus_suber",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cork_oak_(28864190188).jpg",
+    "author": "Kent Wang from London, United Kingdom",
+    "license": "CC BY-SA 2.0",
+    "width": 960,
+    "height": 640
+  },
+  "holm-oak": {
+    "imagePath": "/images/species/holm-oak.jpg",
+    "sourceTitle": "Quercus_ilex",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quercus_ilex_JPG1.jpg",
+    "author": "Jean-Pol GRANDMONT",
+    "license": "CC BY 3.0",
+    "width": 960,
+    "height": 639
+  },
+  "konara-oak": {
+    "imagePath": "/images/species/konara-oak.jpg",
+    "sourceTitle": "Quercus_serrata",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quercus_serrata3.jpg",
+    "author": "KENPEI",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 713
+  },
+  "bristlecone-pine": {
+    "imagePath": "/images/species/bristlecone-pine.jpg",
+    "sourceTitle": "Pinus_longaeva",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Big_bristlecone_pine_Pinus_longaeva.jpg",
+    "author": "Dcrjsr",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 1197
+  },
+  "italian-stone-pine": {
+    "imagePath": "/images/species/italian-stone-pine.jpg",
+    "sourceTitle": "Stone_pine",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pinus_pinea_Wellington_Botanic_Gardens.jpg",
+    "author": "Karora",
+    "license": "Public domain",
+    "width": 960,
+    "height": 643
+  },
+  "japanese-black-pine": {
+    "imagePath": "/images/species/japanese-black-pine.jpg",
+    "sourceTitle": "Pinus_thunbergii",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pinus_thunbergii_Izu_Oshima.jpg",
+    "author": "Nikita from Russian Federation",
+    "license": "CC BY 2.0",
+    "width": 960,
+    "height": 640
+  },
+  "scots-pine": {
+    "imagePath": "/images/species/scots-pine.jpg",
+    "sourceTitle": "Scots_pine",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skuleskogen_pine.jpg",
+    "author": "Mickaël Delcey (Silverkey)",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 1440
+  },
+  "eastern-white-pine": {
+    "imagePath": "/images/species/eastern-white-pine.jpg",
+    "sourceTitle": "Pinus_strobus",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pinus_strobus_trees.jpg",
+    "author": "US FWS",
+    "license": "Public domain",
+    "width": 680,
+    "height": 794
+  },
+  "rainbow-eucalyptus": {
+    "imagePath": "/images/species/rainbow-eucalyptus.jpg",
+    "sourceTitle": "Eucalyptus_deglupta",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:EucalyptusDeglupta_TallTree.jpg",
+    "author": "Bruceanthro",
+    "license": "CC0",
+    "width": 960,
+    "height": 1280
+  },
+  "mountain-ash": {
+    "imagePath": "/images/species/mountain-ash.jpg",
+    "sourceTitle": "Eucalyptus_regnans",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MountainAshWithCars.jpg",
+    "author": "Bob Beale",
+    "license": "Public domain",
+    "width": 960,
+    "height": 1280
+  },
+  "snow-gum": {
+    "imagePath": "/images/species/snow-gum.jpg",
+    "sourceTitle": "Eucalyptus_pauciflora",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snow_Gum.jpg",
+    "author": "Toby Hudson",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 644
+  },
+  "silver-dollar-gum": {
+    "imagePath": "/images/species/silver-dollar-gum.jpg",
+    "sourceTitle": "Eucalyptus_cinerea",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eucalyptus_cinerea_habit.jpg",
+    "author": "ruthkerruish",
+    "license": "CC BY 3.0 au",
+    "width": 800,
+    "height": 1083
+  },
+  "river-red-gum": {
+    "imagePath": "/images/species/river-red-gum.jpg",
+    "sourceTitle": "Eucalyptus_camaldulensis",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:700_yr_red_river_gum02.jpg",
+    "author": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Tamron 28-75mm f/2.8",
+    "license": "GFDL 1.2",
+    "width": 960,
+    "height": 1368
+  },
+  "grandidiers-baobab": {
+    "imagePath": "/images/species/grandidiers-baobab.jpg",
+    "sourceTitle": "Adansonia_grandidieri",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adansonia_grandidieri04.jpg",
+    "author": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 1280
+  },
+  "african-baobab": {
+    "imagePath": "/images/species/african-baobab.jpg",
+    "sourceTitle": "Adansonia_digitata",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baobab_and_elephant,_Tanzania.jpg",
+    "author": "Ferdinand Reus from Arnhem, Holland",
+    "license": "CC BY-SA 2.0",
+    "width": 960,
+    "height": 640
+  },
+  "fony-baobab": {
+    "imagePath": "/images/species/fony-baobab.jpg",
+    "sourceTitle": "Adansonia_rubrostipa",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adansonia_rubrostipa_-_amantedarmanin_-_756352574.jpeg",
+    "author": "amantedarmanin",
+    "license": "CC BY 4.0",
+    "width": 960,
+    "height": 720
+  },
+  "australian-boab": {
+    "imagePath": "/images/species/australian-boab.jpg",
+    "sourceTitle": "Adansonia_gregorii",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Derby_boab,_Western_Australia.jpg",
+    "author": "Nachoman-au",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 720
+  },
+  "yoshino-cherry": {
+    "imagePath": "/images/species/yoshino-cherry.jpg",
+    "sourceTitle": "Prunus_×_yedoensis",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020-04-07_Prunus_%C3%97_yedoensis_Tambasasayama,Hyogo(%E4%B8%B9%E6%B3%A2%E7%AF%A0%E5%B1%B1%E5%B8%82%E7%AF%A0%E5%B1%B1%E5%B7%9D%E3%81%AE%E3%82%BD%E3%83%A1%E3%82%A4%E3%83%A8%E3%82%B7%E3%83%8E)DSCF2986%E2%98%86%E5%BD%A1.jpg",
+    "author": "松岡明芳",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 640
+  },
+  "weeping-higan-cherry": {
+    "imagePath": "/images/species/weeping-higan-cherry.jpg",
+    "sourceTitle": "Prunus_subhirtella",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Omoigawa,_%E5%B0%8F%E5%B1%B1%E7%B7%8F%E5%90%88%E5%85%AC%E5%9C%92.jpg",
+    "author": "SLIMHANNYA",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 638
+  },
+  "himalayan-wild-cherry": {
+    "imagePath": "/images/species/himalayan-wild-cherry.jpg",
+    "sourceTitle": "Prunus_cerasoides",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wild_Himalaya_Cherry%27s_blooming_at_Doi_suthep-pui_national_park.jpg",
+    "author": "Patcharapapats",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 640
+  },
+  "black-cherry": {
+    "imagePath": "/images/species/black-cherry.jpg",
+    "sourceTitle": "Prunus_serotina",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amerikaanse_vogelkers_Prunus_serotina_closeup.jpg",
+    "author": "Wikimedia Commons contributor",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 1179
+  },
+  "kwanzan-cherry": {
+    "imagePath": "/images/species/kwanzan-cherry.jpg",
+    "sourceTitle": "Prunus_'Kanzan'",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cerisier_du_Japon_Prunus_serrulata.jpg",
+    "author": "Myrabella",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 656
+  }
+}

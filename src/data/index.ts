@@ -1,0 +1,45 @@
+import type { FamilyGroup, MediaCredit, SpeciesEntry } from "../types";
+import { ANIMAL_SPECIES } from "./animals";
+import { BIOMES, CONSERVATION_LABELS, COUNTRIES } from "./countries";
+import { FAMILIES } from "./families";
+import mediaManifestJson from "./media-manifest.json";
+import { COMPARISON_PRESETS } from "./presets";
+import { TREE_SPECIES } from "./trees";
+
+export const MEDIA_MANIFEST = mediaManifestJson as Record<string, MediaCredit>;
+
+export const ALL_SPECIES: SpeciesEntry[] = [...ANIMAL_SPECIES, ...TREE_SPECIES];
+
+export const SPECIES_BY_ID: Record<string, SpeciesEntry> = Object.fromEntries(
+  ALL_SPECIES.map((s) => [s.id, s])
+);
+
+export const FAMILIES_BY_ID: Record<string, FamilyGroup> = Object.fromEntries(
+  FAMILIES.map((f) => [f.id, f])
+);
+
+export function getMediaForSpecies(speciesId: string): MediaCredit {
+  return (
+    MEDIA_MANIFEST[speciesId] ?? {
+      imagePath: `/images/species/${speciesId}.jpg`,
+      sourceTitle: speciesId,
+      sourceUrl: "https://commons.wikimedia.org",
+      author: "Wikimedia Commons",
+      license: "CC",
+    }
+  );
+}
+
+export function getSpeciesByFamily(familyId: string): SpeciesEntry[] {
+  return ALL_SPECIES.filter((s) => s.familyId === familyId);
+}
+
+export {
+  ANIMAL_SPECIES,
+  BIOMES,
+  COMPARISON_PRESETS,
+  CONSERVATION_LABELS,
+  COUNTRIES,
+  FAMILIES,
+  TREE_SPECIES,
+};

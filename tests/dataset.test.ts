@@ -1,0 +1,96 @@
+import { existsSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import worldAtlasRaw from "world-atlas/countries-110m.json";
+import {
+  ALL_SPECIES,
+  ANIMAL_SPECIES,
+  BIOMES,
+  COMPARISON_PRESETS,
+  COUNTRIES,
+  FAMILIES,
+  FAMILIES_BY_ID,
+  MEDIA_MANIFEST,
+  SPECIES_BY_ID,
+  TREE_SPECIES,
+} from "../src/data";
+
+describe("WildBranch dataset integrity", () => {
+  it("contains both rich animal and tree variations across 12 families", () => {
+    expect(FAMILIES.length).toBe(12);
+    expect(ANIMAL_SPECIES.length).toBeGreaterThanOrEqual(30);
+    expect(TREE_SPECIES.length).toBeGreaterThanOrEqual(25);
+    expect(ALL_SPECIES.length).toBe(ANIMAL_SPECIES.length + TREE_SPECIES.length);
+  });
+
+  it("has unique IDs, matching family domains, and valid world-atlas ISO country codes", () => {
+    const atlasIds = new Set(
+      (worldAtlasRaw as any).objects.countries.geometries.map((g: any) =>
+        String(g.id).padStart(3, "0")
+      )
+    );
+    const seenIds = new Set<string>();
+
+    for (const sp of ALL_SPECIES) {
+      expect(seenIds.has(sp.id), `Duplicate species ID: ${sp.id}`).toBe(false);
+      seenIds.add(sp.id);
+
+      const family = FAMILIES_BY_ID[sp.familyId];
+      expect(family, `Missing family ${sp.familyId}`).toBeDefined();
+      expect(family.domain).toBe(sp.domain);
+
+      expect(COUNTRIES[sp.primaryCountry], `Missing primary country ${sp.primaryCountry}`).toBeDefined();
+      expect(sp.nativeCountries).toContain(sp.primaryCountry);
+      expect(BIOMES[sp.biome]).toBeDefined();
+      expect(sp.visualClues).toHaveLength(3);
+
+      for (const iso of sp.nativeCountries) {
+        expect(COUNTRIES[iso], `Unknown country ${iso} on ${sp.id}`).toBeDefined();
+        expect(atlasIds.has(iso), `Country ${iso} missing from world-atlas`).toBe(true);
+      }
+
+      if (sp.domain === "tree") {
+        expect(sp.treeVisuals, `Tree visuals missing on ${sp.id}`).toBeDefined();
+        expect(sp.treeVisuals!.maxHeightMeters).toBeGreaterThan(0);
+        expect(sp.treeVisuals!.maxAgeYears).toBeGreaterThan(0);
+      } else {
+        expect(sp.animalVisuals, `Animal visuals missing on ${sp.id}`).toBeDefined();
+        expect(sp.animalVisuals!.weightKg).toBeGreaterThan(0);
+        expect(sp.animalVisuals!.bodyLengthCm).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("has a verified local image file and attribution credit for every species", () => {
+    for (const sp of ALL_SPECIES) {
+      const credit = MEDIA_MANIFEST[sp.id];
+      expect(credit, `Missing media manifest entry for ${sp.id}`).toBeDefined();
+      expect(credit.author.length).toBeGreaterThan(0);
+      expect(credit.license.length).toBeGreaterThan(0);
+
+      const absPath = path.resolve("public", credit.imagePath.replace(/^\//, ""));
+      expect(existsSync(absPath), `Missing image file ${absPath}`).toBe(true);
+      const size = statSync(absPath).size;
+      expect(size, `Image too small for ${sp.id}`).toBeGreaterThan(10_000);
+
+      // Verify JPEG/PNG/WebP magic bytes
+      const header = readFileSync(absPath).subarray(0, 12);
+      const isJpeg = header[0] === 0xff && header[1] === 0xd8;
+      const isPng = header[0] === 0x89 && header[1] === 0x50;
+      const isWebp =
+        header.subarray(0, 4).toString("ascii") === "RIFF" &&
+        header.subarray(8, 12).toString("ascii") === "WEBP";
+      expect(isJpeg || isPng || isWebp, `Invalid image format for ${sp.id}`).toBe(true);
+    }
+  });
+
+  it("has valid comparison presets", () => {
+    expect(COMPARISON_PRESETS.length).toBeGreaterThanOrEqual(6);
+    for (const preset of COMPARISON_PRESETS) {
+      expect(preset.speciesIds.length).toBeGreaterThanOrEqual(2);
+      for (const id of preset.speciesIds) {
+        expect(SPECIES_BY_ID[id], `Invalid preset species ${id}`).toBeDefined();
+      }
+    }
+  });
+});
