@@ -8,6 +8,7 @@ import {
   ANATOMY_BY_FAMILY_ID,
   ANIMAL_SPECIES,
   BIOMES,
+  CHARACTER_MEDIA_MANIFEST,
   COMPARISON_PRESETS,
   COUNTRIES,
   EVOLUTION_BY_FAMILY_ID,
@@ -137,6 +138,13 @@ describe("WildBranch dataset integrity", () => {
     for (const id of keys) {
       expect(validIds.has(id), `Invalid pop-culture species ID: ${id}`).toBe(true);
       expect(POP_CULTURE_BY_SPECIES[id].length).toBeGreaterThan(0);
+      for (const char of POP_CULTURE_BY_SPECIES[id]) {
+        const imgPath = CHARACTER_MEDIA_MANIFEST[char.id];
+        expect(imgPath, `Missing portrait manifest for character ${char.id}`).toBeDefined();
+        const abs = path.resolve("public", imgPath.replace(/^\//, ""));
+        expect(existsSync(abs), `Missing character portrait file ${abs}`).toBe(true);
+        expect(statSync(abs).size, `Character portrait too small: ${char.id}`).toBeGreaterThan(1500);
+      }
     }
   });
 

@@ -11,7 +11,9 @@ import { EXTINCT_SPECIES } from "./extinct";
 import { FAMILIES } from "./families";
 import mediaManifestJson from "./media-manifest.json";
 import {
+  CHARACTER_MEDIA_MANIFEST,
   POP_CULTURE_BY_SPECIES,
+  getCharacterImagePath,
   getPopCultureForSpecies,
 } from "./popCulture";
 import { COMPARISON_PRESETS } from "./presets";
@@ -50,6 +52,7 @@ export {
   ANATOMY_BY_FAMILY_ID,
   ANIMAL_SPECIES,
   BIOMES,
+  CHARACTER_MEDIA_MANIFEST,
   COMPARISON_PRESETS,
   CONSERVATION_LABELS,
   COUNTRIES,
@@ -59,6 +62,7 @@ export {
   FAMILIES,
   POP_CULTURE_BY_SPECIES,
   TREE_SPECIES,
+  getCharacterImagePath,
   getEvolutionTimeline,
   getPopCultureForSpecies,
 };

@@ -1,5 +1,11 @@
 import { Check, Plus } from "lucide-react";
-import { BIOMES, COUNTRIES, getMediaForSpecies, getPopCultureForSpecies } from "../data";
+import {
+  BIOMES,
+  COUNTRIES,
+  getCharacterImagePath,
+  getMediaForSpecies,
+  getPopCultureForSpecies,
+} from "../data";
 import { getLineageTheme } from "../data/lineageThemes";
 import type { SpeciesEntry } from "../types";
 
@@ -82,9 +88,25 @@ export function SpeciesCard({
         </p>
 
         {cast.length > 0 && (
-          <div className="mt-2 truncate rounded-xl border border-[#1b1826]/20 bg-[#fff7ed] px-2 py-1 text-[11px] font-extrabold text-[#1b1826] dark:bg-[#2a243d] dark:text-white">
-            🎬 {cast[0].character} ({cast[0].work})
-            {cast.length > 1 ? ` +${cast.length - 1}` : ""}
+          <div className="mt-2.5 flex items-center gap-2 rounded-xl border-2 border-[#1b1826]/25 bg-[#fff7ed] px-2 py-1 text-[11px] font-extrabold text-[#1b1826] dark:bg-[#2a243d] dark:text-white">
+            <div className="flex shrink-0 -space-x-1.5">
+              {cast.slice(0, 2).map((c) => {
+                const img = getCharacterImagePath(c.id);
+                return img ? (
+                  <img
+                    key={c.id}
+                    src={img}
+                    alt={c.character}
+                    loading="lazy"
+                    className="h-6 w-6 rounded-full border-[1.5px] border-[#1b1826] bg-white object-cover object-top"
+                  />
+                ) : null;
+              })}
+            </div>
+            <span className="truncate">
+              {cast[0].character} ({cast[0].work})
+              {cast.length > 1 ? ` +${cast.length - 1}` : ""}
+            </span>
           </div>
         )}
 
