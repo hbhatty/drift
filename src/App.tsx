@@ -2,7 +2,7 @@ import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ExtinctDetailModal } from "./components/ExtinctDetailModal";
 import { SpeciesDetailModal } from "./components/SpeciesDetailModal";
-import { COMPARISON_PRESETS } from "./data";
+import { ALL_SPECIES, COMPARISON_PRESETS, EXTINCT_SPECIES, FAMILIES } from "./data";
 import type {
   AppView,
   ExtinctSpeciesEntry,
@@ -253,7 +253,9 @@ export function App() {
       {/* Quiet Editorial Footer */}
       <footer className="mt-16 border-t border-[var(--border-subtle)] py-8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-[var(--text-muted)] sm:px-6">
-          <span>WildBranch — 81 living &amp; extinct species across 12 lineages</span>
+          <span>
+            WildBranch — {ALL_SPECIES.length + EXTINCT_SPECIES.length} living &amp; extinct species across {FAMILIES.length} lineages
+          </span>
           <span>Photos sourced from Wikimedia Commons (credited on each entry)</span>
         </div>
       </footer>

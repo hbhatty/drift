@@ -62,6 +62,76 @@ export const FAMILIES: FamilyGroup[] = [
       "Many assume penguins only live in snow, yet cold ocean currents carried them all the way to the Equator in Ecuador, sandy South African coves, and Australian coastal dunes—shrinking in size as waters warm.",
     accentColor: "#1d4ed8",
   },
+  {
+    id: "wolves",
+    name: "Wolves & Wild Dogs",
+    scientificGroup: "Canidae",
+    domain: "animal",
+    tagline: "Arctic pack titans, stilt-legged South American runners, and painted endurance hunters",
+    evolutionaryStory:
+      "Wild canids conquered every continent except Antarctica by adapting pack tactics, leg length, and coat density—from 70 kg Mackenzie Valley timber wolves to stilt-legged Brazilian Maned Wolves that eat fruit.",
+    accentColor: "#a3613c",
+  },
+  {
+    id: "crocodilians",
+    name: "Crocodilians",
+    scientificGroup: "Crocodilia",
+    domain: "animal",
+    tagline: "Ocean-crossing saltwater titans, needle-snouted river fishers, and armored swamp ambushers",
+    evolutionaryStory:
+      "Survivors from the dinosaur age, crocodilians reshape their snouts and salt glands to fit their waters—broad bone-crushing jaws in Australian estuaries and razor-thin fish forceps in Indian rivers.",
+    accentColor: "#6e7a52",
+  },
+  {
+    id: "sharks",
+    name: "Sharks",
+    scientificGroup: "Selachimorpha",
+    domain: "animal",
+    tagline: "Warm-blooded great whites, 400-year Arctic sleepers, and bus-sized filter feeders",
+    evolutionaryStory:
+      "Older than trees themselves, sharks split into radically different ocean designs—from 360-degree electro-sensing Hammerheads and deep-sea Goblin Sharks to slow-motion Greenland Sharks that outlive empires.",
+    accentColor: "#4b6a7d",
+  },
+  {
+    id: "eagles",
+    name: "Eagles & Raptors",
+    scientificGroup: "Accipitridae",
+    domain: "animal",
+    tagline: "Bear-clawed jungle predators, alpine cliff monarchs, and salmon-snatching sea giants",
+    evolutionaryStory:
+      "Across mountains, rainforests, and coasts, eagles trade wingspan for agility: short broad wings let Harpy Eagles weave through Amazon trunks, while 2.5 m Steller's Sea Eagles soar over frozen Russian coastlines.",
+    accentColor: "#8c653a",
+  },
+  {
+    id: "snakes",
+    name: "Snakes",
+    scientificGroup: "Serpentes",
+    domain: "animal",
+    tagline: "River-dwelling giant constrictors, hooded snake-eaters, and lightning-fast savanna strikers",
+    evolutionaryStory:
+      "With zero limbs, snakes engineered two rival paths to apex dominance—colossal muscular constriction in tropical swamps and hyper-specialized neurotoxic venom across African savannas and Australian deserts.",
+    accentColor: "#7a5e48",
+  },
+  {
+    id: "elephants",
+    name: "Elephants",
+    scientificGroup: "Elephantidae",
+    domain: "animal",
+    tagline: "Savanna earth-shakers, rainforest tuskers, and Borneo's compact island dwarfs",
+    evolutionaryStory:
+      "Ear size, tusk curve, and body mass track heat and forest density directly: giant radar-dish ears cool African savanna giants, while narrow straight tusks let Forest and Borneo Pygmy Elephants thread tight jungle.",
+    accentColor: "#7d7468",
+  },
+  {
+    id: "primates",
+    name: "Apes & Primates",
+    scientificGroup: "Primates",
+    domain: "animal",
+    tagline: "Mountain silverbacks, hot-spring snow monkeys, and canopy-swinging orange giants",
+    evolutionaryStory:
+      "Primates span misty volcanic gorilla peaks, snowy Japanese hot springs, Ethiopian cliff-dwelling grass eaters, and Bornean tree canopies—evolving wildly different hands, jaws, and social structures.",
+    accentColor: "#8f5438",
+  },
 
   // TREE FAMILIES
   {

@@ -106,6 +106,105 @@ function AnatomyPlateSvg({
         </g>
       )}
 
+      {type === "wolf" && (
+        <g stroke={stroke} strokeWidth="1.6" fill={fill} strokeLinejoin="round">
+          <path d="M58 58 L54 34 L70 50 Z" />
+          <path d="M70 52 L74 30 L84 52 Z" />
+          <path d="M28 74 L56 58 L84 54 L92 80 L58 84 Z" />
+          <path d="M84 68 C114 62 148 64 168 78 C174 94 168 116 150 120 L92 118 C78 108 76 86 84 68 Z" />
+          <path d="M166 84 C190 88 206 106 196 130 C186 134 174 122 166 106 Z" />
+          <path d="M92 116 L84 174 M106 116 L104 174 M144 118 L140 174 M158 116 L166 174" strokeWidth="5" strokeLinecap="round" />
+        </g>
+      )}
+
+      {type === "croc" && (
+        <g stroke={stroke} strokeWidth="1.6" fill={fill} strokeLinejoin="round">
+          {/* Long jaws */}
+          <path d="M18 92 L66 80 L84 82 L84 102 L22 102 Z" />
+          {/* Armored torso */}
+          <path d="M82 82 C106 76 136 78 156 88 L156 108 C134 114 104 114 82 104 Z" />
+          {/* Heavy keeled tail */}
+          <path d="M154 88 C182 90 206 96 226 102 C204 110 180 112 154 108 Z" />
+          {/* Short sprawled legs */}
+          <path d="M94 108 L86 130 L76 132 M142 108 L148 130 L160 132" fill="none" strokeWidth="4.5" strokeLinecap="round" />
+          {/* Dorsal scute ridge */}
+          <path d="M86 80 L96 76 L106 79 L116 76 L126 79 L136 77 L146 82 L166 87 L186 92" fill="none" stroke={accent} strokeOpacity="0.55" strokeWidth="1.4" />
+        </g>
+      )}
+
+      {type === "shark" && (
+        <g stroke={stroke} strokeWidth="1.6" fill={fill} strokeLinejoin="round">
+          {/* Torpedo body + crescent tail */}
+          <path d="M22 96 C46 74 96 66 154 82 L192 88 L216 54 L204 94 L214 134 L190 104 L152 110 C102 122 50 118 22 96 Z" />
+          {/* Tall dorsal fin */}
+          <path d="M106 72 L120 32 L138 76 Z" />
+          {/* Pectoral fin */}
+          <path d="M74 110 L96 150 L114 114 Z" />
+          {/* Gill slits */}
+          <path d="M62 90 L60 104 M68 90 L66 104 M74 90 L72 104" fill="none" stroke={accent} strokeOpacity="0.6" strokeWidth="1.4" />
+        </g>
+      )}
+
+      {type === "eagle" && (
+        <g stroke={stroke} strokeWidth="1.6" fill={fill} strokeLinejoin="round">
+          {/* Hooked head & beak */}
+          <circle cx="62" cy="50" r="14" />
+          <path d="M48 48 C38 48 34 54 38 62 L50 56 Z" />
+          {/* Sweeping soaring wings & body */}
+          <path d="M74 52 C110 30 166 28 214 50 C186 78 152 96 118 106 L82 116 C64 102 62 72 74 52 Z" />
+          {/* Tail fan */}
+          <path d="M84 114 L52 148 L88 152 L106 118 Z" />
+          {/* Talons */}
+          <path d="M112 112 L116 164 M126 110 L132 164 M106 164 L124 168 M124 164 L142 168" fill="none" strokeWidth="3.5" strokeLinecap="round" />
+        </g>
+      )}
+
+      {type === "snake" && (
+        <g stroke={stroke} strokeWidth="1.6" fill={fill} strokeLinejoin="round">
+          {/* Coiled sinuous body */}
+          <path
+            d="M62 56 C46 56 46 84 82 88 C134 94 176 80 184 106 C192 132 142 144 96 140 C60 138 56 162 114 166 C158 168 188 162 204 152"
+            fill="none"
+            stroke={stroke}
+            strokeWidth="12"
+            strokeLinecap="round"
+          />
+          {/* Raised striking head */}
+          <ellipse cx="64" cy="48" rx="16" ry="10" fill={fill} />
+          <path d="M48 50 L36 46 M48 50 L36 54" fill="none" stroke={accent} strokeWidth="1.4" />
+        </g>
+      )}
+
+      {type === "elephant" && (
+        <g stroke={stroke} strokeWidth="1.6" fill={fill} strokeLinejoin="round">
+          {/* Dome head + trunk */}
+          <path d="M56 54 C42 62 34 86 32 124 C32 142 38 154 46 150 C44 134 48 112 58 98 L82 96 L80 56 Z" />
+          {/* Tusk */}
+          <path d="M44 100 C28 110 22 118 16 114" fill="none" stroke={accent} strokeWidth="3.5" strokeLinecap="round" />
+          {/* Huge ear */}
+          <path d="M74 58 C96 54 108 72 100 100 C90 112 74 106 72 90 Z" />
+          {/* Colossal body */}
+          <path d="M80 62 C116 50 162 56 186 76 C194 96 190 124 174 130 L82 128 Z" />
+          {/* Pillar legs */}
+          <path d="M88 126 L86 174 L104 174 L106 126 Z M114 126 L112 174 L128 174 L130 126 Z M152 126 L150 174 L166 174 L168 126 Z M172 124 L172 174 L186 174 L186 124 Z" />
+          {/* Tail */}
+          <path d="M188 88 C200 106 202 124 198 140" fill="none" strokeWidth="2.5" strokeLinecap="round" />
+        </g>
+      )}
+
+      {type === "primate" && (
+        <g stroke={stroke} strokeWidth="1.6" fill={fill} strokeLinejoin="round">
+          {/* Skull + sagittal dome */}
+          <circle cx="116" cy="44" r="18" />
+          {/* Broad shoulders & torso */}
+          <path d="M90 66 C104 58 128 58 142 66 L138 128 L94 128 Z" />
+          {/* Long powerful arms */}
+          <path d="M92 70 C74 96 68 134 72 164 M140 70 C162 96 170 134 166 164" fill="none" strokeWidth="9" strokeLinecap="round" />
+          {/* Legs */}
+          <path d="M100 128 L94 174 M132 128 L138 174" fill="none" strokeWidth="10" strokeLinecap="round" />
+        </g>
+      )}
+
       {(type === "maple" || type === "oak" || type === "cherry") && (
         <g stroke={stroke} strokeWidth="1.6" fill={fill} strokeLinejoin="round">
           <path d="M108 176 C112 148 112 122 110 96 L130 96 C128 122 128 148 134 176 Z" />

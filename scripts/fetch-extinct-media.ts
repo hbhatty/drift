@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { EXTINCT_SPECIES } from "../src/data/extinct";
 
@@ -31,6 +31,12 @@ async function sleep(ms: number): Promise<void> {
 
 async function main() {
   mkdirSync(OUT_DIR, { recursive: true });
+  const existing: Record<
+    string,
+    { imagePath: string; author: string; license: string; sourceUrl: string }
+  > = existsSync(MANIFEST_PATH)
+    ? JSON.parse(readFileSync(MANIFEST_PATH, "utf8"))
+    : {};
   const manifest: Record<
     string,
     { imagePath: string; author: string; license: string; sourceUrl: string }
@@ -39,6 +45,10 @@ async function main() {
   for (let i = 0; i < EXTINCT_SPECIES.length; i++) {
     const ext = EXTINCT_SPECIES[i];
     const dest = path.join(OUT_DIR, `${ext.id}.jpg`);
+    if (existing[ext.id] && existsSync(dest) && statSync(dest).size > 4000) {
+      manifest[ext.id] = existing[ext.id];
+      continue;
+    }
     try {
       const pageUrl = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(
         ext.wikiTitle

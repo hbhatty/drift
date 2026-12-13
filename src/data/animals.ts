@@ -1,6 +1,7 @@
 import type { SpeciesEntry } from "../types";
+import { EXTRA_ANIMAL_SPECIES } from "./animalsExtra";
 
-export const ANIMAL_SPECIES: SpeciesEntry[] = [
+const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
   // ======================== FOXES (6) ========================
   {
     id: "fennec-fox",
@@ -1140,4 +1141,9 @@ export const ANIMAL_SPECIES: SpeciesEntry[] = [
     },
     wikiTitle: "Little_penguin",
   },
+];
+
+export const ANIMAL_SPECIES: SpeciesEntry[] = [
+  ...CORE_ANIMAL_SPECIES,
+  ...EXTRA_ANIMAL_SPECIES,
 ];

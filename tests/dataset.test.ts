@@ -18,9 +18,9 @@ import {
 } from "../src/data";
 
 describe("WildBranch dataset integrity", () => {
-  it("contains both rich animal and tree variations across 12 families", () => {
-    expect(FAMILIES.length).toBe(12);
-    expect(ANIMAL_SPECIES.length).toBeGreaterThanOrEqual(30);
+  it("contains rich animal and tree variations across 19 lineages", () => {
+    expect(FAMILIES.length).toBe(19);
+    expect(ANIMAL_SPECIES.length).toBeGreaterThanOrEqual(70);
     expect(TREE_SPECIES.length).toBeGreaterThanOrEqual(25);
     expect(ALL_SPECIES.length).toBe(ANIMAL_SPECIES.length + TREE_SPECIES.length);
   });

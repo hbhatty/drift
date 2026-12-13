@@ -53,6 +53,90 @@
     "license": "CC BY-SA 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kumimanu_NT.jpg"
   },
+  "ext-epicyon": {
+    "imagePath": "/images/extinct/ext-epicyon.jpg",
+    "author": "Jonathan Chen",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Epicyon_haydeni_LACM.jpg"
+  },
+  "ext-dire-wolf": {
+    "imagePath": "/images/extinct/ext-dire-wolf.jpg",
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canis_dirus_Sternberg_Museum.jpg"
+  },
+  "ext-purussaurus": {
+    "imagePath": "/images/extinct/ext-purussaurus.jpg",
+    "author": "Tito Aureliano, Aline M. Ghilardi, Edson Guilherme, Jonas P. Souza-Filho, Mauro ",
+    "license": "CC BY 2.5",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Purussaurus_skull.PNG"
+  },
+  "ext-deinosuchus": {
+    "imagePath": "/images/extinct/ext-deinosuchus.jpg",
+    "author": "Source: Jonathan CutrerDerivative: User:MathKnight",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deinosuchus-0251.jpg"
+  },
+  "ext-megalodon": {
+    "imagePath": "/images/extinct/ext-megalodon.jpg",
+    "author": "JJonahJackalope",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Megalodon_jaw,_Tellus_Science_Museum.jpg"
+  },
+  "ext-helicoprion": {
+    "imagePath": "/images/extinct/ext-helicoprion.jpg",
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Helicoprion_tooth_whorl.jpg"
+  },
+  "ext-haasts-eagle": {
+    "imagePath": "/images/extinct/ext-haasts-eagle.jpg",
+    "author": "GordonMakryllos",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canterbury_Museum,_Christchurch_-_Joy_of_Museums_-_Haast%27s_Eagle.jpg"
+  },
+  "ext-argentavis": {
+    "imagePath": "/images/extinct/ext-argentavis.jpg",
+    "author": "Rique",
+    "license": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MEF_Argentavis.jpg"
+  },
+  "ext-titanoboa": {
+    "imagePath": "/images/extinct/ext-titanoboa.jpg",
+    "author": "Gretarsson",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Titanoboa_paratype_precloacal_vertebra_UF-IGM_2_edited_with_scale_bar.jpg"
+  },
+  "ext-vasuki": {
+    "imagePath": "/images/extinct/ext-vasuki.jpg",
+    "author": "D. Datta & S. Bajpai",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vasuki_(precloacal_vertebrae).png"
+  },
+  "ext-palaeoloxodon": {
+    "imagePath": "/images/extinct/ext-palaeoloxodon.jpg",
+    "author": "Royroydeb",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palaeoloxodon_namadicus.JPG"
+  },
+  "ext-woolly-mammoth": {
+    "imagePath": "/images/extinct/ext-woolly-mammoth.jpg",
+    "author": "Lou.gruber",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siegsdorfer_Mammut.jpg"
+  },
+  "ext-gigantopithecus": {
+    "imagePath": "/images/extinct/ext-gigantopithecus.jpg",
+    "author": "Jonathan Chen",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gigantopithecus_UIMNH_(cropped).jpg"
+  },
+  "ext-dinopithecus": {
+    "imagePath": "/images/extinct/ext-dinopithecus.jpg",
+    "author": "Morphosource",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dinopithecus_ingens_cranium_(SK_599),_DNMNH_archive.png"
+  },
   "ext-acer-chaneyi": {
     "imagePath": "/images/extinct/ext-acer-chaneyi.jpg",
     "author": "Fred Cochard",

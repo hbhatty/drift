@@ -30,7 +30,20 @@ export type LeafShape =
   | "serrated-blossom"
   | "spiny-evergreen";
 
-export type SilhouetteGroup = "fox" | "bear" | "cat" | "owl" | "deer" | "penguin";
+export type SilhouetteGroup =
+  | "fox"
+  | "bear"
+  | "cat"
+  | "owl"
+  | "deer"
+  | "penguin"
+  | "wolf"
+  | "croc"
+  | "shark"
+  | "eagle"
+  | "snake"
+  | "elephant"
+  | "primate";
 
 export type ConservationStatus = "LC" | "NT" | "VU" | "EN" | "CR";
 
@@ -201,6 +214,13 @@ export interface FamilyAnatomySpec {
     | "owl"
     | "deer"
     | "penguin"
+    | "wolf"
+    | "croc"
+    | "shark"
+    | "eagle"
+    | "snake"
+    | "elephant"
+    | "primate"
     | "maple"
     | "oak"
     | "pine"

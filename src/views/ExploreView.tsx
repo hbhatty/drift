@@ -114,7 +114,7 @@ export function ExploreView({
             All Living Species &amp; Trees
           </h1>
           <p className="mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
-            63 present-day animal species and regional tree variations across 45 countries. Select a lineage to view its distribution map.
+            {ALL_SPECIES.length} present-day animal species and regional tree variations across {Object.keys(COUNTRIES).length} countries. Select a lineage to view its distribution map.
           </p>
         </div>
 

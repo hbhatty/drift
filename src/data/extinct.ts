@@ -241,6 +241,286 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     wikiTitle: "Palaeeudyptes_klekowskii",
   },
 
+  // ======================== WOLVES & WILD DOGS ========================
+  {
+    id: "ext-epicyon",
+    name: "Giant Bone-Crushing Dog",
+    scientificName: "Epicyon haydeni",
+    domain: "animal",
+    familyId: "wolves",
+    eraLabel: "Miocene · ~15–5 million years ago",
+    epoch: "Miocene",
+    regionLabel: "North America (Great Plains to California)",
+    sizeHeadline: "120–170 kg · Largest canid ever to live",
+    whyItDominated:
+      "Built like a lion-sized hyena-wolf—packing a massive shortened skull and bone-pulverizing premolars capable of shearing straight through the leg bones of prehistoric rhinos and camels.",
+    whyItVanished:
+      "Replaced as North American savannas cooled and faster cursorial true wolves and big cats outcompeted heavy bone-crushing dogs.",
+    closestLivingId: "gray-wolf",
+    powerStats: [96, 94, 78, 84],
+    signatureEdge: "170 kg lion-sized bone-crushing canid",
+    wikiTitle: "Epicyon",
+  },
+  {
+    id: "ext-dire-wolf",
+    name: "Dire Wolf",
+    scientificName: "Aenocyon dirus",
+    domain: "animal",
+    familyId: "wolves",
+    eraLabel: "Pleistocene · Extinct ~10,000 yrs ago",
+    epoch: "Pleistocene",
+    regionLabel: "Americas (Canada to South America)",
+    sizeHeadline: "68–80 kg · 29% stronger bite than Gray Wolf",
+    whyItDominated:
+      "An ancient distinct American lineage (not a direct gray wolf ancestor!) built heavier in the shoulders and jaws to hunt Ice Age bison, horses, and ground sloths across La Brea and the Americas.",
+    whyItVanished:
+      "Unable to hybridize with incoming gray wolves or adapt quickly enough when North America's Ice Age megafauna collapsed.",
+    closestLivingId: "gray-wolf",
+    powerStats: [84, 88, 82, 82],
+    signatureEdge: "Hyper-muscular Ice Age megafauna pack killer",
+    wikiTitle: "Dire_wolf",
+  },
+
+  // ======================== CROCODILIANS ========================
+  {
+    id: "ext-purussaurus",
+    name: "Purussaurus (Giant Amazon Caiman)",
+    scientificName: "Purussaurus brasiliensis",
+    domain: "animal",
+    familyId: "crocodilians",
+    eraLabel: "Miocene · ~8 million years ago",
+    epoch: "Miocene",
+    regionLabel: "Ancient Amazon Basin (Brazil, Peru & Colombia)",
+    sizeHeadline: "10–12.5 m · ~8,000 kg (7-ton bite force!)",
+    whyItDominated:
+      "Delivered an estimated 69,000 Newtons (~15,500 lbf) of bite force—roughly double a Tyrannosaurus rex—ruling vast prehistoric wetlands of northern South America as an untouchable super-predator.",
+    whyItVanished:
+      "Rising Andes mountains drained the giant Pebas wetland mega-sea into the modern Amazon River, shrinking its massive aquatic habitat.",
+    closestLivingId: "black-caiman",
+    powerStats: [100, 100, 68, 92],
+    signatureEdge: "12 m Amazon mega-caiman with ~2× T. rex bite force",
+    wikiTitle: "Purussaurus",
+  },
+  {
+    id: "ext-deinosuchus",
+    name: "Deinosuchus (Terror Crocodile)",
+    scientificName: "Deinosuchus riograndensis",
+    domain: "animal",
+    familyId: "crocodilians",
+    eraLabel: "Late Cretaceous · ~82–73 Ma",
+    epoch: "Late Cretaceous",
+    regionLabel: "North America (Western Interior Seaway)",
+    sizeHeadline: "10–12 m · Dinosaur-ambushing mega-alligator",
+    whyItDominated:
+      "Fossil bite marks in tyrannosaurid and duck-billed dinosaur bones prove this 10–12 meter alligatoroid dragged full-grown Late Cretaceous dinosaurs straight off riverbanks.",
+    whyItVanished:
+      "Disappeared several million years before the asteroid impact as North America's inland seaway receded and coastal swamps dried.",
+    closestLivingId: "american-alligator",
+    powerStats: [99, 99, 66, 90],
+    signatureEdge: "Banana-sized teeth built to ambush Cretaceous dinosaurs",
+    wikiTitle: "Deinosuchus",
+  },
+
+  // ======================== SHARKS ========================
+  {
+    id: "ext-megalodon",
+    name: "Megalodon",
+    scientificName: "Otodus megalodon",
+    domain: "animal",
+    familyId: "sharks",
+    eraLabel: "Miocene–Pliocene · Extinct ~3.6 Ma",
+    epoch: "Miocene–Pliocene",
+    regionLabel: "Global Warm Oceans",
+    sizeHeadline: "15–20 m · 50,000+ kg (18 cm serrated teeth)",
+    whyItDominated:
+      "The largest macropredatory shark in Earth's history—warm-blooded with jaws over 2.5 m wide and 18 cm triangular blades that bit whale ribcages and flippers clean in half.",
+    whyItVanished:
+      "Cooling Pliocene oceans collapsed coastal nurseries and small baleen whale populations while rising Great Whites and early orcas outcompeted its juveniles.",
+    closestLivingId: "great-white-shark",
+    powerStats: [100, 100, 82, 86],
+    signatureEdge: "20 m whale-splitting ocean apex titan (18 cm teeth)",
+    wikiTitle: "Megalodon",
+  },
+  {
+    id: "ext-helicoprion",
+    name: "Helicoprion (Buzzsaw Shark)",
+    scientificName: "Helicoprion bessonowi",
+    domain: "animal",
+    familyId: "sharks",
+    eraLabel: "Permian · ~290–250 million years ago",
+    epoch: "Permian",
+    regionLabel: "Ancient Panthalassa Ocean (Idaho, Russia & Australia)",
+    sizeHeadline: "7–10 m · Spiral circular-saw lower jaw",
+    whyItDominated:
+      "A bizarre shark relative (ratfish lineage) that never shed lower teeth—instead rolling them continuously forward into a 45 cm spiral buzzsaw that sliced soft-bodied squid and shelled ammonites cleanly in half.",
+    whyItVanished:
+      "Survived tens of millions of years before disappearing right around the Permian–Triassic Great Dying.",
+    closestLivingId: "goblin-shark",
+    powerStats: [90, 92, 74, 88],
+    signatureEdge: "Rotating spiral circular-saw lower jaw",
+    wikiTitle: "Helicoprion",
+  },
+
+  // ======================== EAGLES & RAPTORS ========================
+  {
+    id: "ext-haasts-eagle",
+    name: "Haast's Eagle",
+    scientificName: "Hieraaetus moorei",
+    domain: "animal",
+    familyId: "eagles",
+    eraLabel: "Holocene · Extinct ~1400 CE (600 yrs ago)",
+    epoch: "Holocene",
+    regionLabel: "New Zealand (South Island)",
+    sizeHeadline: "14–15 kg · 3 m wingspan (hunted 230 kg moas)",
+    whyItDominated:
+      "The largest true eagle ever to live—diving at 80 km/h through New Zealand forests to crush the pelvis and skull of 3.6-meter giant moas weighing 15× its own body weight.",
+    whyItVanished:
+      "Vanished within a century after Polynesians settled New Zealand and hunted its primary giant moa prey to extinction.",
+    closestLivingId: "harpy-eagle",
+    powerStats: [96, 98, 88, 78],
+    signatureEdge: "15 kg forest dive-killer taking 230 kg giant moas",
+    wikiTitle: "Haast's_eagle",
+  },
+  {
+    id: "ext-argentavis",
+    name: "Argentavis (Giant Teratorn)",
+    scientificName: "Argentavis magnificens",
+    domain: "animal",
+    familyId: "eagles",
+    eraLabel: "Late Miocene · ~6 million years ago",
+    epoch: "Miocene",
+    regionLabel: "Argentina (Pampas & Andes Foothills)",
+    sizeHeadline: "70 kg · 5.5–6.5 m wingspan (Cessna-sized bird!)",
+    whyItDominated:
+      "One of the largest flying birds in Earth's history—soaring across Argentine plains on thermal winds like a hang glider with a 6-meter wingspan and swallowing rabbit-sized prey whole.",
+    whyItVanished:
+      "Disappeared during late Miocene South American climate cooling and faunal turnover.",
+    closestLivingId: "golden-eagle",
+    powerStats: [98, 84, 80, 82],
+    signatureEdge: "6-meter wingspan giant soaring over prehistoric Patagonia",
+    wikiTitle: "Argentavis",
+  },
+
+  // ======================== SNAKES ========================
+  {
+    id: "ext-titanoboa",
+    name: "Titanoboa",
+    scientificName: "Titanoboa cerrejonensis",
+    domain: "animal",
+    familyId: "snakes",
+    eraLabel: "Paleocene · ~58–60 million years ago",
+    epoch: "Paleocene",
+    regionLabel: "Colombia (Cerrejón Ancient Rainforest)",
+    sizeHeadline: "12.8–14 m · ~1,135 kg (1-ton mega-boa)",
+    whyItDominated:
+      "Supercharged by a steaming 32 °C Paleocene greenhouse right after dinosaurs vanished, this bus-length, 1-meter-thick river titan crushed giant prehistoric crocodiles and lungfish in Colombian swamps.",
+    whyItVanished:
+      "As Earth's tropical temperatures gradually cooled after the Paleocene–Eocene Thermal Maximum, cold-blooded snakes could no longer grow to 1-ton proportions.",
+    closestLivingId: "green-anaconda",
+    powerStats: [100, 98, 68, 94],
+    signatureEdge: "13-meter, 1.1-ton greenhouse mega-constrictor",
+    wikiTitle: "Titanoboa",
+  },
+  {
+    id: "ext-vasuki",
+    name: "Vasuki Indicus",
+    scientificName: "Vasuki indicus",
+    domain: "animal",
+    familyId: "snakes",
+    eraLabel: "Middle Eocene · ~47 million years ago",
+    epoch: "Eocene",
+    regionLabel: "India (Gujarat Coastal Swamps)",
+    sizeHeadline: "11–15 m · Colossal ancient Indian constrictor",
+    whyItDominated:
+      "Described in 2024 from massive vertebrae in Gujarat, India—an ambush swamp titan rivaling or exceeding Titanoboa in length that patrolled warm coastal lagoons as India collided with Asia.",
+    whyItVanished:
+      "Vanished with the madtsoiid giant snake family as Eocene coastal hothouse swamps gave way to cooler, drier climates.",
+    closestLivingId: "reticulated-python",
+    powerStats: [99, 94, 54, 84],
+    signatureEdge: "Up to 15 m ancient Indian coastal swamp titan",
+    wikiTitle: "Vasuki_indicus",
+  },
+
+  // ======================== ELEPHANTS ========================
+  {
+    id: "ext-palaeoloxodon",
+    name: "Asian Straight-Tusked Elephant",
+    scientificName: "Palaeoloxodon namadicus",
+    domain: "animal",
+    familyId: "elephants",
+    eraLabel: "Pleistocene · Extinct ~24,000 yrs ago",
+    epoch: "Pleistocene",
+    regionLabel: "Asia (India to Japan)",
+    sizeHeadline: "15–22 tons · 4.5–5.2 m tall (largest land mammal!)",
+    whyItDominated:
+      "Towering nearly twice the weight of today's biggest African Bull Elephant with a thick skull brow crest and straight 4-meter tusks—a walking skyscraper immune to every predator on Earth.",
+    whyItVanished:
+      "Collapsed across Pleistocene Asia due to abrupt Ice Age monsoon shifts and human hunting pressure.",
+    closestLivingId: "asian-elephant",
+    powerStats: [100, 98, 68, 96],
+    signatureEdge: "Up to 22 tons & 5 m tall — rivaling Earth's biggest land mammals",
+    wikiTitle: "Palaeoloxodon_namadicus",
+  },
+  {
+    id: "ext-woolly-mammoth",
+    name: "Woolly Mammoth",
+    scientificName: "Mammuthus primigenius",
+    domain: "animal",
+    familyId: "elephants",
+    eraLabel: "Holocene · Extinct ~4,000 yrs ago",
+    epoch: "Pleistocene–Holocene",
+    regionLabel: "Arctic Eurasia & North America (Siberia, Canada & Alaska)",
+    sizeHeadline: "6,000 kg · 4 m spiraling tusks + 1 m shaggy fleece",
+    whyItDominated:
+      "Engineered for -50 °C mammoth steppe blizzards with tiny frost-proof ears, 10 cm fat insulation, shaggy double fur, and giant sweeping tusks that plowed snowdrifts aside to uncover winter grass—outlasting the Egyptian pyramids on Wrangel Island!",
+    whyItVanished:
+      "Warming Holocene tundra turned dry grass steppes into boggy moss while Paleolithic human hunters targeted shrinking herds.",
+    closestLivingId: "asian-elephant",
+    powerStats: [94, 92, 62, 99],
+    signatureEdge: "4 m snow-plowing tusks & extreme sub-zero Ice Age armor",
+    wikiTitle: "Woolly_mammoth",
+  },
+
+  // ======================== APES & PRIMATES ========================
+  {
+    id: "ext-gigantopithecus",
+    name: "Gigantopithecus",
+    scientificName: "Gigantopithecus blacki",
+    domain: "animal",
+    familyId: "primates",
+    eraLabel: "Pleistocene · Extinct ~215,000–295,000 yrs ago",
+    epoch: "Pleistocene",
+    regionLabel: "Southern China (Guangxi Karst Forests)",
+    sizeHeadline: "3.0 m tall · 200–300 kg (largest ape ever)",
+    whyItDominated:
+      "A real-life 3-meter giant cousin of modern orangutans—carrying massive enamel-plated jaws and molars nearly twice the width of a gorilla's to crunch dense bamboo and woody rainforest fruit.",
+    whyItVanished:
+      "Seasonal drying shrank southern China's fruit-rich forests into open grasslands, starving this huge fruit-and-bamboo specialist.",
+    closestLivingId: "bornean-orangutan",
+    powerStats: [96, 90, 62, 82],
+    signatureEdge: "3-meter, 300 kg real-life giant forest ape",
+    wikiTitle: "Gigantopithecus",
+  },
+  {
+    id: "ext-dinopithecus",
+    name: "Dinopithecus (Giant Baboon)",
+    scientificName: "Dinopithecus ingens",
+    domain: "animal",
+    familyId: "primates",
+    eraLabel: "Pliocene–Pleistocene · ~5–1.5 Ma",
+    epoch: "Pliocene–Pleistocene",
+    regionLabel: "South Africa & Ethiopia",
+    sizeHeadline: "50–77 kg · Twice the size of modern baboons",
+    whyItDominated:
+      "Towering nearly 1.5 m standing upright with colossal leopard-fighting jaws and dagger canines, troops of giant Dinopithecus patrolled African savannas right alongside early human ancestors.",
+    whyItVanished:
+      "Disappeared during Pleistocene African climate shifts as modern baboons and geladas filled more flexible niches.",
+    closestLivingId: "gelada",
+    powerStats: [82, 86, 78, 80],
+    signatureEdge: "75 kg giant savanna baboon with massive canine jaws",
+    wikiTitle: "Dinopithecus",
+  },
+
   // ======================== TREES (ANCIENT / EXTINCT FOSSIL LINEAGES) ========================
   {
     id: "ext-acer-chaneyi",

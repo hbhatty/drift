@@ -66,5 +66,20 @@ describe("Power Level & Extinct Ranking system", () => {
     const pines = getFamilyLeaderboard("pines");
     expect(pines.strongestEver?.id).toBe("bristlecone-pine");
     expect(pines.strongestEver?.power.tier).toBe("S+");
+
+    const sharks = getFamilyLeaderboard("sharks");
+    expect(sharks.strongestEver?.id).toBe("ext-megalodon");
+    expect(sharks.strongestAlive?.id).toBe("great-white-shark");
+
+    const crocs = getFamilyLeaderboard("crocodilians");
+    expect(crocs.strongestEver?.id).toBe("ext-purussaurus");
+    expect(crocs.strongestAlive?.id).toBe("saltwater-crocodile");
+
+    const snakes = getFamilyLeaderboard("snakes");
+    expect(snakes.strongestEver?.id).toBe("ext-titanoboa");
+
+    const elephants = getFamilyLeaderboard("elephants");
+    expect(elephants.strongestEver?.id).toBe("ext-palaeoloxodon");
+    expect(elephants.strongestAlive?.id).toBe("african-bush-elephant");
   });
 });

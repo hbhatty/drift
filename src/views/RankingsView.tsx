@@ -20,10 +20,17 @@ interface RankingsViewProps {
 type Mode = "walkthrough" | "tierlist";
 type EraFilter = "all" | "living" | "extinct";
 
-// Ordered naturally: iconic animals first, then iconic trees
+// Ordered naturally: iconic animals first (13), then iconic trees (6)
 const ORDERED_FAMILY_IDS = [
   "bears",
   "cats",
+  "sharks",
+  "crocodilians",
+  "elephants",
+  "snakes",
+  "eagles",
+  "wolves",
+  "primates",
   "deer",
   "owls",
   "foxes",

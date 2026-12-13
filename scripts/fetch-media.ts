@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { ANIMAL_SPECIES } from "../src/data/animals";
 import { TREE_SPECIES } from "../src/data/trees";
@@ -140,6 +140,9 @@ async function downloadFile(url: string, destPath: string): Promise<number> {
 
 async function main() {
   mkdirSync(OUT_DIR, { recursive: true });
+  const existingManifest: Record<string, MediaCredit> = existsSync(MANIFEST_PATH)
+    ? JSON.parse(readFileSync(MANIFEST_PATH, "utf8"))
+    : {};
   const manifest: Record<string, MediaCredit> = {};
   const failures: Array<{ id: string; wikiTitle: string; error: string }> = [];
 
@@ -148,6 +151,15 @@ async function main() {
     const destPath = path.join(OUT_DIR, `${sp.id}.jpg`);
     const publicPath = `/images/species/${sp.id}.jpg`;
 
+    if (
+      existingManifest[sp.id] &&
+      existsSync(destPath) &&
+      statSync(destPath).size > 4000
+    ) {
+      manifest[sp.id] = existingManifest[sp.id];
+      continue;
+    }
+
     try {
       const media = await resolveWikiMedia(sp.wikiTitle);
       let bytes = 0;
@@ -155,8 +167,8 @@ async function main() {
         bytes = statSync(destPath).size;
       } else {
         bytes = await downloadFile(media.thumbUrl, destPath);
-        await sleep(350);
       }
+      await sleep(300);
 
       manifest[sp.id] = {
         imagePath: publicPath,

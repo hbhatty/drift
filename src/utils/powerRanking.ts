@@ -105,6 +105,60 @@ const LIVING_STAT_OVERRIDES: Record<
   "galapagos-penguin": { stats: [44, 46, 72, 74], edge: "Only penguin thriving directly on the Equator" },
   "little-penguin": { stats: [34, 38, 74, 60], edge: "Indigo-blue nocturnal coastal stealth swimmer" },
 
+  // WOLVES & WILD DOGS
+  "gray-wolf": { stats: [78, 82, 84, 90], edge: "65 kg boreal apex pack hunter bringing down bison & moose" },
+  "arctic-wolf": { stats: [72, 78, 80, 99], edge: "Pure white High-Arctic survivor enduring -50 °C polar nights" },
+  "african-wild-dog": { stats: [58, 74, 94, 82], edge: "80% pack hunt success — highest of any land predator" },
+  "maned-wolf": { stats: [60, 56, 78, 72], edge: "92 cm stilt-legged South American tallgrass runner" },
+  "dingo": { stats: [52, 64, 82, 86], edge: "Flexible climbing wrists & arid Outback survival" },
+  "ethiopian-wolf": { stats: [48, 56, 80, 86], edge: "High-altitude 3,500 m Afro-alpine sky-island hunter" },
+
+  // CROCODILIANS
+  "saltwater-crocodile": { stats: [92, 94, 66, 94], edge: "3,700 PSI strongest living bite & 900 km ocean crossings" },
+  "nile-crocodile": { stats: [92, 94, 64, 90], edge: "Mara River giant dragging crossing wildebeest under" },
+  "black-caiman": { stats: [86, 88, 64, 80], edge: "5 m obsidian-black apex ruler of the Amazon Basin" },
+  "american-alligator": { stats: [82, 86, 60, 88], edge: "Turtle-crushing U-snout & frozen-pond ice snorkeling" },
+  gharial: { stats: [74, 68, 70, 58], edge: "110-tooth needle fish forceps built for swift rivers" },
+  "dwarf-caiman": { stats: [38, 52, 64, 88], edge: "Full-body bony plate armor resisting jaguar bites" },
+
+  // SHARKS
+  "great-white-shark": { stats: [94, 96, 90, 88], edge: "Warm-blooded 56 km/h breaching apex predator" },
+  "whale-shark": { stats: [99, 52, 64, 90], edge: "15-ton world's largest fish & 10 cm world's thickest skin" },
+  "tiger-shark": { stats: [88, 92, 80, 86], edge: "Double-serrated can-opener teeth sawing sea turtle shells" },
+  "greenland-shark": { stats: [86, 76, 48, 100], edge: "400-year lifespan — Earth's longest-lived vertebrate" },
+  "great-hammerhead": { stats: [82, 86, 92, 76], edge: "360° vision & T-bar electro-radar pinning stingrays" },
+  "goblin-shark": { stats: [70, 80, 62, 92], edge: "3.1 m/s spring-loaded slingshot jaw in 1,000 m canyons" },
+
+  // EAGLES & RAPTORS
+  "harpy-eagle": { stats: [86, 94, 86, 78], edge: "13 cm grizzly-sized talons (530+ PSI) plucking sloths" },
+  "stellers-sea-eagle": { stats: [88, 88, 82, 92], edge: "Heaviest living eagle with a massive golden cleaver beak" },
+  "philippine-eagle": { stats: [84, 88, 84, 76], edge: "Tallest living eagle (1 m) with lion-mane feather crown" },
+  "golden-eagle": { stats: [76, 86, 96, 90], edge: "300 km/h mountain dive knocking ibex off cliff ledges" },
+  "martial-eagle": { stats: [76, 86, 88, 84], edge: "5 km savanna vision & antelope-lifting talon grip" },
+  "bald-eagle": { stats: [74, 80, 84, 84], edge: "Spiky salmon-clamping talons & 1-ton stick fortresses" },
+
+  // SNAKES
+  "green-anaconda": { stats: [94, 92, 64, 84], edge: "Heaviest snake alive — 100 kg swamp constrictor taking caiman" },
+  "reticulated-python": { stats: [92, 88, 72, 82], edge: "Longest snake alive (7+ m) swimming across open sea straits" },
+  "king-cobra": { stats: [80, 96, 80, 78], edge: "5 m hooded snake-eater rearing eye-level with humans" },
+  "black-mamba": { stats: [68, 96, 96, 80], edge: "20 km/h savanna rocket with lightning neurotoxin" },
+  "inland-taipan": { stats: [58, 100, 82, 92], edge: "Most toxic terrestrial snake venom on planet Earth" },
+  sidewinder: { stats: [34, 76, 88, 96], edge: "29 km/h dune sidewinding & horned sand-visor eyes" },
+
+  // ELEPHANTS
+  "african-bush-elephant": { stats: [94, 90, 62, 92], edge: "6-ton largest living land animal with seismic foot-hearing" },
+  "asian-elephant": { stats: [90, 84, 64, 84], edge: "4.2-ton twin-domed woodland titan & Mammoth's closest cousin" },
+  "african-forest-elephant": { stats: [82, 80, 66, 78], edge: "Straight downward jungle tusks & Congo seed-disperser" },
+  "borneo-elephant": { stats: [76, 72, 68, 76], edge: "Compact 2.3 m island dwarf elephant with ground-brushing tail" },
+
+  // APES & PRIMATES
+  "eastern-gorilla": { stats: [90, 88, 72, 86], edge: "200 kg silverback packing ~6× human upper-body strength" },
+  "bornean-orangutan": { stats: [78, 74, 82, 78], edge: "2.2 m armspan canopy giant weaving nightly tree nests" },
+  chimpanzee: { stats: [68, 82, 90, 84], edge: "Fast-twitch muscle power & coordinated tool-using hunts" },
+  mandrill: { stats: [64, 78, 82, 74], edge: "World's largest monkey with 5 cm leopard-deterring fangs" },
+  gelada: { stats: [52, 62, 82, 88], edge: "Sheer cliff-sleeping 4,000 m Ethiopian grass specialist" },
+  "japanese-macaque": { stats: [46, 54, 80, 92], edge: "Sub-zero snow fleece & learned volcanic hot-spring bathing" },
+
   // MAPLES
   "sugar-maple": { stats: [86, 82, 84, 90], edge: "35 m hardwood titan with freeze-proof sugar sap" },
   "sycamore-maple": { stats: [86, 82, 88, 82], edge: "400-year coastal gale & salt-spray survivor" },

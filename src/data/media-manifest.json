@@ -168,7 +168,8 @@
     "author": "Chuck Homler d/b/a Focus On Wildlife",
     "license": "CC BY-SA 3.0",
     "width": 960,
-    "height": 640
+    "height": 640,
+    "objectPosition": "center 20%"
   },
   "eurasian-eagle-owl": {
     "imagePath": "/images/species/eurasian-eagle-owl.jpg",
@@ -177,7 +178,8 @@
     "author": "Martin Mecnarowski (http://www.photomecan.eu/)",
     "license": "CC BY-SA 3.0",
     "width": 850,
-    "height": 607
+    "height": 607,
+    "objectPosition": "center 20%"
   },
   "barn-owl": {
     "imagePath": "/images/species/barn-owl.jpg",
@@ -186,7 +188,8 @@
     "author": "Charles J. Sharp",
     "license": "CC BY-SA 4.0",
     "width": 960,
-    "height": 1440
+    "height": 1440,
+    "objectPosition": "center 20%"
   },
   "blakistons-fish-owl": {
     "imagePath": "/images/species/blakistons-fish-owl.jpg",
@@ -195,7 +198,8 @@
     "author": "Tokumi",
     "license": "Public domain",
     "width": 960,
-    "height": 1280
+    "height": 1280,
+    "objectPosition": "center 16%"
   },
   "burrowing-owl": {
     "imagePath": "/images/species/burrowing-owl.jpg",
@@ -213,7 +217,8 @@
     "author": "Hans Hillewaert",
     "license": "CC BY-SA 3.0",
     "width": 960,
-    "height": 1280
+    "height": 1280,
+    "objectPosition": "center 18%"
   },
   "moose": {
     "imagePath": "/images/species/moose.jpg",
@@ -276,7 +281,8 @@
     "author": "Ian Duffy from UK",
     "license": "CC BY 2.0",
     "width": 872,
-    "height": 1400
+    "height": 1400,
+    "objectPosition": "center 20%"
   },
   "galapagos-penguin": {
     "imagePath": "/images/species/galapagos-penguin.jpg",
@@ -304,6 +310,366 @@
     "license": "CC BY-SA 3.0",
     "width": 960,
     "height": 1065
+  },
+  "gray-wolf": {
+    "imagePath": "/images/species/gray-wolf.jpg",
+    "sourceTitle": "Northwestern_wolf",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wolf_in_the_road_near_Artist_Paint_Pots_(cropped).jpg",
+    "author": "Yellowstone National Park",
+    "license": "Public domain",
+    "width": 960,
+    "height": 715
+  },
+  "arctic-wolf": {
+    "imagePath": "/images/species/arctic-wolf.jpg",
+    "sourceTitle": "Arctic_wolf",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arctic_Wolf_in_Aulavik_National_Park_04_(cropped).jpg",
+    "author": "Stephan Sprinz",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 768
+  },
+  "african-wild-dog": {
+    "imagePath": "/images/species/african-wild-dog.jpg",
+    "sourceTitle": "African_wild_dog",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:African_Wild_Dog_at_Working_with_Wildlife.jpg",
+    "author": "AfricanConservation",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 540
+  },
+  "maned-wolf": {
+    "imagePath": "/images/species/maned-wolf.jpg",
+    "sourceTitle": "Maned_wolf",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lobo_Guar%C3%A1_andando.jpg",
+    "author": "Jonathan Wilkins",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 621
+  },
+  "ethiopian-wolf": {
+    "imagePath": "/images/species/ethiopian-wolf.jpg",
+    "sourceTitle": "Ethiopian_wolf",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ethiopian_wolf_(Canis_simensis_citernii).jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 640
+  },
+  "dingo": {
+    "imagePath": "/images/species/dingo.jpg",
+    "sourceTitle": "Dingo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dingo_(Canis_lupus_dingo)_Kakadu_2.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 847
+  },
+  "saltwater-crocodile": {
+    "imagePath": "/images/species/saltwater-crocodile.jpg",
+    "sourceTitle": "Saltwater_crocodile",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SaltwaterCrocodile(%27Maximo%27).jpg",
+    "author": "Obtained from Molly Ebersold of the St. Augustine Alligator Farm",
+    "license": "Public domain",
+    "width": 960,
+    "height": 720
+  },
+  "nile-crocodile": {
+    "imagePath": "/images/species/nile-crocodile.jpg",
+    "sourceTitle": "Nile_crocodile",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:NileCrocodile.jpg",
+    "author": "Dewet",
+    "license": "CC BY-SA 2.0",
+    "width": 960,
+    "height": 753
+  },
+  "gharial": {
+    "imagePath": "/images/species/gharial.jpg",
+    "sourceTitle": "Gharial",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gharial_(Gavialis_gangeticus)_male.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 640
+  },
+  "american-alligator": {
+    "imagePath": "/images/species/american-alligator.jpg",
+    "sourceTitle": "American_alligator",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:American_Alligator.jpg",
+    "author": "User:Postdlf",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 1280
+  },
+  "black-caiman": {
+    "imagePath": "/images/species/black-caiman.jpg",
+    "sourceTitle": "Black_caiman",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melanosuchus_niger_in_Moscow_zoo.jpg",
+    "author": "Rigelus",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 646
+  },
+  "dwarf-caiman": {
+    "imagePath": "/images/species/dwarf-caiman.jpg",
+    "sourceTitle": "Cuvier's_dwarf_caiman",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hul_-_Paleosuchus_palpebrosus_-_2.jpg",
+    "author": "Emőke Dénes",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 540
+  },
+  "great-white-shark": {
+    "imagePath": "/images/species/great-white-shark.jpg",
+    "sourceTitle": "Great_white_shark",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_shark.jpg",
+    "author": "Pterantula (Terry Goss) at en.wikipedia",
+    "license": "CC BY 2.5",
+    "width": 960,
+    "height": 668
+  },
+  "whale-shark": {
+    "imagePath": "/images/species/whale-shark.jpg",
+    "sourceTitle": "Whale_shark",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Similan_Dive_Center_-_great_whale_shark.jpg",
+    "author": "Abe Khao Lak",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 480
+  },
+  "greenland-shark": {
+    "imagePath": "/images/species/greenland-shark.jpg",
+    "sourceTitle": "Greenland_shark",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Somniosus_microcephalus_okeanos.jpg",
+    "author": "NOAA Okeanos Explorer Program",
+    "license": "Public domain",
+    "width": 960,
+    "height": 540
+  },
+  "great-hammerhead": {
+    "imagePath": "/images/species/great-hammerhead.jpg",
+    "sourceTitle": "Great_hammerhead",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Great_hammerhead2.jpg",
+    "author": "Albert kok",
+    "license": "CC BY-SA 4.0",
+    "width": 640,
+    "height": 373
+  },
+  "tiger-shark": {
+    "imagePath": "/images/species/tiger-shark.jpg",
+    "sourceTitle": "Tiger_shark",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiger_shark.jpg",
+    "author": "Albert kok",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 712
+  },
+  "goblin-shark": {
+    "imagePath": "/images/species/goblin-shark.jpg",
+    "sourceTitle": "Goblin_shark",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Goblin_shark_(Mitsukurina_owstoni).jpg",
+    "author": "Michigan State University/USFWS",
+    "license": "Public domain",
+    "width": 960,
+    "height": 515
+  },
+  "harpy-eagle": {
+    "imagePath": "/images/species/harpy-eagle.jpg",
+    "sourceTitle": "Harpy_eagle",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harpia_harpyja_001_800.jpg",
+    "author": "http://www.birdphotos.com",
+    "license": "CC BY 3.0",
+    "width": 800,
+    "height": 870
+  },
+  "stellers-sea-eagle": {
+    "imagePath": "/images/species/stellers-sea-eagle.jpg",
+    "sourceTitle": "Steller's_sea_eagle",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haliaeetus_pelagicus_(Rausu,_Japan).jpg",
+    "author": "Michael Pinczolits",
+    "license": "CC BY 2.0",
+    "width": 960,
+    "height": 640
+  },
+  "philippine-eagle": {
+    "imagePath": "/images/species/philippine-eagle.jpg",
+    "sourceTitle": "Philippine_eagle",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pamarayeg_IIIx2_(cropped).jpg",
+    "author": "Aimee Valencia",
+    "license": "CC BY 4.0",
+    "width": 850,
+    "height": 1486
+  },
+  "golden-eagle": {
+    "imagePath": "/images/species/golden-eagle.jpg",
+    "sourceTitle": "Golden_eagle",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 1200
+  },
+  "martial-eagle": {
+    "imagePath": "/images/species/martial-eagle.jpg",
+    "sourceTitle": "Martial_eagle",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Martial_eagle_(Polemaetus_bellicosus).jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 1440
+  },
+  "bald-eagle": {
+    "imagePath": "/images/species/bald-eagle.jpg",
+    "sourceTitle": "Bald_eagle",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bald_eagle_about_to_fly_in_Alaska_(2016).jpg",
+    "author": "Andy Morffew from Itchen Abbas, Hampshire, UK",
+    "license": "CC BY 2.0",
+    "width": 960,
+    "height": 768
+  },
+  "green-anaconda": {
+    "imagePath": "/images/species/green-anaconda.jpg",
+    "sourceTitle": "Green_anaconda",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sucuri_verde.jpg",
+    "author": "MKAMPIS",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 720
+  },
+  "reticulated-python": {
+    "imagePath": "/images/species/reticulated-python.jpg",
+    "sourceTitle": "Reticulated_python",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Python_reticulatus_%D1%81%D0%B5%D1%82%D1%87%D0%B0%D1%82%D1%8B%D0%B9_%D0%BF%D0%B8%D1%82%D0%BE%D0%BD-2.jpg",
+    "author": "This photography was created by Mariluna. Other photos see here.",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 654
+  },
+  "king-cobra": {
+    "imagePath": "/images/species/king-cobra.jpg",
+    "sourceTitle": "King_cobra",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:12_-_The_Mystical_King_Cobra_and_Coffee_Forests.jpg",
+    "author": "Michael Allen Smith from Seattle, USA",
+    "license": "CC BY-SA 2.0",
+    "width": 960,
+    "height": 718
+  },
+  "black-mamba": {
+    "imagePath": "/images/species/black-mamba.jpg",
+    "sourceTitle": "Black_mamba",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dendroaspis_polylepis_(14).jpg",
+    "author": "TimVickers",
+    "license": "Public domain",
+    "width": 960,
+    "height": 660
+  },
+  "inland-taipan": {
+    "imagePath": "/images/species/inland-taipan.jpg",
+    "sourceTitle": "Inland_taipan",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fierce_Snake-Oxyuranus_microlepidotus.jpg",
+    "author": "Photo by XLerate",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 720
+  },
+  "sidewinder": {
+    "imagePath": "/images/species/sidewinder.jpg",
+    "sourceTitle": "Crotalus_cerastes",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crotalus_cerastes_mesquite_springs_CA-2.jpg",
+    "author": "derivative work: Victorrocha (talk · contribs) Crotalus_cerastes_mesquite_spring",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 720
+  },
+  "african-bush-elephant": {
+    "imagePath": "/images/species/african-bush-elephant.jpg",
+    "sourceTitle": "African_bush_elephant",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 640
+  },
+  "asian-elephant": {
+    "imagePath": "/images/species/asian-elephant.jpg",
+    "sourceTitle": "Asian_elephant",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elephas_maximus_(Bandipur).jpg",
+    "author": "Yathin S Krishnappa",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 640
+  },
+  "african-forest-elephant": {
+    "imagePath": "/images/species/african-forest-elephant.jpg",
+    "sourceTitle": "African_forest_elephant",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Loxodontacyclotis.jpg",
+    "author": "Thomas Breuer",
+    "license": "CC BY 2.5",
+    "width": 960,
+    "height": 640
+  },
+  "borneo-elephant": {
+    "imagePath": "/images/species/borneo-elephant.jpg",
+    "sourceTitle": "Borneo_elephant",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BB%D0%BE%D0%BD-%D0%BC%D0%B0%D1%8F%D0%BA.jpg",
+    "author": "BurakovaLP",
+    "license": "CC BY 4.0",
+    "width": 960,
+    "height": 720
+  },
+  "eastern-gorilla": {
+    "imagePath": "/images/species/eastern-gorilla.jpg",
+    "sourceTitle": "Eastern_gorilla",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Male_Gorilla_(181091305).jpg",
+    "author": "Daniel Aufgang",
+    "license": "CC BY 3.0",
+    "width": 960,
+    "height": 641
+  },
+  "bornean-orangutan": {
+    "imagePath": "/images/species/bornean-orangutan.jpg",
+    "sourceTitle": "Bornean_orangutan",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tanjung_Puting30477.jpg",
+    "author": "Nanosanchez",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 1441
+  },
+  "chimpanzee": {
+    "imagePath": "/images/species/chimpanzee.jpg",
+    "sourceTitle": "Chimpanzee",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:015_Chimpanzee_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 1440
+  },
+  "mandrill": {
+    "imagePath": "/images/species/mandrill.jpg",
+    "sourceTitle": "Mandrill",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mandrill_Albert_September_2015_Zoo_Berlin_(2).jpg",
+    "author": "Katma0601",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 1254
+  },
+  "japanese-macaque": {
+    "imagePath": "/images/species/japanese-macaque.jpg",
+    "sourceTitle": "Japanese_macaque",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Japanese_Snow_Monkey_(Macaque)_Mother_Grooms_Her_Young.jpg",
+    "author": "Rocktendo & Adam Gman",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 1179
+  },
+  "gelada": {
+    "imagePath": "/images/species/gelada.jpg",
+    "sourceTitle": "Gelada",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gelada_(Theropithecus_gelada_gelada)_male_2.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 960
   },
   "sugar-maple": {
     "imagePath": "/images/species/sugar-maple.jpg",

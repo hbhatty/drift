@@ -49,4 +49,28 @@ export const COMPARISON_PRESETS: ComparisonPreset[] = [
     subtitle: "Japan's Yoshino & Weeping blossoms beside Nepal's autumn-blooming Wild Cherry",
     speciesIds: ["yoshino-cherry", "weeping-higan-cherry", "himalayan-wild-cherry"],
   },
+  {
+    id: "sharks-speed-vs-age",
+    title: "Great White vs. 400-Year Shark",
+    subtitle: "Warm-blooded 56 km/h hunter, 400-year Arctic Greenland Shark, and 12 m Whale Shark",
+    speciesIds: ["great-white-shark", "greenland-shark", "whale-shark"],
+  },
+  {
+    id: "croc-snout-evolution",
+    title: "3 Extremes of Crocodilian",
+    subtitle: "6 m Saltwater titan, needle-snouted Indian Gharial, and knight-armored Dwarf Caiman",
+    speciesIds: ["saltwater-crocodile", "gharial", "dwarf-caiman"],
+  },
+  {
+    id: "venom-vs-muscle-snakes",
+    title: "Constrictor vs. Venom Kings",
+    subtitle: "100 kg Green Anaconda, 5 m King Cobra, and Earth's most venomous Inland Taipan",
+    speciesIds: ["green-anaconda", "king-cobra", "inland-taipan"],
+  },
+  {
+    id: "sky-apex-eagles",
+    title: "Jungle vs. Ice Eagles",
+    subtitle: "Bear-clawed Amazon Harpy, 9 kg Steller's Sea Eagle, and lion-maned Philippine Eagle",
+    speciesIds: ["harpy-eagle", "stellers-sea-eagle", "philippine-eagle"],
+  },
 ];
