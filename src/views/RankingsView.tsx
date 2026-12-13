@@ -23,6 +23,7 @@ interface RankingsViewProps {
   onSelectLivingSpecies: (species: SpeciesEntry) => void;
   onSelectExtinctSpecies: (extinct: ExtinctSpeciesEntry) => void;
   onOpenParts?: (familyId: string) => void;
+  onOpenTimeline?: (familyId: string) => void;
 }
 
 type Mode = "walkthrough" | "tierlist";
@@ -175,6 +176,7 @@ export function RankingsView({
   onSelectLivingSpecies,
   onSelectExtinctSpecies,
   onOpenParts,
+  onOpenTimeline,
 }: RankingsViewProps) {
   const [mode, setMode] = useState<Mode>("walkthrough");
   const [stepIndex, setStepIndex] = useState<number>(() => {
@@ -414,6 +416,15 @@ export function RankingsView({
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5">
+                {onOpenTimeline && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenTimeline(currentFamily.id)}
+                    className="btn-push rounded-2xl bg-[#fef08a] px-4 py-2.5 text-xs font-extrabold text-[#1b1826]"
+                  >
+                    🕰️ {theme.shortName} Time Machine
+                  </button>
+                )}
                 {onOpenParts && (
                   <button
                     type="button"

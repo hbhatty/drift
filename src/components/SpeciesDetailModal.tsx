@@ -7,6 +7,7 @@ import {
   CONSERVATION_LABELS,
   COUNTRIES,
   FAMILIES_BY_ID,
+  getEvolutionTimeline,
   getMediaForSpecies,
 } from "../data";
 import type { SpeciesEntry } from "../types";
@@ -29,6 +30,7 @@ interface SpeciesDetailModalProps {
   onOpenCountryInAtlas: (isoNumeric: string) => void;
   onOpenParts?: (familyId: string, partId?: string | null) => void;
   onOpenRankings?: (familyId: string) => void;
+  onOpenTimeline?: (familyId: string) => void;
 }
 
 type SeasonKey = "spring" | "summer" | "autumn" | "winter";
@@ -42,6 +44,7 @@ export function SpeciesDetailModal({
   onOpenCountryInAtlas,
   onOpenParts,
   onOpenRankings,
+  onOpenTimeline,
 }: SpeciesDetailModalProps) {
   const [season, setSeason] = useState<SeasonKey>("autumn");
   const [selectedPartId, setSelectedPartId] = useState<string>("");
@@ -67,6 +70,7 @@ export function SpeciesDetailModal({
   const conservation = CONSERVATION_LABELS[species.conservationStatus];
   const isTree = species.domain === "tree";
   const power = evaluateLivingPower(species);
+  const evolutionTimeline = getEvolutionTimeline(species.familyId);
 
   const countryNeighbors = ALL_SPECIES.filter(
     (s) => s.id !== species.id && s.nativeCountries.includes(species.primaryCountry)
@@ -177,13 +181,69 @@ export function SpeciesDetailModal({
           </div>
 
           {/* Why It Evolved */}
-          <div>
-            <div className="text-xs font-medium text-[var(--text-muted)]">
-              Why it looks like this
+          <div className="space-y-3">
+            <div>
+              <div className="text-xs font-medium text-[var(--text-muted)]">
+                Why it evolved into this species
+              </div>
+              <p className="mt-1.5 text-base leading-relaxed text-[var(--text-primary)]">
+                {species.whyItDiverged}
+              </p>
             </div>
-            <p className="mt-1.5 text-base leading-relaxed text-[var(--text-primary)]">
-              {species.whyItDiverged}
-            </p>
+
+            {evolutionTimeline && (
+              <div className="rounded-2xl border-2 border-[var(--border-strong)] bg-[var(--bg-muted)] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[#d1fae5] px-2.5 py-0.5 text-[11px] font-extrabold text-[#065f46]">
+                    🕰️ {family?.name} Evolution &amp; 100–200 Years Ago
+                  </span>
+                  {onOpenTimeline && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenTimeline(species.familyId)}
+                      className="text-xs font-extrabold text-[#059669] hover:underline"
+                    >
+                      Open 4-Era Time Machine →
+                    </button>
+                  )}
+                </div>
+
+                <div className="mt-3 grid gap-2.5 text-xs sm:grid-cols-3">
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5">
+                    <div className="font-mono-data text-[10px] font-bold text-[#8b5cf6] uppercase">
+                      🦴 {evolutionTimeline.stages[0].timeBadge}
+                    </div>
+                    <div className="mt-0.5 font-extrabold text-[var(--text-primary)]">
+                      {evolutionTimeline.stages[0].headline}
+                    </div>
+                    <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
+                      {evolutionTimeline.stages[0].subjectName} ({evolutionTimeline.stages[0].sizeOrFormBadge})
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5">
+                    <div className="font-mono-data text-[10px] font-bold text-[#d97706] uppercase">
+                      📜 100–200 Years Ago
+                    </div>
+                    <p className="mt-1 text-[11px] leading-snug text-[var(--text-primary)]">
+                      {evolutionTimeline.hundredYearReality}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5">
+                    <div className="font-mono-data text-[10px] font-bold text-[#059669] uppercase">
+                      ⚡ Live Evolution Today
+                    </div>
+                    <div className="mt-0.5 font-extrabold text-[var(--text-primary)]">
+                      {evolutionTimeline.stages[3].headline}
+                    </div>
+                    <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
+                      {evolutionTimeline.stages[3].sizeOrFormBadge}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Famous Anime, Movie & Series Characters */}

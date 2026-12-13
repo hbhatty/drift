@@ -22,6 +22,7 @@ import { ExploreView } from "./views/ExploreView";
 import { PartsView } from "./views/PartsView";
 import { PlayView } from "./views/PlayView";
 import { RankingsView } from "./views/RankingsView";
+import { TimeMachineView } from "./views/TimeMachineView";
 
 export function App() {
   const [view, setView] = useState<AppView>("rankings");
@@ -42,6 +43,7 @@ export function App() {
     partId?: string | null;
   }>({ familyId: "sharks", partId: null });
   const [rankingsFamilyId, setRankingsFamilyId] = useState<string | null>("bears");
+  const [timelineFamilyId, setTimelineFamilyId] = useState<string | null>("elephants");
   const [progress, setProgress] = useState<JournalProgress>(() => loadProgress());
 
   useEffect(() => {
@@ -100,6 +102,11 @@ export function App() {
     setView("rankings");
   }
 
+  function handleOpenTimeline(familyId?: string | null) {
+    if (familyId) setTimelineFamilyId(familyId);
+    setView("timeline");
+  }
+
   function handleFinishGame(
     mode: GameMode,
     score: number,
@@ -129,6 +136,7 @@ export function App() {
     count?: number;
   }> = [
     { id: "rankings", label: "Strongest", emoji: "🏆", activeBg: "#ff5c28" },
+    { id: "timeline", label: "Time Machine", emoji: "🕰️", activeBg: "#10b981" },
     { id: "parts", label: "Tap Parts", emoji: "🔍", activeBg: "#0077ff" },
     { id: "atlas", label: "World Map", emoji: "🗺️", activeBg: "#0ea5e9" },
     { id: "explore", label: "All 103", emoji: "🦁", activeBg: "#f59e0b" },
@@ -219,6 +227,17 @@ export function App() {
             onSelectLivingSpecies={handleSelectSpecies}
             onSelectExtinctSpecies={(ext) => setSelectedExtinct(ext)}
             onOpenParts={handleOpenParts}
+            onOpenTimeline={handleOpenTimeline}
+          />
+        )}
+
+        {view === "timeline" && (
+          <TimeMachineView
+            initialFamilyId={timelineFamilyId}
+            onSelectLivingSpecies={handleSelectSpecies}
+            onSelectExtinctSpecies={(ext) => setSelectedExtinct(ext)}
+            onOpenRankings={handleOpenRankings}
+            onOpenParts={handleOpenParts}
           />
         )}
 
@@ -294,6 +313,10 @@ export function App() {
         onOpenRankings={(familyId) => {
           setSelectedSpecies(null);
           handleOpenRankings(familyId);
+        }}
+        onOpenTimeline={(familyId) => {
+          setSelectedSpecies(null);
+          handleOpenTimeline(familyId);
         }}
       />
 

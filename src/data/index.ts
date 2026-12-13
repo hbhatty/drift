@@ -2,6 +2,11 @@ import type { FamilyGroup, MediaCredit, SpeciesEntry } from "../types";
 import { ALL_ANATOMY, ANATOMY_BY_FAMILY_ID } from "./anatomy";
 import { ANIMAL_SPECIES } from "./animals";
 import { BIOMES, CONSERVATION_LABELS, COUNTRIES } from "./countries";
+import {
+  EVOLUTION_BY_FAMILY_ID,
+  EVOLUTION_TIMELINES,
+  getEvolutionTimeline,
+} from "./evolutionTimelines";
 import { EXTINCT_SPECIES } from "./extinct";
 import { FAMILIES } from "./families";
 import mediaManifestJson from "./media-manifest.json";
@@ -48,9 +53,12 @@ export {
   COMPARISON_PRESETS,
   CONSERVATION_LABELS,
   COUNTRIES,
+  EVOLUTION_BY_FAMILY_ID,
+  EVOLUTION_TIMELINES,
   EXTINCT_SPECIES,
   FAMILIES,
   POP_CULTURE_BY_SPECIES,
   TREE_SPECIES,
+  getEvolutionTimeline,
   getPopCultureForSpecies,
 };

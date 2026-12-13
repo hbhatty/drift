@@ -10,6 +10,8 @@ import {
   BIOMES,
   COMPARISON_PRESETS,
   COUNTRIES,
+  EVOLUTION_BY_FAMILY_ID,
+  EVOLUTION_TIMELINES,
   EXTINCT_SPECIES,
   FAMILIES,
   FAMILIES_BY_ID,
@@ -135,6 +137,24 @@ describe("WildBranch dataset integrity", () => {
     for (const id of keys) {
       expect(validIds.has(id), `Invalid pop-culture species ID: ${id}`).toBe(true);
       expect(POP_CULTURE_BY_SPECIES[id].length).toBeGreaterThan(0);
+    }
+  });
+
+  it("provides a complete 4-stage evolution timeline for every family", () => {
+    expect(EVOLUTION_TIMELINES).toHaveLength(FAMILIES.length);
+    for (const family of FAMILIES) {
+      const tl = EVOLUTION_BY_FAMILY_ID[family.id];
+      expect(tl, `Missing evolution timeline for ${family.id}`).toBeDefined();
+      expect(tl.hookQuestion.length).toBeGreaterThan(15);
+      expect(tl.hundredYearReality.length).toBeGreaterThan(15);
+      expect(tl.stages).toHaveLength(4);
+      tl.stages.forEach((stage, idx) => {
+        expect(stage.stepNumber).toBe(idx + 1);
+        expect(stage.headline.length).toBeGreaterThan(4);
+        expect(stage.whatItLookedLike.length).toBeGreaterThan(20);
+        expect(stage.whyItChanged.length).toBeGreaterThan(20);
+        expect(stage.traits).toHaveLength(3);
+      });
     }
   });
 });

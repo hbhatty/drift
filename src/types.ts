@@ -142,7 +142,45 @@ export interface ComparisonPreset {
   speciesIds: string[];
 }
 
-export type AppView = "explore" | "parts" | "rankings" | "atlas" | "compare" | "play";
+export type AppView =
+  | "explore"
+  | "parts"
+  | "rankings"
+  | "timeline"
+  | "atlas"
+  | "compare"
+  | "play";
+
+export type EvolutionStageKey =
+  | "deep-past"
+  | "big-split"
+  | "recent-past"
+  | "today-live";
+
+export interface EvolutionStage {
+  key: EvolutionStageKey;
+  stepNumber: 1 | 2 | 3 | 4;
+  label: string;
+  timeBadge: string;
+  emoji: string;
+  headline: string;
+  subjectName: string;
+  sizeOrFormBadge: string;
+  whatItLookedLike: string;
+  whyItChanged: string;
+  traits: [string, string, string];
+  highlightCallout?: {
+    label: string;
+    text: string;
+  };
+}
+
+export interface LineageEvolutionTimeline {
+  familyId: string;
+  hookQuestion: string;
+  hundredYearReality: string;
+  stages: [EvolutionStage, EvolutionStage, EvolutionStage, EvolutionStage];
+}
 
 export type PowerTier = "S+" | "S" | "A" | "B" | "C";
 
