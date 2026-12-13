@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { BIOMES, COUNTRIES, SPECIES_BY_ID, getMediaForSpecies } from "../data";
+import { getLineageTheme } from "../data/lineageThemes";
 import type { FamilyAnatomySpec, SpeciesEntry } from "../types";
 
 interface AnatomyExplorerProps {
@@ -16,8 +17,8 @@ function AnatomyPlateSvg({
   type: FamilyAnatomySpec["diagramType"];
   accent: string;
 }) {
-  const stroke = "rgba(242, 239, 233, 0.28)";
-  const fill = "rgba(242, 239, 233, 0.04)";
+  const stroke = "var(--text-primary)";
+  const fill = `${accent}26`;
 
   return (
     <svg viewBox="0 0 240 200" className="h-full w-full" aria-hidden="true">
@@ -271,22 +272,33 @@ export function AnatomyExplorer({
 
   const activePart =
     spec.parts.find((p) => p.id === activePartId) ?? spec.parts[0];
-  const isTree = ["maple", "oak", "pine", "eucalyptus", "baobab", "cherry"].includes(
-    spec.diagramType
-  );
-  const accent = isTree ? "var(--accent-tree)" : "var(--accent-warm)";
+  const theme = getLineageTheme(spec.familyId);
+  const accent = theme.color;
 
   if (!activePart) return null;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[0.9fr_1.4fr]">
-      {/* LEFT: Minimal Natural History Plate with Clickable Hotspots */}
-      <div className="space-y-4">
-        <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-          {spec.subtitle}
-        </p>
+    <div className="grid gap-6 lg:grid-cols-[0.95fr_1.35fr]">
+      {/* LEFT: Bubbly Toy Diagram with Tactile Clickable Hotspots */}
+      <div className="bubbly-card flex flex-col justify-between p-5">
+        <div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-display text-lg font-bold text-[var(--text-primary)]">
+              {theme.emoji} Tap a numbered part!
+            </span>
+            <span
+              className="rounded-xl border-2 border-[#1b1826] px-2.5 py-0.5 text-[11px] font-extrabold text-white"
+              style={{ backgroundColor: accent }}
+            >
+              {spec.parts.length} Hotspots
+            </span>
+          </div>
+          <p className="mt-1 text-xs font-semibold text-[var(--text-secondary)]">
+            {spec.subtitle}
+          </p>
+        </div>
 
-        <div className="relative aspect-[6/5] w-full overflow-hidden rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+        <div className="relative my-4 aspect-[6/5] w-full overflow-hidden rounded-2xl border-2 border-[var(--border-strong)] bg-[var(--bg-muted)]">
           <AnatomyPlateSvg type={spec.diagramType} accent={accent} />
 
           {spec.parts.map((part, idx) => {
@@ -302,19 +314,21 @@ export function AnatomyExplorer({
                 className="group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none"
               >
                 <span
-                  className={`flex h-7 w-7 items-center justify-center rounded-full border font-mono-data text-xs font-medium transition-all ${
+                  style={isActive ? { backgroundColor: accent } : undefined}
+                  className={`flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#1b1826] font-display text-sm font-bold shadow-[0_3px_0_#1b1826] transition-transform ${
                     isActive
-                      ? "scale-110 border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-page)]"
-                      : "border-[var(--border-strong)] bg-[var(--bg-page)]/90 text-[var(--text-primary)] hover:scale-105 hover:border-[var(--text-primary)]"
+                      ? "scale-115 text-white"
+                      : "bg-white text-[#1b1826] hover:scale-110 hover:bg-[#facc15]"
                   }`}
                 >
                   {idx + 1}
                 </span>
                 <span
-                  className={`pointer-events-none absolute top-full left-1/2 mt-1 -translate-x-1/2 rounded border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${
+                  style={isActive ? { backgroundColor: accent } : undefined}
+                  className={`pointer-events-none absolute top-full left-1/2 mt-1 -translate-x-1/2 rounded-xl border-2 border-[#1b1826] px-2.5 py-0.5 text-[11px] font-extrabold whitespace-nowrap shadow-[0_2px_0_#1b1826] ${
                     isActive
-                      ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-page)]"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-page)]/95 text-[var(--text-secondary)]"
+                      ? "text-white"
+                      : "bg-white text-[#1b1826]"
                   }`}
                 >
                   {part.label}
@@ -324,8 +338,8 @@ export function AnatomyExplorer({
           })}
         </div>
 
-        {/* Clean numbered index below diagram */}
-        <div className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+        {/* Big Tactile Part Buttons */}
+        <div className="grid grid-cols-2 gap-2">
           {spec.parts.map((part, idx) => {
             const isActive = part.id === activePart.id;
             return (
@@ -333,42 +347,41 @@ export function AnatomyExplorer({
                 key={part.id}
                 type="button"
                 onClick={() => setActivePartId(part.id)}
-                className={`flex w-full items-center justify-between py-2.5 text-left text-xs transition-colors ${
+                style={isActive ? { backgroundColor: accent } : undefined}
+                className={`btn-push flex items-center gap-2 rounded-2xl px-3 py-2 text-left text-xs font-extrabold ${
                   isActive
-                    ? "font-semibold text-[var(--text-primary)]"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    ? "text-white"
+                    : "bg-[var(--bg-surface)] text-[var(--text-primary)]"
                 }`}
               >
-                <span>
-                  <span className="font-mono-data mr-2 opacity-60">0{idx + 1}</span>
-                  {part.label}
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#1b1826] bg-white font-display text-[11px] text-[#1b1826]">
+                  {idx + 1}
                 </span>
-                {isActive && (
-                  <span className="font-mono-data text-[10px]" style={{ color: accent }}>
-                    Selected
-                  </span>
-                )}
+                <span className="truncate">{part.label}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* RIGHT: Editorial Evolution Notes for the Selected Part */}
-      <div className="space-y-6">
-        <div className="border-b border-[var(--border-subtle)] pb-5">
-          <div className="font-mono-data text-xs" style={{ color: accent }}>
-            Part · {activePart.label}
-          </div>
-          <h2 className="font-display mt-1 text-2xl font-normal text-[var(--text-primary)] sm:text-3xl">
+      {/* RIGHT: Bouncy Evolution Cards */}
+      <div className="bubbly-card flex flex-col p-5 sm:p-6">
+        <div className="border-b-2 border-[var(--border-subtle)] pb-4">
+          <span
+            className="inline-block rounded-xl border-2 border-[#1b1826] px-3 py-0.5 text-xs font-extrabold text-white shadow-[0_2px_0_#1b1826]"
+            style={{ backgroundColor: accent }}
+          >
+            ✨ {activePart.label}
+          </span>
+          <h2 className="font-display mt-2.5 text-2xl font-bold text-[var(--text-primary)]">
             {activePart.principleTitle}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+          <p className="mt-1 text-sm font-semibold text-[var(--text-secondary)]">
             {activePart.principleSummary}
           </p>
         </div>
 
-        <div className="divide-y divide-[var(--border-subtle)]">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {activePart.variations.map((v) => {
             const sp = SPECIES_BY_ID[v.speciesId];
             if (!sp) return null;
@@ -381,40 +394,41 @@ export function AnatomyExplorer({
                 key={sp.id}
                 type="button"
                 onClick={() => onSelectSpecies(sp)}
-                className="group flex w-full items-start gap-4 py-4 text-left transition-colors hover:bg-[var(--bg-surface)] sm:px-2"
+                className="bubbly-card-sm group flex flex-col p-3 text-left transition-transform hover:-translate-y-0.5"
               >
-                <img
-                  src={media.imagePath}
-                  alt={sp.name}
-                  className="h-16 w-20 shrink-0 rounded border border-[var(--border-subtle)] object-cover"
-                  style={
-                    sp.imageObjectPosition
-                      ? { objectPosition: sp.imageObjectPosition }
-                      : undefined
-                  }
-                />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <div className="flex flex-wrap items-baseline gap-2">
-                      <span className="font-display text-lg font-medium text-[var(--text-primary)] group-hover:underline">
+                <div className="flex items-center gap-3">
+                  <img
+                    src={media.imagePath}
+                    alt={sp.name}
+                    className="h-14 w-16 shrink-0 rounded-xl border-2 border-[var(--border-strong)] object-cover"
+                    style={
+                      sp.imageObjectPosition
+                        ? { objectPosition: sp.imageObjectPosition }
+                        : undefined
+                    }
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="font-display truncate text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-warm)]">
                         {sp.name}
                       </span>
-                      <span className="text-xs text-[var(--text-muted)]">
-                        {country?.name} · {biome.shortLabel}
-                      </span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
                     </div>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] group-hover:text-[var(--text-primary)]" />
+                    <div className="text-[11px] font-bold text-[var(--text-muted)]">
+                      {country?.name} · {biome.shortLabel}
+                    </div>
                   </div>
-                  <div
-                    className="mt-1 text-xs font-medium"
-                    style={{ color: accent }}
-                  >
-                    {v.headline}
-                  </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                    {v.whyEvolved}
-                  </p>
                 </div>
+
+                <div
+                  className="mt-2.5 text-xs font-extrabold"
+                  style={{ color: accent }}
+                >
+                  {v.headline}
+                </div>
+                <p className="mt-1 text-xs leading-snug font-semibold text-[var(--text-secondary)]">
+                  {v.whyEvolved}
+                </p>
               </button>
             );
           })}

@@ -1,5 +1,6 @@
 import { Check, Plus } from "lucide-react";
 import { BIOMES, COUNTRIES, getMediaForSpecies } from "../data";
+import { getLineageTheme } from "../data/lineageThemes";
 import type { SpeciesEntry } from "../types";
 
 interface SpeciesCardProps {
@@ -19,83 +20,76 @@ export function SpeciesCard({
   const media = getMediaForSpecies(species.id);
   const country = COUNTRIES[species.primaryCountry];
   const biome = BIOMES[species.biome];
+  const theme = getLineageTheme(species.familyId);
   const isTree = species.domain === "tree";
 
   const metric = isTree
-    ? `${species.treeVisuals!.maxHeightMeters} m · ${species.treeVisuals!.maxAgeYears.toLocaleString("en-CA")} yr`
-    : `${species.animalVisuals!.weightKg} kg · ${species.animalVisuals!.bodyLengthCm} cm`;
+    ? `${species.treeVisuals!.maxHeightMeters}m · ${species.treeVisuals!.maxAgeYears.toLocaleString("en-CA")}yr`
+    : `${species.animalVisuals!.weightKg}kg · ${species.animalVisuals!.bodyLengthCm}cm`;
 
   return (
     <article
       onClick={() => onSelect(species)}
-      className="group flex cursor-pointer flex-col"
+      className="bubbly-card group flex cursor-pointer flex-col overflow-hidden transition-transform duration-150 hover:-translate-y-1"
     >
-      {/* Pure unobstructed photograph */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md border border-[var(--border-subtle)] bg-[var(--bg-muted)]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden border-b-[2.5px] border-[var(--border-strong)] bg-[var(--bg-muted)]">
         <img
           src={media.imagePath}
           alt={`${species.name} (${species.scientificName})`}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           style={
             species.imageObjectPosition || media.objectPosition
               ? { objectPosition: species.imageObjectPosition || media.objectPosition }
               : undefined
           }
         />
+
+        <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-xl border-2 border-[#1b1826] bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-[#1b1826] shadow-[0_2px_0_#1b1826]">
+          <span>{theme.emoji}</span>
+          <span>{country?.name}</span>
+        </span>
+
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleCompare(species.id);
+          }}
+          aria-label={
+            isCompared
+              ? `Remove ${species.name} from compare`
+              : `Add ${species.name} to compare`
+          }
+          className={`absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-xl border-2 border-[#1b1826] px-2.5 py-0.5 text-[11px] font-extrabold shadow-[0_2px_0_#1b1826] transition-colors ${
+            isCompared
+              ? "bg-[#facc15] text-[#1b1826]"
+              : "bg-white text-[#1b1826] hover:bg-[#ffedd5]"
+          }`}
+        >
+          {isCompared ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
+          <span>VS</span>
+        </button>
       </div>
 
-      {/* Calm editorial caption below */}
-      <div className="mt-3 flex flex-1 flex-col">
-        <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
-          <span>
-            {country?.name}
-            {species.nativeCountries.length > 1
-              ? ` +${species.nativeCountries.length - 1}`
-              : ""}{" "}
-            · {biome.shortLabel}
-          </span>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onToggleCompare(species.id);
-            }}
-            aria-label={
-              isCompared
-                ? `Remove ${species.name} from compare`
-                : `Add ${species.name} to compare`
-            }
-            className={`inline-flex items-center gap-1 transition-colors ${
-              isCompared
-                ? "font-medium text-[var(--accent-warm)]"
-                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            {isCompared ? (
-              <>
-                <Check className="h-3 w-3" />
-                Comparing
-              </>
-            ) : (
-              <>
-                <Plus className="h-3 w-3" />
-                Compare
-              </>
-            )}
-          </button>
-        </div>
-
-        <h3 className="font-display mt-1 text-xl leading-snug font-medium text-[var(--text-primary)] group-hover:underline">
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="font-display text-xl leading-tight font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-warm)]">
           {species.name}
         </h3>
-
-        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+        <p className="mt-1.5 line-clamp-2 text-xs leading-snug font-semibold text-[var(--text-secondary)]">
           {species.variationTagline}
         </p>
 
-        <div className="font-mono-data mt-2 text-[11px] text-[var(--text-muted)]">
-          {metric}
+        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+          <span
+            className="rounded-lg border border-[#1b1826] px-2 py-0.5 text-[10px] font-extrabold text-white"
+            style={{ backgroundColor: biome.color }}
+          >
+            {biome.shortLabel}
+          </span>
+          <span className="font-mono-data text-[11px] font-bold text-[var(--text-muted)]">
+            {metric}
+          </span>
         </div>
       </div>
     </article>

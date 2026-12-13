@@ -9,6 +9,7 @@ import {
   FAMILIES,
   FAMILIES_BY_ID,
 } from "../data";
+import { getLineageTheme } from "../data/lineageThemes";
 import type { Biome, Domain, SpeciesEntry } from "../types";
 
 interface ExploreViewProps {
@@ -107,14 +108,13 @@ export function ExploreView({
 
   return (
     <div className="space-y-8">
-      {/* Calm Editorial Header (Zero SaaS Hero Box!) */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl font-normal text-[var(--text-primary)]">
-            All Living Species &amp; Trees
+          <h1 className="font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+            🦁 All {ALL_SPECIES.length} Living Species &amp; Trees
           </h1>
-          <p className="mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
-            {ALL_SPECIES.length} present-day animal species and regional tree variations across {Object.keys(COUNTRIES).length} countries. Select a lineage to view its distribution map.
+          <p className="mt-1 max-w-xl text-sm font-semibold text-[var(--text-secondary)]">
+            {ALL_SPECIES.length} present-day animal species and tree variations across {Object.keys(COUNTRIES).length} countries.
           </p>
         </div>
 
@@ -201,32 +201,35 @@ export function ExploreView({
           ))}
         </div>
 
-        <div className="flex items-center gap-x-5 gap-y-2 overflow-x-auto pb-1 text-sm">
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 text-xs">
           <button
             type="button"
             onClick={() => setSelectedFamilyId("all")}
-            className={`shrink-0 transition-colors ${
+            className={`shrink-0 rounded-2xl border-2 px-3 py-1.5 font-extrabold transition-all ${
               selectedFamilyId === "all"
-                ? "font-medium text-[var(--text-primary)] underline decoration-2 underline-offset-6"
-                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                ? "border-[var(--border-strong)] bg-[#1b1826] text-white shadow-[0_3px_0_var(--border-strong)] dark:bg-white dark:text-[#1b1826]"
+                : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
             }`}
           >
-            All lineages
+            All 19
           </button>
           {visibleFamilies.map((fam) => {
+            const t = getLineageTheme(fam.id);
             const active = selectedFamilyId === fam.id;
             return (
               <button
                 key={fam.id}
                 type="button"
                 onClick={() => setSelectedFamilyId(active ? "all" : fam.id)}
-                className={`shrink-0 whitespace-nowrap transition-colors ${
+                style={active ? { backgroundColor: t.color } : undefined}
+                className={`flex shrink-0 items-center gap-1.5 rounded-2xl border-2 px-3 py-1.5 font-extrabold whitespace-nowrap transition-all ${
                   active
-                    ? "font-medium text-[var(--text-primary)] underline decoration-2 underline-offset-6"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    ? "border-[var(--border-strong)] text-white shadow-[0_3px_0_var(--border-strong)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
                 }`}
               >
-                {fam.name}
+                <span>{t.emoji}</span>
+                <span>{t.shortName}</span>
               </button>
             );
           })}

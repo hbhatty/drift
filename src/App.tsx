@@ -24,11 +24,11 @@ import { PlayView } from "./views/PlayView";
 import { RankingsView } from "./views/RankingsView";
 
 export function App() {
-  // Default straight to the 1-by-1 Strongest Species walkthrough!
   const [view, setView] = useState<AppView>("rankings");
+  // Default to BRIGHT bubbly mode!
   const [darkMode, setDarkMode] = useState<boolean>(() => {
-    if (typeof window === "undefined") return true;
-    return window.localStorage.getItem("wildbranch_theme") !== "light";
+    if (typeof window === "undefined") return false;
+    return window.localStorage.getItem("wildbranch_bubbly_theme") === "dark";
   });
   const [selectedSpecies, setSelectedSpecies] = useState<SpeciesEntry | null>(null);
   const [selectedExtinct, setSelectedExtinct] =
@@ -40,7 +40,7 @@ export function App() {
   const [partsTarget, setPartsTarget] = useState<{
     familyId: string;
     partId?: string | null;
-  }>({ familyId: "foxes", partId: null });
+  }>({ familyId: "sharks", partId: null });
   const [rankingsFamilyId, setRankingsFamilyId] = useState<string | null>("bears");
   const [progress, setProgress] = useState<JournalProgress>(() => loadProgress());
 
@@ -48,10 +48,10 @@ export function App() {
     const root = document.documentElement;
     if (darkMode) {
       root.classList.add("dark");
-      window.localStorage.setItem("wildbranch_theme", "dark");
+      window.localStorage.setItem("wildbranch_bubbly_theme", "dark");
     } else {
       root.classList.remove("dark");
-      window.localStorage.setItem("wildbranch_theme", "light");
+      window.localStorage.setItem("wildbranch_bubbly_theme", "light");
     }
   }, [darkMode]);
 
@@ -121,35 +121,49 @@ export function App() {
     );
   }
 
-  const navItems: Array<{ id: AppView; label: string; count?: number }> = [
-    { id: "rankings", label: "Strongest" },
-    { id: "parts", label: "Parts" },
-    { id: "atlas", label: "Atlas" },
-    { id: "explore", label: "All Species" },
-    { id: "compare", label: "Compare", count: comparedIds.length },
-    { id: "play", label: "Quiz" },
+  const navItems: Array<{
+    id: AppView;
+    label: string;
+    emoji: string;
+    activeBg: string;
+    count?: number;
+  }> = [
+    { id: "rankings", label: "Strongest", emoji: "🏆", activeBg: "#ff5c28" },
+    { id: "parts", label: "Tap Parts", emoji: "🔍", activeBg: "#0077ff" },
+    { id: "atlas", label: "World Map", emoji: "🗺️", activeBg: "#0ea5e9" },
+    { id: "explore", label: "All 103", emoji: "🦁", activeBg: "#f59e0b" },
+    { id: "compare", label: "VS Lab", emoji: "⚡", activeBg: "#8b5cf6", count: comparedIds.length },
+    { id: "play", label: "Play", emoji: "🎮", activeBg: "#ec4899" },
   ];
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[var(--bg-page)] text-[var(--text-primary)]">
-      {/* Minimal Human-Centered Editorial Navigation */}
-      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/92 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          {/* Wordmark */}
+      {/* Playful Bubbly Header */}
+      <header className="sticky top-0 z-40 border-b-[2.5px] border-[var(--border-strong)] bg-[var(--bg-surface)]/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6">
+          {/* Playful Wordmark */}
           <button
             type="button"
             onClick={() => setView("rankings")}
-            className="py-3.5 text-left"
+            className="flex shrink-0 items-center gap-2 text-left transition-transform hover:scale-[1.02]"
           >
-            <span className="font-display text-xl font-medium tracking-tight text-[var(--text-primary)]">
-              WildBranch
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-[var(--border-strong)] bg-[#ff5c28] text-xl shadow-[0_3px_0_var(--border-strong)]">
+              🐾
             </span>
+            <div className="hidden sm:block">
+              <div className="font-display text-xl leading-none font-bold text-[var(--text-primary)]">
+                WildBranch
+              </div>
+              <div className="text-[11px] font-bold text-[var(--text-muted)]">
+                Alive vs. Extinct
+              </div>
+            </div>
           </button>
 
-          {/* Clean Underlined Navigation Links */}
+          {/* Tactile Push-Button Nav */}
           <nav
             aria-label="Main navigation"
-            className="flex items-center gap-4 overflow-x-auto sm:gap-6"
+            className="flex items-center gap-1.5 overflow-x-auto py-1"
           >
             {navItems.map((item) => {
               const active = view === item.id;
@@ -158,33 +172,39 @@ export function App() {
                   key={item.id}
                   type="button"
                   onClick={() => setView(item.id)}
-                  className={`relative shrink-0 py-4 text-xs font-medium transition-colors sm:text-[13px] ${
+                  aria-label={item.label}
+                  style={active ? { backgroundColor: item.activeBg } : undefined}
+                  className={`flex shrink-0 items-center gap-1.5 rounded-2xl border-2 px-3 py-1.5 text-xs font-extrabold transition-all sm:px-3.5 sm:text-[13px] ${
                     active
-                      ? "text-[var(--text-primary)]"
-                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                      ? "border-[var(--border-strong)] text-white shadow-[0_3px_0_var(--border-strong)]"
+                      : "border-transparent text-[var(--text-secondary)] hover:border-[var(--border-subtle)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]"
                   }`}
                 >
-                  <span>{item.label}</span>
+                  <span className="text-sm">{item.emoji}</span>
+                  <span className="hidden md:inline">{item.label}</span>
                   {item.count !== undefined && item.count > 0 && (
-                    <span className="font-mono-data ml-1 text-[10px] text-[var(--text-muted)]">
-                      ({item.count})
+                    <span
+                      className={`rounded-full px-1.5 py-0.2 font-mono-data text-[10px] ${
+                        active
+                          ? "bg-black/20 text-white"
+                          : "bg-[var(--bg-muted)] text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {item.count}
                     </span>
-                  )}
-                  {active && (
-                    <span className="absolute right-0 bottom-0 left-0 h-[2px] bg-[var(--text-primary)]" />
                   )}
                 </button>
               );
             })}
           </nav>
 
-          {/* Quiet Theme Toggle */}
+          {/* Theme Toggle */}
           <button
             type="button"
             onClick={() => setDarkMode((d) => !d)}
-            aria-label={darkMode ? "Switch to light paper mode" : "Switch to dark ink mode"}
-            title={darkMode ? "Light Paper" : "Dark Ink"}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]"
+            aria-label={darkMode ? "Switch to bright mode" : "Switch to dark mode"}
+            title={darkMode ? "Bright Mode" : "Night Mode"}
+            className="btn-push flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-muted)] text-[var(--text-primary)]"
           >
             {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -192,7 +212,7 @@ export function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
         {view === "rankings" && (
           <RankingsView
             initialFamilyId={rankingsFamilyId}
@@ -250,13 +270,10 @@ export function App() {
         )}
       </main>
 
-      {/* Quiet Editorial Footer */}
-      <footer className="mt-16 border-t border-[var(--border-subtle)] py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-[var(--text-muted)] sm:px-6">
-          <span>
-            WildBranch — {ALL_SPECIES.length + EXTINCT_SPECIES.length} living &amp; extinct species across {FAMILIES.length} lineages
-          </span>
-          <span>Photos sourced from Wikimedia Commons (credited on each entry)</span>
+      {/* Playful Footer */}
+      <footer className="mt-14 border-t-[2.5px] border-[var(--border-strong)] bg-[var(--bg-surface)] py-6 text-center text-xs font-semibold text-[var(--text-muted)]">
+        <div className="mx-auto max-w-6xl px-4">
+          🐾 WildBranch — {ALL_SPECIES.length + EXTINCT_SPECIES.length} living &amp; extinct species across {FAMILIES.length} lineages · Photos from Wikimedia Commons
         </div>
       </footer>
 

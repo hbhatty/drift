@@ -65,14 +65,13 @@ export function CompareView({
 
   return (
     <div className="space-y-8">
-      {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl font-normal text-[var(--text-primary)]">
-            Side-by-Side Comparison
+          <h1 className="font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+            ⚡ Side-by-Side VS Lab
           </h1>
-          <p className="mt-2 text-sm text-[var(--text-secondary)]">
-            Compare up to three species on height, weight, foliage, geographic distance, and climate adaptation.
+          <p className="mt-1 text-sm font-semibold text-[var(--text-secondary)]">
+            Put 2 or 3 species head-to-head on size, lifespan, distance apart, and climate stats!
           </p>
         </div>
 
@@ -97,8 +96,7 @@ export function CompareView({
         </select>
       </div>
 
-      {/* Quiet Preset Links */}
-      <div className="flex items-center gap-x-5 gap-y-2 overflow-x-auto pb-1 text-xs">
+      <div className="flex items-center gap-2 overflow-x-auto pb-2 text-xs">
         {COMPARISON_PRESETS.map((preset) => {
           const isActive =
             preset.speciesIds.length === comparedIds.length &&
@@ -108,10 +106,10 @@ export function CompareView({
               key={preset.id}
               type="button"
               onClick={() => onSetComparedIds(preset.speciesIds)}
-              className={`shrink-0 whitespace-nowrap transition-colors ${
+              className={`shrink-0 rounded-2xl border-2 px-3.5 py-1.5 font-extrabold whitespace-nowrap transition-all ${
                 isActive
-                  ? "font-semibold text-[var(--text-primary)] underline underline-offset-4"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  ? "border-[var(--border-strong)] bg-[#8b5cf6] text-white shadow-[0_3px_0_var(--border-strong)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
               }`}
             >
               {preset.title}

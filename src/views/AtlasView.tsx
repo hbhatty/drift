@@ -75,14 +75,13 @@ export function AtlasView({
 
   return (
     <div className="space-y-8">
-      {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl font-normal text-[var(--text-primary)]">
-            World Distribution Atlas
+          <h1 className="font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+            🗺️ World Species Map
           </h1>
-          <p className="mt-2 text-sm text-[var(--text-secondary)]">
-            Select any shaded country to inspect its native animal species and regional tree variations together.
+          <p className="mt-1 text-sm font-semibold text-[var(--text-secondary)]">
+            Tap any blue country on the map to see its native animals and regional trees!
           </p>
         </div>
 
@@ -146,8 +145,7 @@ export function AtlasView({
         }}
       />
 
-      {/* Quiet Country Index */}
-      <div className="flex items-center gap-x-4 gap-y-2 overflow-x-auto pb-1 text-xs">
+      <div className="flex items-center gap-2 overflow-x-auto pb-2 text-xs">
         {FEATURED_COUNTRIES.map((iso) => {
           const c = COUNTRIES[iso];
           if (!c) return null;
@@ -158,14 +156,14 @@ export function AtlasView({
               key={iso}
               type="button"
               onClick={() => setSelectedCountryIso(iso)}
-              className={`shrink-0 whitespace-nowrap transition-colors ${
+              className={`shrink-0 rounded-2xl border-2 px-3 py-1.5 font-extrabold whitespace-nowrap transition-all ${
                 active
-                  ? "font-semibold text-[var(--text-primary)] underline underline-offset-4"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  ? "border-[var(--border-strong)] bg-[#facc15] text-[#1b1826] shadow-[0_3px_0_var(--border-strong)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
               }`}
             >
               {c.name}{" "}
-              <span className="font-mono-data text-[10px] opacity-65">{count}</span>
+              <span className="font-mono-data text-[10px] opacity-75">({count})</span>
             </button>
           );
         })}

@@ -75,10 +75,6 @@ export function PlayView({
   }, [scope]);
 
   const rank = getNaturalistRank(progress.discoveredIds.length);
-  const accuracy =
-    progress.totalAnswered > 0
-      ? Math.round((progress.totalCorrect / progress.totalAnswered) * 100)
-      : 0;
 
   function startMode(mode: GameMode) {
     let questions: ActiveQuestion[] = [];
@@ -192,24 +188,26 @@ export function PlayView({
   if (!session) {
     return (
       <div className="space-y-8">
-      {/* Field Journal Banner */}
-        <section className="border-b border-[var(--border-subtle)] pb-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+        <section
+          className="bubbly-card p-6 text-white"
+          style={{ backgroundColor: "#ec4899" }}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h1 className="font-display text-4xl font-normal text-[var(--text-primary)]">
-                Visual Identification Quiz
+              <h1 className="font-display text-3xl font-bold drop-shadow-[0_2px_0_rgba(27,24,38,0.3)] sm:text-4xl">
+                🎮 Play &amp; Guess the Species!
               </h1>
-              <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
-                Pinpoint native countries on the map, tell sibling variations apart by sight, or pair animals with trees from the same homeland.
+              <p className="mt-1 max-w-2xl text-sm font-bold text-white/95">
+                Pinpoint countries on the map, spot sibling variations, or pair animals with trees from the same homeland.
               </p>
             </div>
 
-            <div className="flex items-center gap-6 font-mono-data text-xs text-[var(--text-secondary)]">
-              <span>{rank.title}</span>
+            <div className="flex items-center gap-3 rounded-2xl border-2 border-[#1b1826] bg-white px-4 py-2 font-mono-data text-xs font-extrabold text-[#1b1826] shadow-[0_3px_0_#1b1826]">
+              <span>🏅 {rank.title}</span>
+              <span>·</span>
               <span>
-                {progress.discoveredIds.length}/{ALL_SPECIES.length} logged
+                {progress.discoveredIds.length}/{ALL_SPECIES.length}
               </span>
-              <span>{progress.totalAnswered > 0 ? `${accuracy}% acc` : "—"}</span>
             </div>
           </div>
         </section>
@@ -259,64 +257,75 @@ export function PlayView({
           </div>
         </div>
 
-        {/* 3 Clean Editorial Mode Columns */}
-        <div className="grid gap-8 md:grid-cols-3">
+        {/* 3 Bubbly Playable Mode Cards */}
+        <div className="grid gap-5 md:grid-cols-3">
           {[
             {
               mode: "where-in-world" as GameMode,
-              number: "01",
+              emoji: "🗺️",
+              color: "#0077ff",
               title: "Where in the World?",
-              subtitle: "Interactive map",
+              subtitle: "Click on the live map",
               description:
-                "Study a photo of an animal or tree, then click its native country on the map or pick from four regions.",
+                "Study a photo of an animal or tree, then click its native country right on the world map!",
               best: progress.bestScores["where-in-world"],
             },
             {
               mode: "variation-showdown" as GameMode,
-              number: "02",
+              emoji: "🔥",
+              color: "#ff5c28",
               title: "Variation Showdown",
-              subtitle: "Same-family recognition",
+              subtitle: "Same-family photo challenge",
               description:
-                "Compare four variations from the exact same lineage—four maples, four owls, or four bears—and match the trait.",
+                "Face 4 variations from the exact same lineage—4 sharks, 4 maples, or 4 bears—and pick the right one!",
               best: progress.bestScores["variation-showdown"],
             },
             {
               mode: "biome-detective" as GameMode,
-              number: "03",
+              emoji: "🌍",
+              color: "#10b981",
               title: "Homeland Pairs",
-              subtitle: "Animals & trees together",
+              subtitle: "Match animals & trees",
               description:
-                "Given an animal from Japan, Canada, or India, pick the native tree variation that shares its country.",
+                "Given an animal from Japan, Canada, or Brazil, spot the native tree that shares its country!",
               best: progress.bestScores["biome-detective"],
             },
           ].map((card) => (
             <div
               key={card.mode}
-              className="flex flex-col justify-between border-t border-[var(--border-strong)] pt-5"
+              className="bubbly-card flex flex-col justify-between overflow-hidden"
             >
               <div>
-                <div className="flex items-center justify-between font-mono-data text-[11px] text-[var(--text-muted)]">
-                  <span>{card.number}</span>
-                  <span>{card.subtitle}</span>
+                <div
+                  className="flex items-center justify-between border-b-[2.5px] border-[var(--border-strong)] px-5 py-3 text-white"
+                  style={{ backgroundColor: card.color }}
+                >
+                  <span className="text-2xl">{card.emoji}</span>
+                  <span className="rounded-full bg-black/20 px-2.5 py-0.5 text-[11px] font-extrabold">
+                    {card.subtitle}
+                  </span>
                 </div>
-                <h2 className="font-display mt-3 text-2xl font-normal text-[var(--text-primary)]">
-                  {card.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {card.description}
-                </p>
+                <div className="p-5">
+                  <h2 className="font-display text-2xl font-bold text-[var(--text-primary)]">
+                    {card.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-snug font-semibold text-[var(--text-secondary)]">
+                    {card.description}
+                  </p>
+                </div>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4">
-                <span className="font-mono-data text-xs text-[var(--text-muted)]">
+              <div className="flex items-center justify-between border-t-2 border-[var(--border-subtle)] px-5 py-3.5">
+                <span className="font-mono-data text-xs font-extrabold text-[var(--text-muted)]">
                   Best: {card.best > 0 ? `${card.best}` : "—"}
                 </span>
                 <button
                   type="button"
                   onClick={() => startMode(card.mode)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-warm)] hover:underline"
+                  style={{ backgroundColor: card.color }}
+                  className="btn-push inline-flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-extrabold text-white"
                 >
-                  Start
+                  Play Now
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>

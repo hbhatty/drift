@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnatomyExplorer } from "../components/AnatomyExplorer";
 import { ANATOMY_BY_FAMILY_ID, FAMILIES } from "../data";
+import { getLineageTheme } from "../data/lineageThemes";
 import type { Domain, SpeciesEntry } from "../types";
 
 interface PartsViewProps {
@@ -18,7 +19,7 @@ export function PartsView({
   const [selectedFamilyId, setSelectedFamilyId] = useState<string>(
     initialFamilyId && ANATOMY_BY_FAMILY_ID[initialFamilyId]
       ? initialFamilyId
-      : "foxes"
+      : "sharks"
   );
 
   useEffect(() => {
@@ -34,27 +35,26 @@ export function PartsView({
       : FAMILIES.filter((f) => f.domain === domainFilter);
 
   const activeSpec =
-    ANATOMY_BY_FAMILY_ID[selectedFamilyId] ?? ANATOMY_BY_FAMILY_ID["foxes"];
+    ANATOMY_BY_FAMILY_ID[selectedFamilyId] ?? ANATOMY_BY_FAMILY_ID["sharks"];
 
   return (
-    <div className="space-y-8">
-      {/* Editorial Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl font-normal text-[var(--text-primary)]">
-            Anatomy &amp; Evolution by Part
+          <h1 className="font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+            🔍 Tap a Part, See How It Evolved!
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
-            Click different parts of an animal or tree to see how each feature evolved differently across countries and climates.
+          <p className="mt-1 text-sm font-semibold text-[var(--text-secondary)]">
+            Pick any animal or tree below and click its parts to compare how different countries mutated it.
           </p>
         </div>
 
-        <div className="flex items-center gap-4 text-xs">
+        <div className="flex items-center gap-2">
           {(
             [
-              { id: "all", label: "All" },
-              { id: "animal", label: "Animals" },
-              { id: "tree", label: "Trees" },
+              { id: "all", label: "All 19" },
+              { id: "animal", label: "🦁 Animals" },
+              { id: "tree", label: "🌳 Trees" },
             ] as const
           ).map((tab) => (
             <button
@@ -73,10 +73,10 @@ export function PartsView({
                   }
                 }
               }}
-              className={`transition-colors ${
+              className={`btn-push rounded-2xl px-3.5 py-1.5 text-xs font-extrabold ${
                 domainFilter === tab.id
-                  ? "font-semibold text-[var(--text-primary)] underline underline-offset-4"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  ? "bg-[#1b1826] text-white dark:bg-white dark:text-[#1b1826]"
+                  : "bg-[var(--bg-surface)] text-[var(--text-primary)]"
               }`}
             >
               {tab.label}
@@ -85,22 +85,25 @@ export function PartsView({
         </div>
       </div>
 
-      {/* Quiet Text Lineage Index */}
-      <div className="flex items-center gap-x-5 gap-y-2 overflow-x-auto pb-1 text-sm">
+      {/* Bubbly Emoji Lineage Shelf */}
+      <div className="flex gap-2 overflow-x-auto pb-2">
         {visibleFamilies.map((fam) => {
+          const t = getLineageTheme(fam.id);
           const active = selectedFamilyId === fam.id;
           return (
             <button
               key={fam.id}
               type="button"
               onClick={() => setSelectedFamilyId(fam.id)}
-              className={`shrink-0 whitespace-nowrap transition-colors ${
+              style={active ? { backgroundColor: t.color } : undefined}
+              className={`flex shrink-0 items-center gap-1.5 rounded-2xl border-2 px-3.5 py-1.5 text-xs font-extrabold transition-all ${
                 active
-                  ? "font-medium text-[var(--text-primary)] underline decoration-2 underline-offset-6"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  ? "border-[var(--border-strong)] text-white shadow-[0_3px_0_var(--border-strong)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
               }`}
             >
-              {fam.name}
+              <span>{t.emoji}</span>
+              <span>{t.shortName}</span>
             </button>
           );
         })}
