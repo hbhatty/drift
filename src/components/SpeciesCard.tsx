@@ -79,8 +79,8 @@ export function SpeciesCard({
           title={isCompared ? "Pinned to Compare Lab" : "Add to Compare Lab"}
           className={`absolute top-2.5 right-2.5 flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold backdrop-blur-sm transition-colors ${
             isCompared
-              ? "bg-[var(--accent-forest)] text-white"
-              : "bg-black/55 text-white/95 hover:bg-black/80"
+              ? "bg-white text-zinc-950"
+              : "bg-black/60 text-white/95 hover:bg-black/85"
           }`}
         >
           {isCompared ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
@@ -105,7 +105,7 @@ export function SpeciesCard({
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <h3 className="font-display text-lg leading-tight font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-forest)]">
+            <h3 className="font-display text-lg leading-tight font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-sky)]">
               {species.name}
             </h3>
             <p className="font-mono-data mt-0.5 text-[11px] italic text-[var(--text-muted)]">
@@ -115,7 +115,7 @@ export function SpeciesCard({
           {isDiscovered && (
             <span
               title="Logged in your Field Journal"
-              className="mt-0.5 shrink-0 rounded-full bg-[var(--accent-forest-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-forest)]"
+              className="mt-0.5 shrink-0 rounded-full bg-[var(--accent-primary-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--text-primary)]"
             >
               Logged
             </span>

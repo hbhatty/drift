@@ -1,5 +1,6 @@
 import {
   Compass,
+  Crosshair,
   Gamepad2,
   Globe2,
   Moon,
@@ -20,19 +21,24 @@ import {
 import { AtlasView } from "./views/AtlasView";
 import { CompareView } from "./views/CompareView";
 import { ExploreView } from "./views/ExploreView";
+import { PartsView } from "./views/PartsView";
 import { PlayView } from "./views/PlayView";
 
 export function App() {
   const [view, setView] = useState<AppView>("explore");
   const [darkMode, setDarkMode] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    return window.localStorage.getItem("wildbranch_theme") === "dark";
+    if (typeof window === "undefined") return true;
+    return window.localStorage.getItem("wildbranch_theme") !== "light";
   });
   const [selectedSpecies, setSelectedSpecies] = useState<SpeciesEntry | null>(null);
   const [comparedIds, setComparedIds] = useState<string[]>(
     COMPARISON_PRESETS[0].speciesIds
   );
   const [atlasCountryIso, setAtlasCountryIso] = useState<string | null>("392");
+  const [partsTarget, setPartsTarget] = useState<{
+    familyId: string;
+    partId?: string | null;
+  }>({ familyId: "foxes", partId: null });
   const [progress, setProgress] = useState<JournalProgress>(() => loadProgress());
 
   useEffect(() => {
@@ -81,6 +87,11 @@ export function App() {
     setView("atlas");
   }
 
+  function handleOpenParts(familyId: string, partId?: string | null) {
+    setPartsTarget({ familyId, partId: partId ?? null });
+    setView("parts");
+  }
+
   function handleFinishGame(
     mode: GameMode,
     score: number,
@@ -109,10 +120,11 @@ export function App() {
     badge?: string;
   }> = [
     { id: "explore", label: "Explore", icon: Sprout },
+    { id: "parts", label: "Parts Lab", icon: Crosshair },
     { id: "atlas", label: "World Atlas", icon: Globe2 },
     {
       id: "compare",
-      label: "Compare Lab",
+      label: "Compare",
       icon: Scale,
       badge: comparedIds.length > 0 ? String(comparedIds.length) : undefined,
     },
@@ -123,21 +135,21 @@ export function App() {
     <div className="min-h-screen overflow-x-clip bg-[var(--bg-page)] text-[var(--text-primary)]">
       {/* Top Sticky Header */}
       <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/88 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
           {/* Brand */}
           <button
             type="button"
             onClick={() => setView("explore")}
             className="flex items-center gap-2.5 text-left"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-forest)] text-white shadow-sm">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-sm">
               <Compass className="h-5 w-5" />
             </div>
             <div>
-              <div className="font-display text-lg leading-none font-semibold tracking-tight">
+              <div className="font-display text-base leading-none font-bold tracking-tight sm:text-lg">
                 WildBranch
               </div>
-              <div className="hidden text-[10px] font-medium text-[var(--text-muted)] sm:block">
+              <div className="hidden text-[10px] font-medium text-[var(--text-muted)] md:block">
                 World Species &amp; Tree Variations
               </div>
             </div>
@@ -146,7 +158,7 @@ export function App() {
           {/* Navigation Tabs */}
           <nav
             aria-label="Main navigation"
-            className="flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1"
+            className="flex items-center gap-0.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 sm:gap-1"
           >
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -156,7 +168,8 @@ export function App() {
                   key={item.id}
                   type="button"
                   onClick={() => setView(item.id)}
-                  className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors sm:px-4 ${
+                  aria-label={item.label}
+                  className={`flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3.5 ${
                     active
                       ? "bg-[var(--text-primary)] text-[var(--bg-page)]"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -166,10 +179,10 @@ export function App() {
                   <span className="hidden sm:inline">{item.label}</span>
                   {item.badge && (
                     <span
-                      className={`rounded-full px-1.5 py-0.2 font-mono-data text-[10px] ${
+                      className={`rounded-full px-1.5 font-mono-data text-[10px] ${
                         active
-                          ? "bg-white/20 text-[var(--bg-page)]"
-                          : "bg-[var(--accent-forest-soft)] text-[var(--accent-forest)]"
+                          ? "bg-black/15 text-[var(--bg-page)]"
+                          : "bg-[var(--bg-muted)] text-[var(--text-primary)]"
                       }`}
                     >
                       {item.badge}
@@ -184,7 +197,7 @@ export function App() {
           <div className="flex items-center gap-2">
             <div
               title="Field Journal species discovered"
-              className="hidden items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono-data text-[11px] font-semibold text-[var(--accent-forest)] md:flex"
+              className="hidden items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono-data text-[11px] font-semibold text-[var(--text-primary)] lg:flex"
             >
               <span>{progress.discoveredIds.length}</span>
               <span className="text-[var(--text-muted)]">/ {ALL_SPECIES.length}</span>
@@ -193,8 +206,8 @@ export function App() {
             <button
               type="button"
               onClick={() => setDarkMode((d) => !d)}
-              aria-label={darkMode ? "Switch to light parchment theme" : "Switch to dark canopy theme"}
-              title={darkMode ? "Parchment Light Mode" : "Night Canopy Dark Mode"}
+              aria-label={darkMode ? "Switch to light neutral theme" : "Switch to dark neutral theme"}
+              title={darkMode ? "Light Neutral Mode" : "Dark Neutral Mode"}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
             >
               {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -212,7 +225,16 @@ export function App() {
             onSelectSpecies={handleSelectSpecies}
             onToggleCompare={handleToggleCompare}
             onCompareBatch={handleCompareBatch}
+            onOpenParts={handleOpenParts}
             onJumpToPlay={() => setView("play")}
+          />
+        )}
+
+        {view === "parts" && (
+          <PartsView
+            initialFamilyId={partsTarget.familyId}
+            initialPartId={partsTarget.partId}
+            onSelectSpecies={handleSelectSpecies}
           />
         )}
 
@@ -261,6 +283,10 @@ export function App() {
         onSelectSpecies={handleSelectSpecies}
         onToggleCompare={handleToggleCompare}
         onOpenCountryInAtlas={handleOpenCountryInAtlas}
+        onOpenParts={(familyId, partId) => {
+          setSelectedSpecies(null);
+          handleOpenParts(familyId, partId);
+        }}
       />
     </div>
   );

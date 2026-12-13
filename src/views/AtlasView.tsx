@@ -79,8 +79,8 @@ export function AtlasView({
       {/* Header & Controls */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[var(--accent-forest)] uppercase">
-            <Compass className="h-3.5 w-3.5" />
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase">
+            <Compass className="h-3.5 w-3.5 text-[var(--accent-sky)]" />
             Interactive Global Distribution
           </div>
           <h1 className="font-display mt-1 text-3xl font-semibold text-[var(--text-primary)]">
@@ -113,7 +113,7 @@ export function AtlasView({
             value={familyFilter}
             onChange={(e) => setFamilyFilter(e.target.value)}
             aria-label="Filter map by family"
-            className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--accent-forest)] focus:outline-none"
+            className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
           >
             <option value="all">All 12 Families</option>
             {FAMILIES.map((f) => (
@@ -127,7 +127,7 @@ export function AtlasView({
             value={biomeFilter}
             onChange={(e) => setBiomeFilter(e.target.value as "all" | Biome)}
             aria-label="Filter map by biome"
-            className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--accent-forest)] focus:outline-none"
+            className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
           >
             <option value="all">All Biomes</option>
             {Object.values(BIOMES).map((b) => (
@@ -165,7 +165,7 @@ export function AtlasView({
               onClick={() => setSelectedCountryIso(iso)}
               className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                 active
-                  ? "border-[var(--accent-amber)] bg-[var(--accent-amber)] text-white"
+                  ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-page)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
               }`}
             >
@@ -183,7 +183,7 @@ export function AtlasView({
       <section className="surface-card rounded-3xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--accent-forest-soft)] font-mono-data text-base font-bold text-[var(--accent-forest)]">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] font-mono-data text-base font-bold text-[var(--text-primary)]">
               {selectedCountry?.code ?? "GL"}
             </div>
             <div>
@@ -199,11 +199,11 @@ export function AtlasView({
           </div>
 
           <div className="flex items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 font-semibold text-amber-800 dark:text-amber-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-amber-soft)] px-3 py-1 font-semibold text-[var(--accent-amber)]">
               <PawPrint className="h-3.5 w-3.5" />
               {countryAnimals.length} Animals
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 font-semibold text-emerald-800 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-sky-soft)] px-3 py-1 font-semibold text-[var(--accent-sky)]">
               <Trees className="h-3.5 w-3.5" />
               {countryTrees.length} Trees
             </span>
@@ -240,7 +240,7 @@ export function AtlasView({
             {countryTrees.length > 0 && (
               <div>
                 <h3 className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-wide text-[var(--text-secondary)] uppercase">
-                  <Trees className="h-3.5 w-3.5 text-[var(--accent-forest)]" />
+                  <Trees className="h-3.5 w-3.5 text-[var(--accent-sky)]" />
                   Native Tree Variations in {selectedCountry?.name}
                 </h3>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

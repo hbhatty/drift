@@ -1,4 +1,5 @@
 import type { FamilyGroup, MediaCredit, SpeciesEntry } from "../types";
+import { ALL_ANATOMY, ANATOMY_BY_FAMILY_ID } from "./anatomy";
 import { ANIMAL_SPECIES } from "./animals";
 import { BIOMES, CONSERVATION_LABELS, COUNTRIES } from "./countries";
 import { FAMILIES } from "./families";
@@ -35,6 +36,8 @@ export function getSpeciesByFamily(familyId: string): SpeciesEntry[] {
 }
 
 export {
+  ALL_ANATOMY,
+  ANATOMY_BY_FAMILY_ID,
   ANIMAL_SPECIES,
   BIOMES,
   COMPARISON_PRESETS,

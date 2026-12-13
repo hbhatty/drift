@@ -203,8 +203,8 @@ export function PlayView({
         <section className="surface-card rounded-3xl p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[var(--accent-forest)] uppercase">
-                <Gamepad2 className="h-3.5 w-3.5" />
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase">
+                <Gamepad2 className="h-3.5 w-3.5 text-[var(--accent-sky)]" />
                 Visual Identification Challenges
               </div>
               <h1 className="font-display mt-1 text-3xl font-semibold text-[var(--text-primary)]">
@@ -224,7 +224,7 @@ export function PlayView({
                 <div className="font-display text-lg font-semibold text-[var(--text-primary)]">
                   {rank.title}
                 </div>
-                <div className="font-mono-data text-[11px] text-[var(--accent-forest)]">
+                <div className="font-mono-data text-[11px] text-[var(--accent-sky)]">
                   {progress.discoveredIds.length}/{ALL_SPECIES.length} species logged
                 </div>
               </div>
@@ -311,7 +311,7 @@ export function PlayView({
                 onClick={() => setRoundCount(n)}
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
                   roundCount === n
-                    ? "bg-[var(--accent-forest)] text-white"
+                    ? "bg-[var(--text-primary)] text-[var(--bg-page)]"
                     : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
                 }`}
               >
@@ -329,7 +329,7 @@ export function PlayView({
               title: "Where in the World?",
               badge: "Interactive Map",
               icon: Compass,
-              accent: "#245c43",
+              accent: "#27272a",
               description:
                 "Study a photo of a fox, oak, pine, or penguin—then click its native country directly on the world map or choose from 4 countries.",
               best: progress.bestScores["where-in-world"],
@@ -415,7 +415,7 @@ export function PlayView({
     return (
       <div className="mx-auto max-w-2xl">
         <div className="surface-card rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--accent-forest-soft)] text-[var(--accent-forest)]">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]">
             <Trophy className="h-8 w-8" />
           </div>
           <h2 className="font-display mt-4 text-3xl font-semibold text-[var(--text-primary)]">
@@ -427,7 +427,7 @@ export function PlayView({
 
           <div className="mt-6 grid grid-cols-3 gap-3">
             <div className="rounded-2xl bg-[var(--bg-muted)]/60 p-4">
-              <div className="font-mono-data text-2xl font-bold text-[var(--accent-forest)]">
+              <div className="font-mono-data text-2xl font-bold text-[var(--accent-sky)]">
                 {session.score}
               </div>
               <div className="text-xs text-[var(--text-muted)]">Total Points</div>
@@ -450,7 +450,7 @@ export function PlayView({
             <button
               type="button"
               onClick={() => startMode(session.mode)}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-forest)] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--text-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--bg-page)] hover:opacity-90"
             >
               <RotateCcw className="h-4 w-4" />
               Play Again
@@ -491,7 +491,7 @@ export function PlayView({
 
         <div className="hidden h-2 w-48 overflow-hidden rounded-full bg-[var(--bg-muted)] sm:block">
           <div
-            className="h-full rounded-full bg-[var(--accent-forest)] transition-all duration-300"
+            className="h-full rounded-full bg-[var(--text-primary)] transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -501,7 +501,7 @@ export function PlayView({
             <Flame className="h-4 w-4" />
             {session.streak} streak
           </span>
-          <span className="font-mono-data rounded-full bg-[var(--accent-forest-soft)] px-3 py-1 text-[var(--accent-forest)]">
+          <span className="font-mono-data rounded-full bg-[var(--bg-muted)] px-3 py-1 text-[var(--text-primary)]">
             {session.score} pts
           </span>
         </div>
@@ -543,7 +543,7 @@ export function PlayView({
                       key={clue}
                       className="rounded-xl bg-[var(--bg-muted)]/60 px-3 py-2 text-xs text-[var(--text-primary)]"
                     >
-                      <strong className="text-[var(--accent-forest)]">Clue {idx + 1}:</strong>{" "}
+                      <strong className="text-[var(--accent-sky)]">Clue {idx + 1}:</strong>{" "}
                       {clue}
                     </div>
                   ))}
@@ -557,7 +557,7 @@ export function PlayView({
                         cluesRevealed: session.cluesRevealed + 1,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--accent-forest)] hover:text-[var(--text-primary)]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     Reveal Visual Clue ({session.cluesRevealed}/3, -15 pts)
@@ -599,7 +599,7 @@ export function PlayView({
                     <button
                       type="button"
                       onClick={() => onSelectSpecies(currentQ.species)}
-                      className="text-xs font-semibold text-[var(--accent-forest)] hover:underline"
+                      className="text-xs font-semibold text-[var(--accent-sky)] hover:underline"
                     >
                       Inspect Full Sheet
                     </button>
@@ -651,7 +651,7 @@ export function PlayView({
 
             <div>
               <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">
-                <MapPin className="h-3.5 w-3.5 text-[var(--accent-forest)]" />
+                <MapPin className="h-3.5 w-3.5 text-[var(--accent-sky)]" />
                 Quick Country Choices (or click anywhere on the map above)
               </div>
               <div className="grid grid-cols-2 gap-2.5">
@@ -661,7 +661,7 @@ export function PlayView({
                   const isCorrect = currentQ.species.nativeCountries.includes(iso);
                   const isPicked = session.mapGuessedIso === iso;
                   let style =
-                    "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-forest)]";
+                    "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]";
                   if (session.answered) {
                     if (isCorrect) {
                       style = "border-emerald-500 bg-emerald-500/15 font-semibold";
@@ -715,7 +715,7 @@ export function PlayView({
                 />
               )}
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold tracking-wide text-[var(--accent-forest)] uppercase">
+                <div className="text-xs font-semibold tracking-wide text-[var(--accent-sky)] uppercase">
                   {currentQ.kind === "variation-showdown"
                     ? `${currentQ.familyName} Variation Showdown`
                     : `Homeland Pair · ${COUNTRIES[currentQ.targetCountryIso]?.flag} ${COUNTRIES[currentQ.targetCountryIso]?.name}`}
@@ -736,7 +736,7 @@ export function PlayView({
               const isCorrect = opt.id === currentQ.correctSpeciesId;
               const isPicked = session.selectedOptionId === opt.id;
               let ring =
-                "border-[var(--border-subtle)] hover:-translate-y-0.5 hover:border-[var(--accent-forest)]";
+                "border-[var(--border-subtle)] hover:-translate-y-0.5 hover:border-[var(--border-strong)]";
               if (session.answered) {
                 if (isCorrect) {
                   ring = "border-emerald-500 ring-2 ring-emerald-500/40";

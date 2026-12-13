@@ -129,7 +129,42 @@ export interface ComparisonPreset {
   speciesIds: string[];
 }
 
-export type AppView = "explore" | "atlas" | "compare" | "play";
+export type AppView = "explore" | "parts" | "atlas" | "compare" | "play";
+
+export interface PartVariationNote {
+  speciesId: string;
+  headline: string;   // crisp 3-6 word trait e.g. "15 cm heat-radiating radar ears"
+  whyEvolved: string; // concise explanation of evolutionary reason
+}
+
+export interface AnatomyPartHotspot {
+  id: string;
+  label: string;
+  x: number; // 0-100 percentage on SVG diagram
+  y: number; // 0-100 percentage on SVG diagram
+  principleTitle: string;
+  principleSummary: string;
+  variations: PartVariationNote[];
+}
+
+export interface FamilyAnatomySpec {
+  familyId: string;
+  diagramType:
+    | "fox"
+    | "bear"
+    | "cat"
+    | "owl"
+    | "deer"
+    | "penguin"
+    | "maple"
+    | "oak"
+    | "pine"
+    | "eucalyptus"
+    | "baobab"
+    | "cherry";
+  subtitle: string;
+  parts: AnatomyPartHotspot[];
+}
 
 export type GameMode = "where-in-world" | "variation-showdown" | "biome-detective";
 

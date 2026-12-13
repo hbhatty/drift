@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  Crosshair,
   Globe2,
   PawPrint,
   Scale,
@@ -27,6 +28,7 @@ interface ExploreViewProps {
   onSelectSpecies: (species: SpeciesEntry) => void;
   onToggleCompare: (speciesId: string) => void;
   onCompareBatch: (speciesIds: string[]) => void;
+  onOpenParts: (familyId: string) => void;
   onJumpToPlay: () => void;
 }
 
@@ -38,6 +40,7 @@ export function ExploreView({
   onSelectSpecies,
   onToggleCompare,
   onCompareBatch,
+  onOpenParts,
   onJumpToPlay,
 }: ExploreViewProps) {
   const [domainFilter, setDomainFilter] = useState<"all" | Domain>("all");
@@ -137,8 +140,8 @@ export function ExploreView({
       <section className="surface-card relative overflow-hidden rounded-3xl p-6 sm:p-8">
         <div className="grid items-center gap-6 lg:grid-cols-[1.35fr_1fr]">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-forest-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-forest)]">
-              <Globe2 className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)]">
+              <Globe2 className="h-3.5 w-3.5 text-[var(--accent-sky)]" />
               63 Real Variations · 12 Lineages · 45 Countries
             </div>
             <h1 className="font-display mt-3 text-3xl leading-tight font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
@@ -152,27 +155,35 @@ export function ExploreView({
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
-                onClick={() => jumpToFamily("animal", "foxes")}
+                onClick={() => onOpenParts("foxes")}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-[var(--bg-page)] transition-opacity hover:opacity-90"
               >
-                <PawPrint className="h-3.5 w-3.5" />
-                Explore Foxes Across Countries
+                <Crosshair className="h-3.5 w-3.5" />
+                Click Body &amp; Tree Parts
+              </button>
+              <button
+                type="button"
+                onClick={() => jumpToFamily("animal", "foxes")}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-muted)]"
+              >
+                <PawPrint className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
+                Explore Foxes
               </button>
               <button
                 type="button"
                 onClick={() => jumpToFamily("tree", "maples")}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-forest)] px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-muted)]"
               >
-                <Trees className="h-3.5 w-3.5" />
+                <Trees className="h-3.5 w-3.5 text-[var(--accent-sky)]" />
                 Explore Maple Variations
               </button>
               <button
                 type="button"
                 onClick={onJumpToPlay}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-amber)]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)]"
               >
                 <Sparkles className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
-                Play Visual Games
+                Play Games
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -248,7 +259,7 @@ export function ExploreView({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search species, country, trait..."
                 aria-label="Search species, country, or trait"
-                className="w-56 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-1.5 pr-8 pl-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-forest)] focus:outline-none sm:w-64"
+                className="w-56 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-1.5 pr-8 pl-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none sm:w-64"
               />
               {query && (
                 <button
@@ -266,7 +277,7 @@ export function ExploreView({
               value={biomeFilter}
               onChange={(e) => setBiomeFilter(e.target.value as "all" | Biome)}
               aria-label="Filter by biome"
-              className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--accent-forest)] focus:outline-none"
+              className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
             >
               <option value="all">All Biomes</option>
               {Object.values(BIOMES).map((b) => (
@@ -280,7 +291,7 @@ export function ExploreView({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortKey)}
               aria-label="Sort species"
-              className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--accent-forest)] focus:outline-none"
+              className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
             >
               <option value="default">Sort: Family Group</option>
               <option value="north-south">Latitude: North → South</option>
@@ -322,7 +333,7 @@ export function ExploreView({
                 }
                 className={`flex shrink-0 items-center gap-2.5 rounded-2xl border p-1.5 pr-3.5 text-left transition-all ${
                   active
-                    ? "border-[var(--accent-forest)] bg-[var(--accent-forest)] text-white shadow-sm"
+                    ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-page)] shadow-sm"
                     : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                 }`}
               >
@@ -339,10 +350,10 @@ export function ExploreView({
                     <span
                       className={`rounded-full px-1.5 py-0.5 text-[9px] uppercase ${
                         active
-                          ? "bg-white/20 text-white"
+                          ? "bg-black/15 text-[var(--bg-page)]"
                           : fam.domain === "tree"
-                            ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                            : "bg-amber-500/15 text-amber-800 dark:text-amber-300"
+                            ? "bg-[var(--accent-sky-soft)] text-[var(--accent-sky)]"
+                            : "bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]"
                       }`}
                     >
                       {fam.domain}
@@ -377,7 +388,7 @@ export function ExploreView({
               <h2 className="font-display mt-2 text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
                 {activeFamily.name} Across the World
               </h2>
-              <p className="mt-1 text-sm font-medium text-[var(--accent-forest)]">
+              <p className="mt-1 text-sm font-medium text-[var(--accent-sky)]">
                 {activeFamily.tagline}
               </p>
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -387,14 +398,22 @@ export function ExploreView({
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <button
                   type="button"
+                  onClick={() => onOpenParts(activeFamily.id)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-[var(--bg-page)] hover:opacity-90"
+                >
+                  <Crosshair className="h-3.5 w-3.5" />
+                  Click {activeFamily.domain === "tree" ? "Tree Parts" : "Body Parts"} &amp; Evolution
+                </button>
+                <button
+                  type="button"
                   onClick={() =>
                     onCompareBatch(filteredSpecies.slice(0, 3).map((s) => s.id))
                   }
                   disabled={filteredSpecies.length < 2}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-forest)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-muted)] disabled:opacity-40"
                 >
                   <Scale className="h-3.5 w-3.5" />
-                  Compare Top {Math.min(3, filteredSpecies.length)} Side-by-Side
+                  Compare Top {Math.min(3, filteredSpecies.length)}
                 </button>
                 <button
                   type="button"
@@ -438,7 +457,7 @@ export function ExploreView({
               setBiomeFilter("all");
               setQuery("");
             }}
-            className="mt-4 rounded-full bg-[var(--accent-forest)] px-4 py-2 text-xs font-semibold text-white"
+            className="mt-4 rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-[var(--bg-page)]"
           >
             Reset All Filters
           </button>
@@ -459,7 +478,7 @@ export function ExploreView({
               <button
                 type="button"
                 onClick={() => handleDomainChange("animal")}
-                className="text-xs font-semibold text-[var(--accent-forest)] hover:underline"
+                className="text-xs font-semibold text-[var(--accent-sky)] hover:underline"
               >
                 Filter Animals ({animalCount}) →
               </button>
@@ -493,7 +512,7 @@ export function ExploreView({
               <button
                 type="button"
                 onClick={() => handleDomainChange("tree")}
-                className="text-xs font-semibold text-[var(--accent-forest)] hover:underline"
+                className="text-xs font-semibold text-[var(--accent-sky)] hover:underline"
               >
                 Filter Trees ({treeCount}) →
               </button>

@@ -133,27 +133,27 @@ export function WorldMap({
 
   function getCountryFill(iso: string): string {
     if (mode === "game") {
-      if (correctSet.has(iso)) return "#248257";
-      if (wrongCountryIso && iso === wrongCountryIso) return "#dc4c3e";
-      if (selectedCountryIso === iso) return "#d97706";
-      if (hoveredCountry?.iso === iso && interactive) return "var(--accent-forest)";
+      if (correctSet.has(iso)) return "#22c55e";
+      if (wrongCountryIso && iso === wrongCountryIso) return "#ef4444";
+      if (selectedCountryIso === iso) return "#f59e0b";
+      if (hoveredCountry?.iso === iso && interactive) return "#52525b";
       return "var(--bg-map-land)";
     }
 
     if (selectedCountryIso === iso) {
-      return "#c26a1f";
+      return "#f59e0b";
     }
 
     if (highlightedSet.has(iso)) {
-      return "var(--accent-forest)";
+      return "#525260";
     }
 
     const count = countryCounts.get(iso) ?? 0;
     if (count === 0) return "var(--bg-map-land)";
-    if (mode === "family") return "rgba(45, 106, 79, 0.58)";
-    if (count >= 6) return "#1f5940";
-    if (count >= 3) return "#367b5b";
-    return "#6ca186";
+    if (mode === "family") return "#475569";
+    if (count >= 6) return "#525b70";
+    if (count >= 3) return "#3d4454";
+    return "#2f3542";
   }
 
   return (
@@ -276,13 +276,13 @@ export function WorldMap({
               >
                 <circle
                   r={r + 2.5 / Math.sqrt(zoom)}
-                  fill={isTree ? "#15803d" : "#c26a1f"}
-                  fillOpacity={hoveredPin?.id === sp.id ? 0.38 : 0.2}
+                  fill={isTree ? "#38bdf8" : "#f59e0b"}
+                  fillOpacity={hoveredPin?.id === sp.id ? 0.42 : 0.22}
                 />
                 <circle
                   r={r}
-                  fill={isTree ? "#22c55e" : "#f59e0b"}
-                  stroke="#121b17"
+                  fill={isTree ? "#38bdf8" : "#f59e0b"}
+                  stroke="#09090b"
                   strokeWidth={1.2 / Math.sqrt(zoom)}
                 />
               </g>
@@ -299,7 +299,7 @@ export function WorldMap({
               <span
                 className="inline-block h-2.5 w-2.5 rounded-full"
                 style={{
-                  backgroundColor: hoveredPin.domain === "tree" ? "#22c55e" : "#f59e0b",
+                  backgroundColor: hoveredPin.domain === "tree" ? "#38bdf8" : "#f59e0b",
                 }}
               />
               <div>
@@ -343,7 +343,7 @@ export function WorldMap({
             Animal species
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#22c55e] ring-1 ring-[#121b17]/40" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#38bdf8] ring-1 ring-black/40" />
             Tree variation
           </span>
         </div>

@@ -1,5 +1,6 @@
 import {
   Check,
+  Crosshair,
   ExternalLink,
   MapPin,
   Scale,
@@ -10,6 +11,7 @@ import {
 import { useEffect, useState } from "react";
 import {
   ALL_SPECIES,
+  ANATOMY_BY_FAMILY_ID,
   BIOMES,
   CONSERVATION_LABELS,
   COUNTRIES,
@@ -32,6 +34,7 @@ interface SpeciesDetailModalProps {
   onSelectSpecies: (species: SpeciesEntry) => void;
   onToggleCompare: (speciesId: string) => void;
   onOpenCountryInAtlas: (isoNumeric: string) => void;
+  onOpenParts?: (familyId: string, partId?: string | null) => void;
 }
 
 type SeasonKey = "spring" | "summer" | "autumn" | "winter";
@@ -43,12 +46,16 @@ export function SpeciesDetailModal({
   onSelectSpecies,
   onToggleCompare,
   onOpenCountryInAtlas,
+  onOpenParts,
 }: SpeciesDetailModalProps) {
   const [season, setSeason] = useState<SeasonKey>("autumn");
+  const [selectedPartId, setSelectedPartId] = useState<string>("");
 
   useEffect(() => {
     if (!species) return;
     setSeason(species.treeVisuals?.foliageType === "evergreen" ? "summer" : "autumn");
+    const spec = ANATOMY_BY_FAMILY_ID[species.familyId];
+    setSelectedPartId(spec?.parts[0]?.id ?? "");
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -163,8 +170,8 @@ export function SpeciesDetailModal({
                 onClick={() => onToggleCompare(species.id)}
                 className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
                   isCompared
-                    ? "bg-[var(--accent-forest)] text-white"
-                    : "bg-white/95 text-[#17231d] hover:bg-white"
+                    ? "bg-[var(--accent-sky)] text-zinc-950"
+                    : "bg-white/95 text-zinc-950 hover:bg-white"
                 }`}
               >
                 {isCompared ? <Check className="h-3.5 w-3.5" /> : <Scale className="h-3.5 w-3.5" />}
@@ -183,7 +190,7 @@ export function SpeciesDetailModal({
             href={media.sourceUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 font-medium text-[var(--accent-forest)] hover:underline"
+            className="inline-flex items-center gap-1 font-medium text-[var(--accent-sky)] hover:underline"
           >
             Wikimedia / Wikipedia Source <ExternalLink className="h-3 w-3" />
           </a>
@@ -193,13 +200,73 @@ export function SpeciesDetailModal({
         <div className="space-y-6 p-5 sm:p-6">
           {/* Evolutionary Divergence Callout */}
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-            <div className="text-xs font-semibold tracking-wide text-[var(--accent-forest)] uppercase">
+            <div className="text-xs font-semibold tracking-wide text-[var(--accent-sky)] uppercase">
               Why This Variation Looks Like This
             </div>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-primary)]">
               {species.whyItDiverged}
             </p>
           </div>
+
+          {/* Clickable Parts Evolution Breakdown for This Species */}
+          {(() => {
+            const anatomySpec = ANATOMY_BY_FAMILY_ID[species.familyId];
+            if (!anatomySpec) return null;
+            const activePart =
+              anatomySpec.parts.find((p) => p.id === selectedPartId) ??
+              anatomySpec.parts[0];
+            const myNote = activePart?.variations.find(
+              (v) => v.speciesId === species.id
+            );
+            return (
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[var(--text-secondary)] uppercase">
+                    <Crosshair className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
+                    Click Parts to See Why Each Evolved
+                  </span>
+                  {onOpenParts && activePart && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenParts(species.familyId, activePart.id)}
+                      className="text-xs font-semibold text-[var(--accent-sky)] hover:underline"
+                    >
+                      Compare {activePart.label} across all {family?.name} →
+                    </button>
+                  )}
+                </div>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {anatomySpec.parts.map((part) => {
+                    const active = part.id === activePart?.id;
+                    return (
+                      <button
+                        key={part.id}
+                        type="button"
+                        onClick={() => setSelectedPartId(part.id)}
+                        className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
+                          active
+                            ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-page)]"
+                            : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                        }`}
+                      >
+                        {part.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                {myNote && (
+                  <div className="mt-3 rounded-xl bg-[var(--bg-muted)]/60 p-3">
+                    <div className="text-xs font-semibold text-[var(--text-primary)]">
+                      {myNote.headline}
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {myNote.whyEvolved}
+                    </p>
+                  </div>
+                )}
+              </div>
+            );
+          })()}
 
           {/* Domain-Specific Visual Panel */}
           {isTree && species.treeVisuals ? (
@@ -370,7 +437,7 @@ export function SpeciesDetailModal({
               <ul className="space-y-2 text-sm text-[var(--text-primary)]">
                 {species.visualClues.map((clue) => (
                   <li key={clue} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-forest)]" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-sky)]" />
                     <span>{clue}</span>
                   </li>
                 ))}
@@ -399,7 +466,7 @@ export function SpeciesDetailModal({
                         onClose();
                         onOpenCountryInAtlas(iso);
                       }}
-                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-forest)]"
+                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                     >
                       <span>{c.flag}</span>
                       <span>{c.name}</span>
@@ -414,7 +481,7 @@ export function SpeciesDetailModal({
           <div>
             <div className="mb-2 flex items-center justify-between">
               <span className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[var(--text-secondary)] uppercase">
-                <MapPin className="h-3.5 w-3.5 text-[var(--accent-forest)]" />
+                <MapPin className="h-3.5 w-3.5 text-[var(--accent-sky)]" />
                 Native Distribution
               </span>
               <button
@@ -423,7 +490,7 @@ export function SpeciesDetailModal({
                   onClose();
                   onOpenCountryInAtlas(species.primaryCountry);
                 }}
-                className="text-xs font-semibold text-[var(--accent-forest)] hover:underline"
+                className="text-xs font-semibold text-[var(--accent-sky)] hover:underline"
               >
                 Open {primaryCountry?.name} in World Atlas →
               </button>
@@ -441,7 +508,7 @@ export function SpeciesDetailModal({
           {countryNeighbors.length > 0 && (
             <div>
               <div className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[var(--text-secondary)] uppercase">
-                <Trees className="h-3.5 w-3.5 text-[var(--accent-forest)]" />
+                <Trees className="h-3.5 w-3.5 text-[var(--accent-sky)]" />
                 Also Native to {primaryCountry?.flag} {primaryCountry?.name}
               </div>
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -452,7 +519,7 @@ export function SpeciesDetailModal({
                       key={other.id}
                       type="button"
                       onClick={() => onSelectSpecies(other)}
-                      className="flex items-center gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 text-left transition-colors hover:border-[var(--accent-forest)]"
+                      className="flex items-center gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 text-left transition-colors hover:border-[var(--border-strong)]"
                     >
                       <img
                         src={otherMedia.imagePath}

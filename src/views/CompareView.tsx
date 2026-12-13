@@ -69,8 +69,8 @@ export function CompareView({
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[var(--accent-forest)] uppercase">
-            <Scale className="h-3.5 w-3.5" />
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase">
+            <Scale className="h-3.5 w-3.5 text-[var(--accent-sky)]" />
             Side-by-Side Variation Lab
           </div>
           <h1 className="font-display mt-1 text-3xl font-semibold text-[var(--text-primary)]">
@@ -87,7 +87,7 @@ export function CompareView({
             value={pickerValue}
             onChange={(e) => handleAdd(e.target.value)}
             aria-label="Add a species to compare"
-            className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--accent-forest)] focus:outline-none"
+            className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--text-primary)] focus:outline-none"
           >
             <option value="">+ Add species to compare ({activeSpecies.length}/3)</option>
             {FAMILIES.map((fam) => (
@@ -123,7 +123,7 @@ export function CompareView({
                 onClick={() => onSetComparedIds(preset.speciesIds)}
                 className={`shrink-0 rounded-2xl border px-3.5 py-2 text-left transition-all ${
                   isActive
-                    ? "border-[var(--accent-forest)] bg-[var(--accent-forest)] text-white"
+                    ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-page)]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                 }`}
               >
@@ -139,13 +139,13 @@ export function CompareView({
 
       {/* Geographic Separation Callout */}
       {distanceInfo && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--accent-forest-soft)] px-4 py-2.5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs">
           <span className="flex items-center gap-1.5 font-medium text-[var(--text-primary)]">
-            <MapPin className="h-3.5 w-3.5 text-[var(--accent-forest)]" />
+            <MapPin className="h-3.5 w-3.5 text-[var(--accent-sky)]" />
             <strong>{activeSpecies[0].name}</strong> ({formatLatitude(activeSpecies[0].coordinates[1])}) ↔{" "}
             <strong>{activeSpecies[1].name}</strong> ({formatLatitude(activeSpecies[1].coordinates[1])})
           </span>
-          <span className="font-mono-data font-semibold text-[var(--accent-forest)]">
+          <span className="font-mono-data font-semibold text-[var(--accent-sky)]">
             {formatDistanceKm(distanceInfo.km)} apart · Δ {distanceInfo.latDiff}° latitude
           </span>
         </div>
@@ -223,7 +223,7 @@ export function CompareView({
                     <button
                       type="button"
                       onClick={() => onSelectSpecies(sp)}
-                      className="font-display mt-1 text-left text-xl font-semibold text-[var(--text-primary)] hover:text-[var(--accent-forest)]"
+                      className="font-display mt-1 text-left text-xl font-semibold text-[var(--text-primary)] hover:text-[var(--accent-sky)]"
                     >
                       {sp.name}
                     </button>

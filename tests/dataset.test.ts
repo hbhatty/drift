@@ -3,7 +3,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import worldAtlasRaw from "world-atlas/countries-110m.json";
 import {
+  ALL_ANATOMY,
   ALL_SPECIES,
+  ANATOMY_BY_FAMILY_ID,
   ANIMAL_SPECIES,
   BIOMES,
   COMPARISON_PRESETS,
@@ -90,6 +92,33 @@ describe("WildBranch dataset integrity", () => {
       expect(preset.speciesIds.length).toBeGreaterThanOrEqual(2);
       for (const id of preset.speciesIds) {
         expect(SPECIES_BY_ID[id], `Invalid preset species ${id}`).toBeDefined();
+      }
+    }
+  });
+
+  it("has complete clickable anatomy parts covering every family and species", () => {
+    expect(ALL_ANATOMY).toHaveLength(FAMILIES.length);
+    for (const family of FAMILIES) {
+      const spec = ANATOMY_BY_FAMILY_ID[family.id];
+      expect(spec, `Missing anatomy spec for ${family.id}`).toBeDefined();
+      expect(spec.parts.length).toBeGreaterThanOrEqual(4);
+
+      const familySpeciesIds = ALL_SPECIES.filter((s) => s.familyId === family.id).map(
+        (s) => s.id
+      );
+
+      for (const part of spec.parts) {
+        expect(part.x).toBeGreaterThanOrEqual(5);
+        expect(part.x).toBeLessThanOrEqual(95);
+        expect(part.y).toBeGreaterThanOrEqual(5);
+        expect(part.y).toBeLessThanOrEqual(95);
+        const covered = new Set(part.variations.map((v) => v.speciesId));
+        for (const spId of familySpeciesIds) {
+          expect(
+            covered.has(spId),
+            `Species ${spId} missing from ${family.id}.${part.id}`
+          ).toBe(true);
+        }
       }
     }
   });
