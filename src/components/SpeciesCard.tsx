@@ -1,5 +1,5 @@
 import { Check, Plus } from "lucide-react";
-import { BIOMES, COUNTRIES, getMediaForSpecies } from "../data";
+import { BIOMES, COUNTRIES, getMediaForSpecies, getPopCultureForSpecies } from "../data";
 import { getLineageTheme } from "../data/lineageThemes";
 import type { SpeciesEntry } from "../types";
 
@@ -21,6 +21,7 @@ export function SpeciesCard({
   const country = COUNTRIES[species.primaryCountry];
   const biome = BIOMES[species.biome];
   const theme = getLineageTheme(species.familyId);
+  const cast = getPopCultureForSpecies(species.id);
   const isTree = species.domain === "tree";
 
   const metric = isTree
@@ -79,6 +80,13 @@ export function SpeciesCard({
         <p className="mt-1.5 line-clamp-2 text-xs leading-snug font-semibold text-[var(--text-secondary)]">
           {species.variationTagline}
         </p>
+
+        {cast.length > 0 && (
+          <div className="mt-2 truncate rounded-xl border border-[#1b1826]/20 bg-[#fff7ed] px-2 py-1 text-[11px] font-extrabold text-[#1b1826] dark:bg-[#2a243d] dark:text-white">
+            🎬 {cast[0].character} ({cast[0].work})
+            {cast.length > 1 ? ` +${cast.length - 1}` : ""}
+          </div>
+        )}
 
         <div className="mt-auto flex items-center justify-between gap-2 pt-3">
           <span

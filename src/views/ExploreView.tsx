@@ -8,6 +8,7 @@ import {
   COUNTRIES,
   FAMILIES,
   FAMILIES_BY_ID,
+  getPopCultureForSpecies,
 } from "../data";
 import { getLineageTheme } from "../data/lineageThemes";
 import type { Biome, Domain, SpeciesEntry } from "../types";
@@ -37,6 +38,7 @@ export function ExploreView({
   const [domainFilter, setDomainFilter] = useState<"all" | Domain>("all");
   const [selectedFamilyId, setSelectedFamilyId] = useState<string>("all");
   const [biomeFilter, setBiomeFilter] = useState<"all" | Biome>("all");
+  const [famousOnly, setFamousOnly] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<SortKey>("default");
   const [query, setQuery] = useState("");
 
@@ -53,17 +55,23 @@ export function ExploreView({
       if (domainFilter !== "all" && s.domain !== domainFilter) return false;
       if (selectedFamilyId !== "all" && s.familyId !== selectedFamilyId) return false;
       if (biomeFilter !== "all" && s.biome !== biomeFilter) return false;
+      const cast = getPopCultureForSpecies(s.id);
+      if (famousOnly && cast.length === 0) return false;
       if (!q) return true;
       const countryNames = s.nativeCountries
         .map((iso) => COUNTRIES[iso]?.name.toLowerCase() ?? "")
         .join(" ");
       const familyName = FAMILIES_BY_ID[s.familyId]?.name.toLowerCase() ?? "";
+      const castText = cast
+        .map((c) => `${c.character} ${c.work} ${c.medium}`.toLowerCase())
+        .join(" ");
       return (
         s.name.toLowerCase().includes(q) ||
         s.scientificName.toLowerCase().includes(q) ||
         s.variationTagline.toLowerCase().includes(q) ||
         countryNames.includes(q) ||
         familyName.includes(q) ||
+        castText.includes(q) ||
         BIOMES[s.biome].label.toLowerCase().includes(q)
       );
     });
@@ -90,7 +98,7 @@ export function ExploreView({
       });
     }
     return list;
-  }, [domainFilter, selectedFamilyId, biomeFilter, sortBy, query]);
+  }, [domainFilter, selectedFamilyId, biomeFilter, famousOnly, sortBy, query]);
 
   const activeFamily =
     selectedFamilyId !== "all" ? FAMILIES_BY_ID[selectedFamilyId] : null;
@@ -126,7 +134,7 @@ export function ExploreView({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search species, country..."
+              placeholder="Search species, anime, movie..."
               aria-label="Search species, country, or trait"
               className="w-48 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-1.5 pr-7 pl-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none sm:w-56"
             />
@@ -172,7 +180,7 @@ export function ExploreView({
 
       {/* Domain & Lineage Text Index */}
       <div className="space-y-3">
-        <div className="flex items-center gap-5 text-xs">
+        <div className="flex flex-wrap items-center gap-3 text-xs">
           {(
             [
               { id: "all", label: `All (${ALL_SPECIES.length})` },
@@ -190,15 +198,27 @@ export function ExploreView({
               key={tab.id}
               type="button"
               onClick={() => handleDomainChange(tab.id)}
-              className={`transition-colors ${
+              className={`btn-push rounded-2xl px-3.5 py-1.5 font-extrabold transition-colors ${
                 domainFilter === tab.id
-                  ? "font-semibold text-[var(--text-primary)] underline underline-offset-4"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  ? "bg-[#1b1826] text-white dark:bg-white dark:text-[#1b1826]"
+                  : "bg-[var(--bg-surface)] text-[var(--text-primary)]"
               }`}
             >
               {tab.label}
             </button>
           ))}
+
+          <button
+            type="button"
+            onClick={() => setFamousOnly((f) => !f)}
+            className={`btn-push rounded-2xl px-3.5 py-1.5 font-extrabold transition-colors ${
+              famousOnly
+                ? "bg-[#ec4899] text-white"
+                : "bg-[#fff7ed] text-[#1b1826] dark:bg-[#2a243d] dark:text-white"
+            }`}
+          >
+            🎬 Anime &amp; Movie Stars
+          </button>
         </div>
 
         <div className="flex items-center gap-2 overflow-x-auto pb-2 text-xs">

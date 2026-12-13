@@ -10,9 +10,11 @@ import {
   BIOMES,
   COMPARISON_PRESETS,
   COUNTRIES,
+  EXTINCT_SPECIES,
   FAMILIES,
   FAMILIES_BY_ID,
   MEDIA_MANIFEST,
+  POP_CULTURE_BY_SPECIES,
   SPECIES_BY_ID,
   TREE_SPECIES,
 } from "../src/data";
@@ -120,6 +122,19 @@ describe("WildBranch dataset integrity", () => {
           ).toBe(true);
         }
       }
+    }
+  });
+
+  it("maps every pop-culture character entry to a valid living or extinct species ID", () => {
+    const validIds = new Set([
+      ...ALL_SPECIES.map((s) => s.id),
+      ...EXTINCT_SPECIES.map((e) => e.id),
+    ]);
+    const keys = Object.keys(POP_CULTURE_BY_SPECIES);
+    expect(keys.length).toBeGreaterThanOrEqual(35);
+    for (const id of keys) {
+      expect(validIds.has(id), `Invalid pop-culture species ID: ${id}`).toBe(true);
+      expect(POP_CULTURE_BY_SPECIES[id].length).toBeGreaterThan(0);
     }
   });
 });

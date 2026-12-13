@@ -5,6 +5,10 @@ import { BIOMES, CONSERVATION_LABELS, COUNTRIES } from "./countries";
 import { EXTINCT_SPECIES } from "./extinct";
 import { FAMILIES } from "./families";
 import mediaManifestJson from "./media-manifest.json";
+import {
+  POP_CULTURE_BY_SPECIES,
+  getPopCultureForSpecies,
+} from "./popCulture";
 import { COMPARISON_PRESETS } from "./presets";
 import { TREE_SPECIES } from "./trees";
 
@@ -46,5 +50,7 @@ export {
   COUNTRIES,
   EXTINCT_SPECIES,
   FAMILIES,
+  POP_CULTURE_BY_SPECIES,
   TREE_SPECIES,
+  getPopCultureForSpecies,
 };

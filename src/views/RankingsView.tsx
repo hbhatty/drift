@@ -6,7 +6,8 @@ import {
   Share2,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { FAMILIES_BY_ID } from "../data";
+import { PopCultureStrip } from "../components/PopCultureCast";
+import { FAMILIES_BY_ID, getPopCultureForSpecies } from "../data";
 import { getLineageTheme } from "../data/lineageThemes";
 import type {
   Domain,
@@ -135,6 +136,7 @@ function ShowdownCard({
         <div className="mt-1 inline-flex w-fit items-center rounded-xl bg-[var(--bg-muted)] px-2.5 py-1 font-mono-data text-[11px] font-bold text-[var(--text-secondary)]">
           📏 {card.sizeLabel}
         </div>
+        <PopCultureStrip speciesId={card.id} maxItems={2} />
         <p className="mt-3 line-clamp-3 text-sm leading-snug font-semibold text-[var(--text-secondary)]">
           {blurb}
         </p>
@@ -549,6 +551,14 @@ export function RankingsView({
                           💀 EXTINCT
                         </span>
                       )}
+                      {getPopCultureForSpecies(card.id).length > 0 && (
+                        <span
+                          title="Has famous Anime/Movie characters!"
+                          className="absolute right-1.5 bottom-1.5 rounded-lg border border-[#1b1826] bg-[#facc15] px-1.5 py-0.2 text-[10px] font-extrabold text-[#1b1826]"
+                        >
+                          🎬
+                        </span>
+                      )}
                     </div>
 
                     <div className="p-2.5">
@@ -587,6 +597,7 @@ export function RankingsView({
                   <p className="mt-1 text-sm font-semibold text-[var(--text-secondary)]">
                     {spotlightCard.power.signatureEdge}
                   </p>
+                  <PopCultureStrip speciesId={spotlightCard.id} maxItems={3} />
                 </div>
                 <button
                   type="button"

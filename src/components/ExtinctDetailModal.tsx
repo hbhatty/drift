@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { FAMILIES_BY_ID, SPECIES_BY_ID, getMediaForSpecies } from "../data";
 import type { ExtinctSpeciesEntry, SpeciesEntry } from "../types";
 import { evaluateExtinctPower, getExtinctMedia } from "../utils/powerRanking";
+import { PopCulturePanel } from "./PopCultureCast";
 
 interface ExtinctDetailModalProps {
   extinct: ExtinctSpeciesEntry | null;
@@ -166,6 +167,8 @@ export function ExtinctDetailModal({
               </p>
             </div>
           </div>
+
+          <PopCulturePanel speciesId={extinct.id} />
 
           {closestLiving && (
             <button

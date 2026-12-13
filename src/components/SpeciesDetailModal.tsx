@@ -17,6 +17,7 @@ import {
   LeafShapeGlyph,
   TreeCanopySilhouette,
 } from "./BotanicalVisuals";
+import { PopCulturePanel } from "./PopCultureCast";
 import { WorldMap } from "./WorldMap";
 
 interface SpeciesDetailModalProps {
@@ -184,6 +185,9 @@ export function SpeciesDetailModal({
               {species.whyItDiverged}
             </p>
           </div>
+
+          {/* Famous Anime, Movie & Series Characters */}
+          <PopCulturePanel speciesId={species.id} />
 
           {/* Interactive Parts Breakdown */}
           {anatomySpec && activePart && (
