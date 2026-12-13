@@ -222,26 +222,26 @@ export function LeafShapeGlyph({
 
 export function AdaptationMeters({ scores }: { scores: AdaptationScores }) {
   const rows = [
-    { label: "Cold Tolerance", value: scores.cold, color: "#3b82f6" },
-    { label: "Heat Tolerance", value: scores.heat, color: "#ea580c" },
-    { label: "Altitude / Wind", value: scores.altitudeOrWind, color: "#6366f1" },
-    { label: "Drought / Scarcity", value: scores.droughtOrScarcity, color: "#ca8a04" },
+    { label: "Cold tolerance", value: scores.cold },
+    { label: "Heat tolerance", value: scores.heat },
+    { label: "Altitude & wind", value: scores.altitudeOrWind },
+    { label: "Drought & scarcity", value: scores.droughtOrScarcity },
   ];
 
   return (
-    <div className="space-y-2.5">
+    <div className="space-y-3">
       {rows.map((r) => (
         <div key={r.label}>
           <div className="mb-1 flex items-center justify-between text-xs">
-            <span className="font-medium text-[var(--text-secondary)]">{r.label}</span>
-            <span className="font-mono-data text-[11px] font-semibold text-[var(--text-primary)]">
-              {r.value}/100
+            <span className="text-[var(--text-secondary)]">{r.label}</span>
+            <span className="font-mono-data text-[11px] text-[var(--text-muted)]">
+              {r.value} / 100
             </span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]">
+          <div className="h-[3px] w-full bg-[var(--bg-muted)]">
             <div
-              className="h-full rounded-full transition-all duration-500"
-              style={{ width: `${r.value}%`, backgroundColor: r.color }}
+              className="h-full bg-[var(--text-primary)] transition-all duration-300"
+              style={{ width: `${r.value}%` }}
             />
           </div>
         </div>

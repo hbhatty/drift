@@ -1,18 +1,8 @@
-import {
-  Compass,
-  Crosshair,
-  Gamepad2,
-  Globe2,
-  Moon,
-  Scale,
-  Sprout,
-  Sun,
-  Trophy,
-} from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ExtinctDetailModal } from "./components/ExtinctDetailModal";
 import { SpeciesDetailModal } from "./components/SpeciesDetailModal";
-import { ALL_SPECIES, COMPARISON_PRESETS } from "./data";
+import { COMPARISON_PRESETS } from "./data";
 import type {
   AppView,
   ExtinctSpeciesEntry,
@@ -34,7 +24,8 @@ import { PlayView } from "./views/PlayView";
 import { RankingsView } from "./views/RankingsView";
 
 export function App() {
-  const [view, setView] = useState<AppView>("explore");
+  // Default straight to the 1-by-1 Strongest Species walkthrough!
+  const [view, setView] = useState<AppView>("rankings");
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     if (typeof window === "undefined") return true;
     return window.localStorage.getItem("wildbranch_theme") !== "light";
@@ -42,7 +33,6 @@ export function App() {
   const [selectedSpecies, setSelectedSpecies] = useState<SpeciesEntry | null>(null);
   const [selectedExtinct, setSelectedExtinct] =
     useState<ExtinctSpeciesEntry | null>(null);
-  const [rankingsFamilyId, setRankingsFamilyId] = useState<string | null>("bears");
   const [comparedIds, setComparedIds] = useState<string[]>(
     COMPARISON_PRESETS[0].speciesIds
   );
@@ -51,6 +41,7 @@ export function App() {
     familyId: string;
     partId?: string | null;
   }>({ familyId: "foxes", partId: null });
+  const [rankingsFamilyId, setRankingsFamilyId] = useState<string | null>("bears");
   const [progress, setProgress] = useState<JournalProgress>(() => loadProgress());
 
   useEffect(() => {
@@ -130,122 +121,84 @@ export function App() {
     );
   }
 
-  const navItems: Array<{
-    id: AppView;
-    label: string;
-    icon: typeof Compass;
-    badge?: string;
-  }> = [
-    { id: "explore", label: "Explore", icon: Sprout },
-    { id: "parts", label: "Parts Lab", icon: Crosshair },
-    { id: "rankings", label: "Rankings", icon: Trophy },
-    { id: "atlas", label: "World Atlas", icon: Globe2 },
-    {
-      id: "compare",
-      label: "Compare",
-      icon: Scale,
-      badge: comparedIds.length > 0 ? String(comparedIds.length) : undefined,
-    },
-    { id: "play", label: "Play", icon: Gamepad2 },
+  const navItems: Array<{ id: AppView; label: string; count?: number }> = [
+    { id: "rankings", label: "Strongest" },
+    { id: "parts", label: "Parts" },
+    { id: "atlas", label: "Atlas" },
+    { id: "explore", label: "All Species" },
+    { id: "compare", label: "Compare", count: comparedIds.length },
+    { id: "play", label: "Quiz" },
   ];
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[var(--bg-page)] text-[var(--text-primary)]">
-      {/* Top Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/88 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
-          {/* Brand */}
+      {/* Minimal Human-Centered Editorial Navigation */}
+      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/92 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+          {/* Wordmark */}
           <button
             type="button"
-            onClick={() => setView("explore")}
-            className="flex items-center gap-2.5 text-left"
+            onClick={() => setView("rankings")}
+            className="py-3.5 text-left"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-sm">
-              <Compass className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="font-display text-base leading-none font-bold tracking-tight sm:text-lg">
-                WildBranch
-              </div>
-              <div className="hidden text-[10px] font-medium text-[var(--text-muted)] md:block">
-                World Species &amp; Tree Variations
-              </div>
-            </div>
+            <span className="font-display text-xl font-medium tracking-tight text-[var(--text-primary)]">
+              WildBranch
+            </span>
           </button>
 
-          {/* Navigation Tabs */}
+          {/* Clean Underlined Navigation Links */}
           <nav
             aria-label="Main navigation"
-            className="flex items-center gap-0.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 sm:gap-1"
+            className="flex items-center gap-4 overflow-x-auto sm:gap-6"
           >
             {navItems.map((item) => {
-              const Icon = item.icon;
               const active = view === item.id;
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => setView(item.id)}
-                  aria-label={item.label}
-                  className={`flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3.5 ${
+                  className={`relative shrink-0 py-4 text-xs font-medium transition-colors sm:text-[13px] ${
                     active
-                      ? "bg-[var(--text-primary)] text-[var(--bg-page)]"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      ? "text-[var(--text-primary)]"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">{item.label}</span>
-                  {item.badge && (
-                    <span
-                      className={`rounded-full px-1.5 font-mono-data text-[10px] ${
-                        active
-                          ? "bg-black/15 text-[var(--bg-page)]"
-                          : "bg-[var(--bg-muted)] text-[var(--text-primary)]"
-                      }`}
-                    >
-                      {item.badge}
+                  <span>{item.label}</span>
+                  {item.count !== undefined && item.count > 0 && (
+                    <span className="font-mono-data ml-1 text-[10px] text-[var(--text-muted)]">
+                      ({item.count})
                     </span>
+                  )}
+                  {active && (
+                    <span className="absolute right-0 bottom-0 left-0 h-[2px] bg-[var(--text-primary)]" />
                   )}
                 </button>
               );
             })}
           </nav>
 
-          {/* Right Utilities */}
-          <div className="flex items-center gap-2">
-            <div
-              title="Field Journal species discovered"
-              className="hidden items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono-data text-[11px] font-semibold text-[var(--text-primary)] lg:flex"
-            >
-              <span>{progress.discoveredIds.length}</span>
-              <span className="text-[var(--text-muted)]">/ {ALL_SPECIES.length}</span>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setDarkMode((d) => !d)}
-              aria-label={darkMode ? "Switch to light neutral theme" : "Switch to dark neutral theme"}
-              title={darkMode ? "Light Neutral Mode" : "Dark Neutral Mode"}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
-            >
-              {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
-          </div>
+          {/* Quiet Theme Toggle */}
+          <button
+            type="button"
+            onClick={() => setDarkMode((d) => !d)}
+            aria-label={darkMode ? "Switch to light paper mode" : "Switch to dark ink mode"}
+            title={darkMode ? "Light Paper" : "Dark Ink"}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]"
+          >
+            {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
-        {view === "explore" && (
-          <ExploreView
-            comparedIds={comparedIds}
-            discoveredIds={progress.discoveredIds}
-            onSelectSpecies={handleSelectSpecies}
-            onToggleCompare={handleToggleCompare}
-            onCompareBatch={handleCompareBatch}
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+        {view === "rankings" && (
+          <RankingsView
+            initialFamilyId={rankingsFamilyId}
+            onSelectLivingSpecies={handleSelectSpecies}
+            onSelectExtinctSpecies={(ext) => setSelectedExtinct(ext)}
             onOpenParts={handleOpenParts}
-            onOpenRankings={handleOpenRankings}
-            onJumpToPlay={() => setView("play")}
           />
         )}
 
@@ -257,14 +210,6 @@ export function App() {
           />
         )}
 
-        {view === "rankings" && (
-          <RankingsView
-            initialFamilyId={rankingsFamilyId}
-            onSelectLivingSpecies={handleSelectSpecies}
-            onSelectExtinctSpecies={(ext) => setSelectedExtinct(ext)}
-          />
-        )}
-
         {view === "atlas" && (
           <AtlasView
             initialCountryIso={atlasCountryIso}
@@ -272,6 +217,19 @@ export function App() {
             discoveredIds={progress.discoveredIds}
             onSelectSpecies={handleSelectSpecies}
             onToggleCompare={handleToggleCompare}
+          />
+        )}
+
+        {view === "explore" && (
+          <ExploreView
+            comparedIds={comparedIds}
+            discoveredIds={progress.discoveredIds}
+            onSelectSpecies={handleSelectSpecies}
+            onToggleCompare={handleToggleCompare}
+            onCompareBatch={handleCompareBatch}
+            onOpenParts={handleOpenParts}
+            onOpenRankings={handleOpenRankings}
+            onJumpToPlay={() => setView("play")}
           />
         )}
 
@@ -292,15 +250,15 @@ export function App() {
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="mt-12 border-t border-[var(--border-subtle)] py-6 text-center text-xs text-[var(--text-muted)]">
-        <div className="mx-auto max-w-7xl px-4">
-          WildBranch · 63 real animal species &amp; tree variations across 45 countries ·
-          Photographs sourced from Wikimedia Commons under open Creative Commons / Public Domain licenses (credited on each field sheet).
+      {/* Quiet Editorial Footer */}
+      <footer className="mt-16 border-t border-[var(--border-subtle)] py-8">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-[var(--text-muted)] sm:px-6">
+          <span>WildBranch — 81 living &amp; extinct species across 12 lineages</span>
+          <span>Photos sourced from Wikimedia Commons (credited on each entry)</span>
         </div>
       </footer>
 
-      {/* Species Detail Modal */}
+      {/* Living Species Modal */}
       <SpeciesDetailModal
         species={selectedSpecies}
         isCompared={
@@ -320,7 +278,7 @@ export function App() {
         }}
       />
 
-      {/* Extinct Specimen Detail Modal */}
+      {/* Extinct Specimen Modal */}
       <ExtinctDetailModal
         extinct={selectedExtinct}
         onClose={() => setSelectedExtinct(null)}

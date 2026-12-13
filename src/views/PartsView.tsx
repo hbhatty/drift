@@ -1,12 +1,6 @@
-import { Crosshair, PawPrint, Trees } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AnatomyExplorer } from "../components/AnatomyExplorer";
-import {
-  ALL_SPECIES,
-  ANATOMY_BY_FAMILY_ID,
-  FAMILIES,
-  getMediaForSpecies,
-} from "../data";
+import { ANATOMY_BY_FAMILY_ID, FAMILIES } from "../data";
 import type { Domain, SpeciesEntry } from "../types";
 
 interface PartsViewProps {
@@ -43,28 +37,24 @@ export function PartsView({
     ANATOMY_BY_FAMILY_ID[selectedFamilyId] ?? ANATOMY_BY_FAMILY_ID["foxes"];
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="space-y-8">
+      {/* Editorial Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase">
-            <Crosshair className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
-            Interactive Anatomy &amp; Evolution Lab
-          </div>
-          <h1 className="font-display mt-1 text-3xl font-bold text-[var(--text-primary)]">
-            Click Different Parts to See Why Species Evolved That Way
+          <h1 className="font-display text-4xl font-normal text-[var(--text-primary)]">
+            Anatomy &amp; Evolution by Part
           </h1>
-          <p className="mt-1 max-w-2xl text-sm text-[var(--text-secondary)]">
-            Choose any animal or tree lineage below, then click hotspots on the diagram—ears, claws, bark, leaves, trunk, or blossoms—to compare every regional variation side by side.
+          <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
+            Click different parts of an animal or tree to see how each feature evolved differently across countries and climates.
           </p>
         </div>
 
-        <div className="flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1">
+        <div className="flex items-center gap-4 text-xs">
           {(
             [
-              { id: "all", label: "All 12" },
-              { id: "animal", label: "Animals (6)", icon: PawPrint },
-              { id: "tree", label: "Trees (6)", icon: Trees },
+              { id: "all", label: "All" },
+              { id: "animal", label: "Animals" },
+              { id: "tree", label: "Trees" },
             ] as const
           ).map((tab) => (
             <button
@@ -83,10 +73,10 @@ export function PartsView({
                   }
                 }
               }}
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`transition-colors ${
                 domainFilter === tab.id
-                  ? "bg-[var(--text-primary)] text-[var(--bg-page)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  ? "font-semibold text-[var(--text-primary)] underline underline-offset-4"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >
               {tab.label}
@@ -95,53 +85,27 @@ export function PartsView({
         </div>
       </div>
 
-      {/* Lineage Picker Pills */}
-      <div className="flex gap-2 overflow-x-auto pb-2">
+      {/* Quiet Text Lineage Index */}
+      <div className="flex items-center gap-x-5 gap-y-2 overflow-x-auto pb-1 text-sm">
         {visibleFamilies.map((fam) => {
-          const firstMember = ALL_SPECIES.find((s) => s.familyId === fam.id);
-          const cover = firstMember ? getMediaForSpecies(firstMember.id) : null;
           const active = selectedFamilyId === fam.id;
           return (
             <button
               key={fam.id}
               type="button"
               onClick={() => setSelectedFamilyId(fam.id)}
-              className={`flex shrink-0 items-center gap-2.5 rounded-2xl border p-1.5 pr-3.5 text-left transition-all ${
+              className={`shrink-0 whitespace-nowrap transition-colors ${
                 active
-                  ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-page)]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                  ? "font-medium text-[var(--text-primary)] underline decoration-2 underline-offset-6"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >
-              {cover && (
-                <img
-                  src={cover.imagePath}
-                  alt=""
-                  className="h-9 w-9 shrink-0 rounded-xl object-cover"
-                />
-              )}
-              <div>
-                <div className="flex items-center gap-1.5 text-xs font-semibold">
-                  <span>{fam.name}</span>
-                  <span
-                    className={`rounded-full px-1.5 py-0.5 text-[9px] uppercase ${
-                      active
-                        ? "bg-black/15 text-[var(--bg-page)]"
-                        : fam.domain === "tree"
-                          ? "bg-[var(--accent-sky-soft)] text-[var(--accent-sky)]"
-                          : "bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]"
-                    }`}
-                  >
-                    {fam.domain}
-                  </span>
-                </div>
-                <div className="text-[10px] opacity-75">4 clickable parts</div>
-              </div>
+              {fam.name}
             </button>
           );
         })}
       </div>
 
-      {/* Main Interactive Hotspot Anatomy Component */}
       <AnatomyExplorer
         spec={activeSpec}
         initialPartId={selectedFamilyId === initialFamilyId ? initialPartId : null}

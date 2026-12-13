@@ -1,17 +1,10 @@
 import {
   ArrowRight,
-  Award,
-  BookOpen,
   CheckCircle2,
-  Compass,
   Eye,
   Flame,
-  Gamepad2,
-  GitBranch,
   MapPin,
   RotateCcw,
-  Sparkles,
-  Trees,
   Trophy,
   XCircle,
 } from "lucide-react";
@@ -199,100 +192,47 @@ export function PlayView({
   if (!session) {
     return (
       <div className="space-y-8">
-        {/* Field Journal Banner */}
-        <section className="surface-card rounded-3xl p-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+      {/* Field Journal Banner */}
+        <section className="border-b border-[var(--border-subtle)] pb-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase">
-                <Gamepad2 className="h-3.5 w-3.5 text-[var(--accent-sky)]" />
-                Visual Identification Challenges
-              </div>
-              <h1 className="font-display mt-1 text-3xl font-semibold text-[var(--text-primary)]">
-                Train Your Naturalist Eye
+              <h1 className="font-display text-4xl font-normal text-[var(--text-primary)]">
+                Visual Identification Quiz
               </h1>
-              <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                Pinpoint native countries on the live world map, tell sibling variations apart, and pair animals with their homeland trees.
+              <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
+                Pinpoint native countries on the map, tell sibling variations apart by sight, or pair animals with trees from the same homeland.
               </p>
             </div>
 
-            <div className="flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3">
-              <Award className="h-8 w-8 text-[var(--accent-amber)]" />
-              <div>
-                <div className="text-[11px] font-semibold text-[var(--text-muted)] uppercase">
-                  Field Rank
-                </div>
-                <div className="font-display text-lg font-semibold text-[var(--text-primary)]">
-                  {rank.title}
-                </div>
-                <div className="font-mono-data text-[11px] text-[var(--accent-sky)]">
-                  {progress.discoveredIds.length}/{ALL_SPECIES.length} species logged
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Stats Strip */}
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-2xl bg-[var(--bg-muted)]/55 p-3">
-              <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
-                <BookOpen className="h-3.5 w-3.5" />
-                Field Journal
-              </div>
-              <div className="font-mono-data mt-1 text-lg font-bold">
-                {Math.round((progress.discoveredIds.length / ALL_SPECIES.length) * 100)}%
-              </div>
-            </div>
-            <div className="rounded-2xl bg-[var(--bg-muted)]/55 p-3">
-              <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
-                <Trophy className="h-3.5 w-3.5" />
-                Accuracy
-              </div>
-              <div className="font-mono-data mt-1 text-lg font-bold">
-                {progress.totalAnswered > 0 ? `${accuracy}%` : "—"}
-              </div>
-            </div>
-            <div className="rounded-2xl bg-[var(--bg-muted)]/55 p-3">
-              <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
-                <Flame className="h-3.5 w-3.5" />
-                Best Streak
-              </div>
-              <div className="font-mono-data mt-1 text-lg font-bold">
-                {progress.bestStreak}
-              </div>
-            </div>
-            <div className="rounded-2xl bg-[var(--bg-muted)]/55 p-3">
-              <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
-                <Sparkles className="h-3.5 w-3.5" />
-                Games Played
-              </div>
-              <div className="font-mono-data mt-1 text-lg font-bold">
-                {progress.gamesPlayed}
-              </div>
+            <div className="flex items-center gap-6 font-mono-data text-xs text-[var(--text-secondary)]">
+              <span>{rank.title}</span>
+              <span>
+                {progress.discoveredIds.length}/{ALL_SPECIES.length} logged
+              </span>
+              <span>{progress.totalAnswered > 0 ? `${accuracy}% acc` : "—"}</span>
             </div>
           </div>
         </section>
 
         {/* Session Configuration Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-[var(--text-secondary)]">
-              Species Deck:
-            </span>
+        <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="text-[var(--text-muted)]">Deck:</span>
             {(
               [
-                { id: "all", label: "All (Animals + Trees)" },
-                { id: "animal", label: "Animals Only" },
-                { id: "tree", label: "Trees Only" },
+                { id: "all", label: "Animals & Trees" },
+                { id: "animal", label: "Animals only" },
+                { id: "tree", label: "Trees only" },
               ] as const
             ).map((opt) => (
               <button
                 key={opt.id}
                 type="button"
                 onClick={() => setScope(opt.id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                className={`transition-colors ${
                   scope === opt.id
-                    ? "bg-[var(--text-primary)] text-[var(--bg-page)]"
-                    : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    ? "font-semibold text-[var(--text-primary)] underline underline-offset-4"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {opt.label}
@@ -300,19 +240,17 @@ export function PlayView({
             ))}
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-[var(--text-secondary)]">
-              Rounds:
-            </span>
+          <div className="flex items-center gap-3">
+            <span className="text-[var(--text-muted)]">Rounds:</span>
             {[5, 8, 12].map((n) => (
               <button
                 key={n}
                 type="button"
                 onClick={() => setRoundCount(n)}
-                className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                className={`font-mono-data transition-colors ${
                   roundCount === n
-                    ? "bg-[var(--text-primary)] text-[var(--bg-page)]"
-                    : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
+                    ? "font-semibold text-[var(--text-primary)] underline underline-offset-4"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {n}
@@ -321,85 +259,69 @@ export function PlayView({
           </div>
         </div>
 
-        {/* 3 Game Mode Cards */}
-        <div className="grid gap-5 md:grid-cols-3">
+        {/* 3 Clean Editorial Mode Columns */}
+        <div className="grid gap-8 md:grid-cols-3">
           {[
             {
               mode: "where-in-world" as GameMode,
+              number: "01",
               title: "Where in the World?",
-              badge: "Interactive Map",
-              icon: Compass,
-              accent: "#27272a",
+              subtitle: "Interactive map",
               description:
-                "Study a photo of a fox, oak, pine, or penguin—then click its native country directly on the world map or choose from 4 countries.",
+                "Study a photo of an animal or tree, then click its native country on the map or pick from four regions.",
               best: progress.bestScores["where-in-world"],
             },
             {
               mode: "variation-showdown" as GameMode,
+              number: "02",
               title: "Variation Showdown",
-              badge: "Same-Family Visual Quiz",
-              icon: GitBranch,
-              accent: "#c26a1f",
+              subtitle: "Same-family recognition",
               description:
-                "Face 4 variations from the EXACT same family (e.g. 4 Maples or 4 Owls) and spot which one matches a bark, leaf, country, or scale clue.",
+                "Compare four variations from the exact same lineage—four maples, four owls, or four bears—and match the trait.",
               best: progress.bestScores["variation-showdown"],
             },
             {
               mode: "biome-detective" as GameMode,
-              title: "Homeland Pair Detective",
-              badge: "Animals ↔ Trees",
-              icon: Trees,
-              accent: "#1d4ed8",
+              number: "03",
+              title: "Homeland Pairs",
+              subtitle: "Animals & trees together",
               description:
-                "Connect flora and fauna by homeland: given an animal from Japan, Canada, or India, pick the native tree variation that shares its country.",
+                "Given an animal from Japan, Canada, or India, pick the native tree variation that shares its country.",
               best: progress.bestScores["biome-detective"],
             },
-          ].map((card) => {
-            const Icon = card.icon;
-            return (
-              <div
-                key={card.mode}
-                className="surface-card flex flex-col justify-between rounded-3xl p-6 transition-all hover:-translate-y-0.5 hover:border-[var(--border-strong)]"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <div
-                      className="flex h-11 w-11 items-center justify-center rounded-2xl text-white"
-                      style={{ backgroundColor: card.accent }}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <span className="rounded-full bg-[var(--bg-muted)] px-2.5 py-1 text-[10px] font-semibold text-[var(--text-secondary)] uppercase">
-                      {card.badge}
-                    </span>
-                  </div>
-                  <h2 className="font-display mt-4 text-2xl font-semibold text-[var(--text-primary)]">
-                    {card.title}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {card.description}
-                  </p>
+          ].map((card) => (
+            <div
+              key={card.mode}
+              className="flex flex-col justify-between border-t border-[var(--border-strong)] pt-5"
+            >
+              <div>
+                <div className="flex items-center justify-between font-mono-data text-[11px] text-[var(--text-muted)]">
+                  <span>{card.number}</span>
+                  <span>{card.subtitle}</span>
                 </div>
-
-                <div className="mt-6 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4">
-                  <div className="text-xs text-[var(--text-muted)]">
-                    Best:{" "}
-                    <strong className="font-mono-data text-[var(--text-primary)]">
-                      {card.best > 0 ? `${card.best} pts` : "—"}
-                    </strong>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => startMode(card.mode)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-[var(--bg-page)] hover:opacity-90"
-                  >
-                    Start Round
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
+                <h2 className="font-display mt-3 text-2xl font-normal text-[var(--text-primary)]">
+                  {card.title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {card.description}
+                </p>
               </div>
-            );
-          })}
+
+              <div className="mt-6 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4">
+                <span className="font-mono-data text-xs text-[var(--text-muted)]">
+                  Best: {card.best > 0 ? `${card.best}` : "—"}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => startMode(card.mode)}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-warm)] hover:underline"
+                >
+                  Start
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     );
@@ -415,7 +337,7 @@ export function PlayView({
     return (
       <div className="mx-auto max-w-2xl">
         <div className="surface-card rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]">
             <Trophy className="h-8 w-8" />
           </div>
           <h2 className="font-display mt-4 text-3xl font-semibold text-[var(--text-primary)]">
@@ -427,7 +349,7 @@ export function PlayView({
 
           <div className="mt-6 grid grid-cols-3 gap-3">
             <div className="rounded-2xl bg-[var(--bg-muted)]/60 p-4">
-              <div className="font-mono-data text-2xl font-bold text-[var(--accent-sky)]">
+              <div className="font-mono-data text-2xl font-bold text-[var(--accent-warm)]">
                 {session.score}
               </div>
               <div className="text-xs text-[var(--text-muted)]">Total Points</div>
@@ -439,7 +361,7 @@ export function PlayView({
               <div className="text-xs text-[var(--text-muted)]">Accuracy</div>
             </div>
             <div className="rounded-2xl bg-[var(--bg-muted)]/60 p-4">
-              <div className="font-mono-data text-2xl font-bold text-[var(--accent-amber)]">
+              <div className="font-mono-data text-2xl font-bold text-[var(--accent-warm)]">
                 {session.maxStreak}×
               </div>
               <div className="text-xs text-[var(--text-muted)]">Best Streak</div>
@@ -497,7 +419,7 @@ export function PlayView({
         </div>
 
         <div className="flex items-center gap-4 text-xs font-semibold">
-          <span className="flex items-center gap-1 text-[var(--accent-amber)]">
+          <span className="flex items-center gap-1 text-[var(--accent-warm)]">
             <Flame className="h-4 w-4" />
             {session.streak} streak
           </span>
@@ -543,7 +465,7 @@ export function PlayView({
                       key={clue}
                       className="rounded-xl bg-[var(--bg-muted)]/60 px-3 py-2 text-xs text-[var(--text-primary)]"
                     >
-                      <strong className="text-[var(--accent-sky)]">Clue {idx + 1}:</strong>{" "}
+                      <strong className="text-[var(--accent-warm)]">Clue {idx + 1}:</strong>{" "}
                       {clue}
                     </div>
                   ))}
@@ -599,7 +521,7 @@ export function PlayView({
                     <button
                       type="button"
                       onClick={() => onSelectSpecies(currentQ.species)}
-                      className="text-xs font-semibold text-[var(--accent-sky)] hover:underline"
+                      className="text-xs font-semibold text-[var(--accent-warm)] hover:underline"
                     >
                       Inspect Full Sheet
                     </button>
@@ -651,7 +573,7 @@ export function PlayView({
 
             <div>
               <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">
-                <MapPin className="h-3.5 w-3.5 text-[var(--accent-sky)]" />
+                <MapPin className="h-3.5 w-3.5 text-[var(--accent-warm)]" />
                 Quick Country Choices (or click anywhere on the map above)
               </div>
               <div className="grid grid-cols-2 gap-2.5">
@@ -715,7 +637,7 @@ export function PlayView({
                 />
               )}
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold tracking-wide text-[var(--accent-sky)] uppercase">
+                <div className="text-xs font-semibold tracking-wide text-[var(--accent-warm)] uppercase">
                   {currentQ.kind === "variation-showdown"
                     ? `${currentQ.familyName} Variation Showdown`
                     : `Homeland Pair · ${COUNTRIES[currentQ.targetCountryIso]?.flag} ${COUNTRIES[currentQ.targetCountryIso]?.name}`}

@@ -1,16 +1,5 @@
-import {
-  ArrowRight,
-  Crosshair,
-  Globe2,
-  PawPrint,
-  Scale,
-  Search,
-  Sparkles,
-  Trees,
-  Trophy,
-  X,
-} from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { Search, X } from "lucide-react";
+import { useMemo, useState } from "react";
 import { SpeciesCard } from "../components/SpeciesCard";
 import { WorldMap } from "../components/WorldMap";
 import {
@@ -19,7 +8,6 @@ import {
   COUNTRIES,
   FAMILIES,
   FAMILIES_BY_ID,
-  getMediaForSpecies,
 } from "../data";
 import type { Biome, Domain, SpeciesEntry } from "../types";
 
@@ -44,22 +32,12 @@ export function ExploreView({
   onCompareBatch,
   onOpenParts,
   onOpenRankings,
-  onJumpToPlay,
 }: ExploreViewProps) {
   const [domainFilter, setDomainFilter] = useState<"all" | Domain>("all");
   const [selectedFamilyId, setSelectedFamilyId] = useState<string>("all");
   const [biomeFilter, setBiomeFilter] = useState<"all" | Biome>("all");
   const [sortBy, setSortBy] = useState<SortKey>("default");
   const [query, setQuery] = useState("");
-  const familySectionRef = useRef<HTMLDivElement>(null);
-
-  function jumpToFamily(domain: Domain, familyId: string) {
-    setDomainFilter(domain);
-    setSelectedFamilyId(familyId);
-    setTimeout(() => {
-      familySectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 60);
-  }
 
   const discoveredSet = useMemo(() => new Set(discoveredIds), [discoveredIds]);
 
@@ -116,16 +94,6 @@ export function ExploreView({
   const activeFamily =
     selectedFamilyId !== "all" ? FAMILIES_BY_ID[selectedFamilyId] : null;
 
-  const isDefaultOverview =
-    domainFilter === "all" &&
-    selectedFamilyId === "all" &&
-    biomeFilter === "all" &&
-    sortBy === "default" &&
-    query.trim() === "";
-
-  const animalCount = ALL_SPECIES.filter((s) => s.domain === "animal").length;
-  const treeCount = ALL_SPECIES.filter((s) => s.domain === "tree").length;
-
   function handleDomainChange(next: "all" | Domain) {
     setDomainFilter(next);
     if (
@@ -139,334 +107,187 @@ export function ExploreView({
 
   return (
     <div className="space-y-8">
-      {/* Editorial Hero */}
-      <section className="surface-card relative overflow-hidden rounded-3xl p-6 sm:p-8">
-        <div className="grid items-center gap-6 lg:grid-cols-[1.35fr_1fr]">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)]">
-              <Globe2 className="h-3.5 w-3.5 text-[var(--accent-sky)]" />
-              63 Real Variations · 12 Lineages · 45 Countries
-            </div>
-            <h1 className="font-display mt-3 text-3xl leading-tight font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-              How one animal or tree transforms across countries
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Pick a family to see how climate reshapes the same blueprint—Sahara vs.
-              Arctic foxes, towering Canadian maples vs. ruby Japanese maples, painted
-              tropical eucalypts, and fireproof Portuguese oaks.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => onOpenParts("foxes")}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-[var(--bg-page)] transition-opacity hover:opacity-90"
-              >
-                <Crosshair className="h-3.5 w-3.5" />
-                Click Body &amp; Tree Parts
-              </button>
-              <button
-                type="button"
-                onClick={() => jumpToFamily("animal", "foxes")}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-muted)]"
-              >
-                <PawPrint className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
-                Explore Foxes
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenRankings("bears")}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-muted)]"
-              >
-                <Trophy className="h-3.5 w-3.5 text-amber-400" />
-                Power Rankings (Living + Extinct)
-              </button>
-              <button
-                type="button"
-                onClick={() => jumpToFamily("tree", "maples")}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-muted)]"
-              >
-                <Trees className="h-3.5 w-3.5 text-[var(--accent-sky)]" />
-                Explore Maple Variations
-              </button>
-              <button
-                type="button"
-                onClick={onJumpToPlay}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)]"
-              >
-                <Sparkles className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
-                Play Games
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
-
-          {/* 4-Photo Visual Teaser Mosaic */}
-          <div className="grid grid-cols-2 gap-2.5">
-            {[
-              { id: "fennec-fox", label: "Fennec Fox · 🇲🇦" },
-              { id: "rainbow-eucalyptus", label: "Rainbow Eucalyptus · 🇵🇭" },
-              { id: "japanese-maple", label: "Japanese Maple · 🇯🇵" },
-              { id: "snow-leopard", label: "Snow Leopard · 🇳🇵" },
-            ].map((item) => {
-              const sp = ALL_SPECIES.find((s) => s.id === item.id);
-              if (!sp) return null;
-              const media = getMediaForSpecies(sp.id);
-              return (
-                <button
-                  key={sp.id}
-                  type="button"
-                  onClick={() => onSelectSpecies(sp)}
-                  className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] text-left"
-                >
-                  <img
-                    src={media.imagePath}
-                    alt={sp.name}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-2.5">
-                    <span className="text-[11px] font-semibold text-white">
-                      {item.label}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+      {/* Calm Editorial Header (Zero SaaS Hero Box!) */}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
+        <div>
+          <h1 className="font-display text-4xl font-normal text-[var(--text-primary)]">
+            All Living Species &amp; Trees
+          </h1>
+          <p className="mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
+            63 present-day animal species and regional tree variations across 45 countries. Select a lineage to view its distribution map.
+          </p>
         </div>
-      </section>
 
-      {/* Family Selector Strip */}
-      <section ref={familySectionRef} className="scroll-mt-20 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1">
-            {(
-              [
-                { id: "all", label: `All (${ALL_SPECIES.length})` },
-                { id: "animal", label: `Animals (${animalCount})` },
-                { id: "tree", label: `Trees (${treeCount})` },
-              ] as const
-            ).map((tab) => (
+        {/* Quiet Filter Controls */}
+        <div className="flex flex-wrap items-center gap-3 text-xs">
+          <div className="relative">
+            <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search species, country..."
+              aria-label="Search species, country, or trait"
+              className="w-48 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-1.5 pr-7 pl-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none sm:w-56"
+            />
+            {query && (
               <button
-                key={tab.id}
                 type="button"
-                onClick={() => handleDomainChange(tab.id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                  domainFilter === tab.id
-                    ? "bg-[var(--text-primary)] text-[var(--bg-page)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+                className="absolute top-1/2 right-2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               >
-                {tab.label}
+                <X className="h-3.5 w-3.5" />
               </button>
+            )}
+          </div>
+
+          <select
+            value={biomeFilter}
+            onChange={(e) => setBiomeFilter(e.target.value as "all" | Biome)}
+            aria-label="Filter by biome"
+            className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+          >
+            <option value="all">All biomes</option>
+            {Object.values(BIOMES).map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.label}
+              </option>
             ))}
-          </div>
+          </select>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search species, country, trait..."
-                aria-label="Search species, country, or trait"
-                className="w-56 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-1.5 pr-8 pl-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none sm:w-64"
-              />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => setQuery("")}
-                  aria-label="Clear search"
-                  className="absolute top-1/2 right-2.5 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as SortKey)}
+            aria-label="Sort species"
+            className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+          >
+            <option value="default">Sort: Lineage</option>
+            <option value="north-south">North to South</option>
+            <option value="size-desc">Largest / Tallest</option>
+            <option value="age-desc">Longest-lived</option>
+          </select>
+        </div>
+      </div>
 
-            <select
-              value={biomeFilter}
-              onChange={(e) => setBiomeFilter(e.target.value as "all" | Biome)}
-              aria-label="Filter by biome"
-              className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+      {/* Domain & Lineage Text Index */}
+      <div className="space-y-3">
+        <div className="flex items-center gap-5 text-xs">
+          {(
+            [
+              { id: "all", label: `All (${ALL_SPECIES.length})` },
+              {
+                id: "animal",
+                label: `Animals (${ALL_SPECIES.filter((s) => s.domain === "animal").length})`,
+              },
+              {
+                id: "tree",
+                label: `Trees (${ALL_SPECIES.filter((s) => s.domain === "tree").length})`,
+              },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => handleDomainChange(tab.id)}
+              className={`transition-colors ${
+                domainFilter === tab.id
+                  ? "font-semibold text-[var(--text-primary)] underline underline-offset-4"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              }`}
             >
-              <option value="all">All Biomes</option>
-              {Object.values(BIOMES).map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.label}
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortKey)}
-              aria-label="Sort species"
-              className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
-            >
-              <option value="default">Sort: Family Group</option>
-              <option value="north-south">Latitude: North → South</option>
-              <option value="size-desc">Largest / Tallest First</option>
-              <option value="age-desc">Longest-Lived First</option>
-            </select>
-          </div>
+              {tab.label}
+            </button>
+          ))}
         </div>
 
-        {/* Visual Family Pills */}
-        <div className="flex gap-2 overflow-x-auto pb-2">
+        <div className="flex items-center gap-x-5 gap-y-2 overflow-x-auto pb-1 text-sm">
           <button
             type="button"
             onClick={() => setSelectedFamilyId("all")}
-            className={`flex shrink-0 items-center gap-2 rounded-2xl border px-3.5 py-2 text-left transition-all ${
+            className={`shrink-0 transition-colors ${
               selectedFamilyId === "all"
-                ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-page)]"
-                : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                ? "font-medium text-[var(--text-primary)] underline decoration-2 underline-offset-6"
+                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             }`}
           >
-            <div>
-              <div className="text-xs font-semibold">All Lineages</div>
-              <div className="text-[10px] opacity-75">
-                {visibleFamilies.length} families
-              </div>
-            </div>
+            All lineages
           </button>
-
           {visibleFamilies.map((fam) => {
-            const members = ALL_SPECIES.filter((s) => s.familyId === fam.id);
-            const cover = members[0] ? getMediaForSpecies(members[0].id) : null;
             const active = selectedFamilyId === fam.id;
             return (
               <button
                 key={fam.id}
                 type="button"
-                onClick={() =>
-                  setSelectedFamilyId(active ? "all" : fam.id)
-                }
-                className={`flex shrink-0 items-center gap-2.5 rounded-2xl border p-1.5 pr-3.5 text-left transition-all ${
+                onClick={() => setSelectedFamilyId(active ? "all" : fam.id)}
+                className={`shrink-0 whitespace-nowrap transition-colors ${
                   active
-                    ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-page)] shadow-sm"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                    ? "font-medium text-[var(--text-primary)] underline decoration-2 underline-offset-6"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 }`}
               >
-                {cover && (
-                  <img
-                    src={cover.imagePath}
-                    alt=""
-                    className="h-9 w-9 shrink-0 rounded-xl object-cover"
-                  />
-                )}
-                <div>
-                  <div className="flex items-center gap-1.5 text-xs font-semibold">
-                    <span>{fam.name}</span>
-                    <span
-                      className={`rounded-full px-1.5 py-0.5 text-[9px] uppercase ${
-                        active
-                          ? "bg-black/15 text-[var(--bg-page)]"
-                          : fam.domain === "tree"
-                            ? "bg-[var(--accent-sky-soft)] text-[var(--accent-sky)]"
-                            : "bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]"
-                      }`}
-                    >
-                      {fam.domain}
-                    </span>
-                  </div>
-                  <div className="text-[10px] opacity-75">
-                    {members.length} variations
-                  </div>
-                </div>
+                {fam.name}
               </button>
             );
           })}
         </div>
-      </section>
+      </div>
 
-      {/* Active Family Deep-Dive Spotlight + Inline Map */}
+      {/* Active Family Inline Distribution Spread */}
       {activeFamily && (
-        <section className="surface-card overflow-hidden rounded-3xl p-5 sm:p-6">
-          <div className="grid items-center gap-5 lg:grid-cols-[1.05fr_1.15fr]">
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-white uppercase"
-                  style={{ backgroundColor: activeFamily.accentColor }}
-                >
-                  {activeFamily.domain === "tree" ? "Tree Lineage" : "Animal Lineage"}
-                </span>
-                <span className="font-mono-data text-xs italic text-[var(--text-muted)]">
-                  {activeFamily.scientificGroup}
-                </span>
-              </div>
-              <h2 className="font-display mt-2 text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
-                {activeFamily.name} Across the World
-              </h2>
-              <p className="mt-1 text-sm font-medium text-[var(--accent-sky)]">
-                {activeFamily.tagline}
-              </p>
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                {activeFamily.evolutionaryStory}
-              </p>
-
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => onOpenParts(activeFamily.id)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-[var(--bg-page)] hover:opacity-90"
-                >
-                  <Crosshair className="h-3.5 w-3.5" />
-                  Click {activeFamily.domain === "tree" ? "Tree Parts" : "Body Parts"} &amp; Evolution
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenRankings(activeFamily.id)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"
-                >
-                  <Trophy className="h-3.5 w-3.5 text-amber-400" />
-                  Power Rankings
-                </button>
+        <section className="grid items-center gap-6 border-y border-[var(--border-subtle)] py-6 lg:grid-cols-[1fr_1.15fr]">
+          <div>
+            <div className="font-mono-data text-xs text-[var(--text-muted)]">
+              {activeFamily.scientificGroup}
+            </div>
+            <h2 className="font-display mt-1 text-3xl font-normal text-[var(--text-primary)]">
+              {activeFamily.name}
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {activeFamily.evolutionaryStory}
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-medium">
+              <button
+                type="button"
+                onClick={() => onOpenRankings(activeFamily.id)}
+                className="text-[var(--accent-warm)] hover:underline"
+              >
+                See strongest {activeFamily.name} →
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenParts(activeFamily.id)}
+                className="text-[var(--text-primary)] hover:underline"
+              >
+                Inspect parts →
+              </button>
+              {filteredSpecies.length >= 2 && (
                 <button
                   type="button"
                   onClick={() =>
                     onCompareBatch(filteredSpecies.slice(0, 3).map((s) => s.id))
                   }
-                  disabled={filteredSpecies.length < 2}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-muted)] disabled:opacity-40"
+                  className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
                 >
-                  <Scale className="h-3.5 w-3.5" />
-                  Compare Top {Math.min(3, filteredSpecies.length)}
+                  Compare top {Math.min(3, filteredSpecies.length)} →
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setSortBy("north-south")}
-                  className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                >
-                  Order North → South
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <WorldMap
-                mode="family"
-                species={filteredSpecies}
-                onSelectSpecies={onSelectSpecies}
-                compact
-              />
-              <p className="mt-1.5 text-center text-[11px] text-[var(--text-muted)]">
-                Click any glowing pin on the map to inspect that country&apos;s variation
-              </p>
+              )}
             </div>
           </div>
+          <WorldMap
+            mode="family"
+            species={filteredSpecies}
+            onSelectSpecies={onSelectSpecies}
+            compact
+          />
         </section>
       )}
 
-      {/* Results Grid */}
+      {/* Clean Photo Gallery */}
       {filteredSpecies.length === 0 ? (
-        <div className="surface-card rounded-3xl p-12 text-center">
-          <p className="font-display text-xl font-semibold text-[var(--text-primary)]">
-            No species match your current filters
-          </p>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Try clearing your search or switching back to all biomes.
+        <div className="border-y border-[var(--border-subtle)] py-16 text-center">
+          <p className="font-display text-2xl text-[var(--text-primary)]">
+            No species match your search
           </p>
           <button
             type="button"
@@ -476,105 +297,23 @@ export function ExploreView({
               setBiomeFilter("all");
               setQuery("");
             }}
-            className="mt-4 rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-[var(--bg-page)]"
+            className="mt-3 text-xs font-medium text-[var(--accent-warm)] hover:underline"
           >
-            Reset All Filters
+            Reset filters
           </button>
         </div>
-      ) : isDefaultOverview ? (
-        <div className="space-y-10">
-          {/* Show Animals & Trees cleanly in two balanced showcases when viewing default overview */}
-          <div className="space-y-4">
-            <div className="flex items-end justify-between gap-2">
-              <div>
-                <h2 className="font-display text-2xl font-semibold text-[var(--text-primary)]">
-                  Animal Species by Country
-                </h2>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  Click any family pill above to isolate its global distribution map, or tap a card to inspect adaptations.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleDomainChange("animal")}
-                className="text-xs font-semibold text-[var(--accent-sky)] hover:underline"
-              >
-                Filter Animals ({animalCount}) →
-              </button>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {filteredSpecies
-                .filter((s) => s.domain === "animal")
-                .map((sp) => (
-                  <SpeciesCard
-                    key={sp.id}
-                    species={sp}
-                    isCompared={comparedIds.includes(sp.id)}
-                    isDiscovered={discoveredSet.has(sp.id)}
-                    onSelect={onSelectSpecies}
-                    onToggleCompare={onToggleCompare}
-                  />
-                ))}
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <div className="flex items-end justify-between gap-2">
-              <div>
-                <h2 className="font-display text-2xl font-semibold text-[var(--text-primary)]">
-                  Tree Species &amp; Regional Variations
-                </h2>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  Explore how maples, oaks, pines, eucalypts, baobabs, and cherries change bark, leaves, and silhouettes worldwide.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleDomainChange("tree")}
-                className="text-xs font-semibold text-[var(--accent-sky)] hover:underline"
-              >
-                Filter Trees ({treeCount}) →
-              </button>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {filteredSpecies
-                .filter((s) => s.domain === "tree")
-                .map((sp) => (
-                  <SpeciesCard
-                    key={sp.id}
-                    species={sp}
-                    isCompared={comparedIds.includes(sp.id)}
-                    isDiscovered={discoveredSet.has(sp.id)}
-                    onSelect={onSelectSpecies}
-                    onToggleCompare={onToggleCompare}
-                  />
-                ))}
-            </div>
-          </div>
-        </div>
       ) : (
-        <div className="space-y-3">
-          <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-            <span>
-              Showing <strong className="text-[var(--text-primary)]">{filteredSpecies.length}</strong>{" "}
-              {filteredSpecies.length === 1 ? "variation" : "variations"}
-            </span>
-            {sortBy === "north-south" && (
-              <span>Ordered from Arctic North to Antarctic South</span>
-            )}
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredSpecies.map((sp) => (
-              <SpeciesCard
-                key={sp.id}
-                species={sp}
-                isCompared={comparedIds.includes(sp.id)}
-                isDiscovered={discoveredSet.has(sp.id)}
-                onSelect={onSelectSpecies}
-                onToggleCompare={onToggleCompare}
-              />
-            ))}
-          </div>
+        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredSpecies.map((sp) => (
+            <SpeciesCard
+              key={sp.id}
+              species={sp}
+              isCompared={comparedIds.includes(sp.id)}
+              isDiscovered={discoveredSet.has(sp.id)}
+              onSelect={onSelectSpecies}
+              onToggleCompare={onToggleCompare}
+            />
+          ))}
         </div>
       )}
     </div>
