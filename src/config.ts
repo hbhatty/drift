@@ -1,3 +1,2 @@
-// Working title until final project name is chosen
-export const APP_NAME = "Species Atlas";
-export const APP_TAGLINE = "How environments shape species across the world";
+export const APP_NAME = "Drift";
+export const APP_TAGLINE = "How species spread and change across Earth";
