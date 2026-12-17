@@ -977,7 +977,7 @@ export const OTTER_EVOLUTION_TIMELINE: LineageEvolutionTimeline = {
       key: "deep-past",
       stepNumber: 1,
       label: "Deep Ancestor",
-      timeBadge: "~18 Million Years Ago",
+      timeBadge: "~11.4 Million Years Ago",
       emoji: "🦴",
       headline: "Weasels Stepping Into the Water",
       subjectName: "Potamotherium & Early Lutrinae",
@@ -1043,9 +1043,9 @@ export const LINEAGE_AUDIT_LIST: LineageAuditInfo[] = [
   {
     familyId: "otters",
     originCoords: [65, 48],
-    originRegion: "Eurasia (~18M yrs ago)",
+    originRegion: "Eurasia (~11.4M yrs ago)",
     ancestorName: "Early Lutrinae (River Weasels)",
-    ancestorEra: "Early Miocene",
+    ancestorEra: "Late Miocene",
     ancestorSummary:
       "Slender freshwater mustelids in Eurasia spread across 5 continents, splitting into river hunters, mud-probing crab specialists, and two separate ocean-going lineages.",
     realSpeciesTotal: 13,

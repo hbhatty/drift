@@ -7,6 +7,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { AnatomyExplorer } from "../components/AnatomyExplorer";
 import { PopCultureStrip } from "../components/PopCultureCast";
+import { SpreadTimelineView } from "../components/SpreadTimelineView";
 import { WorldMap } from "../components/WorldMap";
 import {
   ALL_SPECIES,
@@ -21,6 +22,7 @@ import {
   getMediaForSpecies,
   getPopCultureForSpecies,
   getSpeciesByFamily,
+  getSpreadTimeline,
 } from "../data";
 import { getLineageTheme } from "../data/lineageThemes";
 import type { Domain, ExtinctSpeciesEntry, SpeciesEntry } from "../types";
@@ -31,7 +33,7 @@ interface SpreadExplorerViewProps {
   onSelectExtinct: (extinct: ExtinctSpeciesEntry) => void;
 }
 
-type SubMode = "all" | "parts" | "past";
+type SubMode = "all" | "timeline" | "parts" | "past";
 type DomainFilter = "all" | Domain;
 
 const ORDERED_FAMILY_IDS = [
@@ -112,6 +114,7 @@ export function SpreadExplorerView({
   );
   const anatomySpec = ANATOMY_BY_FAMILY_ID[family.id];
   const timeline = getEvolutionTimeline(family.id);
+  const spreadTimeline = getSpreadTimeline(family.id);
   const largestId = useMemo(
     () => getLargestSpeciesId(familySpecies),
     [familySpecies]
@@ -139,6 +142,9 @@ export function SpreadExplorerView({
     setBiomeFilter("all");
     setHoveredSpeciesId(null);
     setEraIndex(0);
+    if (!getSpreadTimeline(family.id)) {
+      setSubMode((prev) => (prev === "timeline" ? "all" : prev));
+    }
   }, [family.id]);
 
   const hoveredSpecies = useMemo(
@@ -314,8 +320,12 @@ export function SpreadExplorerView({
         </div>
       </section>
 
-      {/* 2. Open Lineage Header + Compact Spread Map Side-by-Side (All Species Grid visible right below!) */}
-      <section className="grid items-center gap-6 border-b border-[var(--border-subtle)] pb-7 lg:grid-cols-[1fr_1.15fr]">
+      {/* 2. Open Lineage Header (+ Compact Spread Map on All Species mode) */}
+      <section
+        className={`grid items-center gap-6 border-b border-[var(--border-subtle)] pb-7 ${
+          subMode === "timeline" ? "" : "lg:grid-cols-[1fr_1.15fr]"
+        }`}
+      >
         <div className="space-y-4">
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center gap-2.5">
@@ -349,7 +359,7 @@ export function SpreadExplorerView({
             )}
 
             {audit && (
-              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p className="max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
                 <span className="font-semibold text-[var(--text-primary)]">
                   Origin: {audit.originRegion}.{" "}
                 </span>
@@ -358,14 +368,17 @@ export function SpreadExplorerView({
             )}
           </div>
 
-          {/* Clean 3-Option Mode Switch */}
-          <div className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-muted)] p-1 ring-1 ring-[var(--border-subtle)]">
+          {/* Clean Mode Switch */}
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[var(--bg-muted)] p-1 ring-1 ring-[var(--border-subtle)]">
             {(
               [
                 { id: "all", label: `All Species (${familySpecies.length})`, emoji: "🗺️" },
+                ...(spreadTimeline
+                  ? [{ id: "timeline" as const, label: "Spread Timeline", emoji: "⏳" }]
+                  : []),
                 { id: "parts", label: "Body Parts", emoji: "🔍" },
                 { id: "past", label: "Past & Extinct", emoji: "🕰️" },
-              ] as const
+              ] as Array<{ id: SubMode; label: string; emoji: string }>
             ).map((tab) => {
               const on = subMode === tab.id;
               return (
@@ -395,23 +408,33 @@ export function SpreadExplorerView({
           </div>
         </div>
 
-        {/* Right: Origin -> Spread World Map */}
-        <div className="space-y-1.5">
-          <WorldMap
-            mode="family"
-            compact
-            species={filteredFamilySpecies}
-            activeSpeciesId={hoveredSpeciesId}
-            originCoords={audit?.originCoords ?? null}
-            originLabel={audit?.originRegion.split(" (")[0] ?? null}
-            highlightedCountries={hoveredSpecies?.nativeCountries}
-            onSelectSpecies={(sp) => onSelectSpecies(sp)}
-          />
-          <p className="text-right text-[11px] text-[var(--text-muted)]">
-            Hover any species card to highlight its homeland, or click any card or map pin.
-          </p>
-        </div>
+        {/* Right: Origin -> Spread World Map (shown when not in full Spread Timeline view) */}
+        {subMode !== "timeline" && (
+          <div className="space-y-1.5">
+            <WorldMap
+              mode="family"
+              compact
+              species={filteredFamilySpecies}
+              activeSpeciesId={hoveredSpeciesId}
+              originCoords={audit?.originCoords ?? null}
+              originLabel={audit?.originRegion.split(" (")[0] ?? null}
+              highlightedCountries={hoveredSpecies?.nativeCountries}
+              onSelectSpecies={(sp) => onSelectSpecies(sp)}
+            />
+            <p className="text-right text-[11px] text-[var(--text-muted)]">
+              Hover any species card to highlight its homeland, or click any card or map pin.
+            </p>
+          </div>
+        )}
       </section>
+
+      {/* ==================== MODE: INTERACTIVE SPREAD TIMELINE ==================== */}
+      {subMode === "timeline" && spreadTimeline && (
+        <SpreadTimelineView
+          timeline={spreadTimeline}
+          onSelectSpecies={onSelectSpecies}
+        />
+      )}
 
       {/* ==================== MODE 1: ALL SPECIES GRID AT ONCE ==================== */}
       {subMode === "all" && (

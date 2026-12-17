@@ -19,6 +19,7 @@ import {
   LINEAGE_AUDIT_BY_FAMILY_ID,
   LINEAGE_AUDIT_LIST,
   MEDIA_MANIFEST,
+  OTTER_SPREAD_TIMELINE,
   POP_CULTURE_BY_SPECIES,
   SPECIES_BY_ID,
   TREE_SPECIES,
@@ -184,6 +185,26 @@ describe("WildBranch dataset integrity", () => {
     for (const f of FAMILIES) {
       expect(f.tagline).not.toContain("\u2014");
       expect(f.evolutionaryStory).not.toContain("\u2014");
+    }
+  });
+
+  it("maps every living otter species exactly once in the Otter Spread Timeline with zero em dashes", () => {
+    const otterIds = ALL_SPECIES.filter((s) => s.familyId === "otters").map((s) => s.id);
+    const seen = new Set<string>();
+    expect(OTTER_SPREAD_TIMELINE.note).not.toContain("\u2014");
+    for (const step of OTTER_SPREAD_TIMELINE.steps) {
+      expect(step.headline).not.toContain("\u2014");
+      expect(step.summary).not.toContain("\u2014");
+      for (const m of step.movements) {
+        expect(seen.has(m.speciesId), `Duplicate otter in spread timeline: ${m.speciesId}`).toBe(false);
+        expect(SPECIES_BY_ID[m.speciesId], `Unknown species ${m.speciesId}`).toBeDefined();
+        expect(m.trigger).not.toContain("\u2014");
+        seen.add(m.speciesId);
+      }
+    }
+    expect(seen.size).toBe(otterIds.length);
+    for (const id of otterIds) {
+      expect(seen.has(id), `Otter ${id} missing from spread timeline`).toBe(true);
     }
   });
 });

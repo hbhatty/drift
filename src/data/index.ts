@@ -22,6 +22,11 @@ import {
   getLineageAudit,
 } from "./ottersAndAudit";
 import { COMPARISON_PRESETS } from "./presets";
+import {
+  OTTER_SPREAD_TIMELINE,
+  SPREAD_TIMELINES_BY_FAMILY,
+  getSpreadTimeline,
+} from "./spreadTimelines";
 import { TREE_SPECIES } from "./trees";
 
 export const MEDIA_MANIFEST = mediaManifestJson as Record<string, MediaCredit>;
@@ -67,10 +72,13 @@ export {
   FAMILIES,
   LINEAGE_AUDIT_BY_FAMILY_ID,
   LINEAGE_AUDIT_LIST,
+  OTTER_SPREAD_TIMELINE,
   POP_CULTURE_BY_SPECIES,
+  SPREAD_TIMELINES_BY_FAMILY,
   TREE_SPECIES,
   getCharacterImagePath,
   getEvolutionTimeline,
   getLineageAudit,
   getPopCultureForSpecies,
+  getSpreadTimeline,
 };
