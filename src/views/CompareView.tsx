@@ -53,18 +53,13 @@ export function CompareView({
   const distanceInfo =
     activeSpecies.length >= 2
       ? {
-          km: haversineKm(
-            activeSpecies[0].coordinates,
-            activeSpecies[1].coordinates
-          ),
-          latDiff: Math.abs(
-            activeSpecies[0].coordinates[1] - activeSpecies[1].coordinates[1]
-          ).toFixed(1),
+          km: haversineKm(activeSpecies[0].coordinates,
+            activeSpecies[1].coordinates),
+          latDiff: Math.abs(activeSpecies[0].coordinates[1] - activeSpecies[1].coordinates[1]).toFixed(1),
         }
       : null;
 
-  return (
-    <div className="space-y-8">
+  return (<div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
@@ -82,17 +77,11 @@ export function CompareView({
           className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] focus:outline-none"
         >
           <option value="">+ Add species ({activeSpecies.length}/3)</option>
-          {FAMILIES.map((fam) => (
-            <optgroup key={fam.id} label={fam.name}>
-              {ALL_SPECIES.filter(
-                (s) => s.familyId === fam.id && !comparedIds.includes(s.id)
-              ).map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name} — {COUNTRIES[s.primaryCountry]?.name}
-                </option>
-              ))}
-            </optgroup>
-          ))}
+          {FAMILIES.map((fam) => (<optgroup key={fam.id} label={fam.name}>
+              {ALL_SPECIES.filter((s) => s.familyId === fam.id && !comparedIds.includes(s.id)).map((s) => (<option key={s.id} value={s.id}>
+                  {s.name}, {COUNTRIES[s.primaryCountry]?.name}
+                </option>))}
+            </optgroup>))}
         </select>
       </div>
 
@@ -101,8 +90,7 @@ export function CompareView({
           const isActive =
             preset.speciesIds.length === comparedIds.length &&
             preset.speciesIds.every((id) => comparedIds.includes(id));
-          return (
-            <button
+          return (<button
               key={preset.id}
               type="button"
               onClick={() => onSetComparedIds(preset.speciesIds)}
@@ -113,13 +101,11 @@ export function CompareView({
               }`}
             >
               {preset.title}
-            </button>
-          );
+            </button>);
         })}
       </div>
 
-      {distanceInfo && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-y border-[var(--border-subtle)] py-2.5 text-xs">
+      {distanceInfo && (<div className="flex flex-wrap items-center justify-between gap-2 border-y border-[var(--border-subtle)] py-2.5 text-xs">
           <span className="text-[var(--text-secondary)]">
             {activeSpecies[0].name} ({formatLatitude(activeSpecies[0].coordinates[1])}) ↔{" "}
             {activeSpecies[1].name} ({formatLatitude(activeSpecies[1].coordinates[1])})
@@ -127,19 +113,13 @@ export function CompareView({
           <span className="font-mono-data text-[var(--text-primary)]">
             {formatDistanceKm(distanceInfo.km)} apart · {distanceInfo.latDiff}° latitude difference
           </span>
-        </div>
-      )}
+        </div>)}
 
-      {activeSpecies.length >= 2 && (
-        <ScaleComparisonStrip species={activeSpecies} />
-      )}
+      {activeSpecies.length >= 2 && (<ScaleComparisonStrip species={activeSpecies} />)}
 
-      {activeSpecies.length === 0 ? (
-        <p className="py-12 text-center text-sm text-[var(--text-secondary)]">
+      {activeSpecies.length === 0 ? (<p className="py-12 text-center text-sm text-[var(--text-secondary)]">
           Choose a preset above or add species from the menu to compare them.
-        </p>
-      ) : (
-        <div
+        </p>) : (<div
           className={`grid gap-8 ${
             activeSpecies.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"
           }`}
@@ -151,8 +131,7 @@ export function CompareView({
             const family = FAMILIES_BY_ID[sp.familyId];
             const isTree = sp.domain === "tree";
 
-            return (
-              <div
+            return (<div
                 key={sp.id}
                 className="flex flex-col border-t border-[var(--border-strong)] pt-4"
               >
@@ -199,8 +178,7 @@ export function CompareView({
                     </p>
                   </div>
 
-                  {isTree && sp.treeVisuals ? (
-                    <div className="space-y-3 border-y border-[var(--border-subtle)] py-4">
+                  {isTree && sp.treeVisuals ? (<div className="space-y-3 border-y border-[var(--border-subtle)] py-4">
                       <div className="flex items-center justify-around">
                         <TreeCanopySilhouette
                           shape={sp.treeVisuals.canopyShape}
@@ -235,9 +213,7 @@ export function CompareView({
                           Spring · Summer · Autumn · Winter
                         </div>
                         <div className="grid grid-cols-4 gap-1">
-                          {(["spring", "summer", "autumn", "winter"] as const).map(
-                            (season) => (
-                              <div
+                          {(["spring", "summer", "autumn", "winter"] as const).map((season) => (<div
                                 key={season}
                                 className="h-3 rounded-xs"
                                 title={season}
@@ -245,18 +221,14 @@ export function CompareView({
                                   backgroundColor:
                                     sp.treeVisuals!.seasonalPalette[season],
                                 }}
-                              />
-                            )
-                          )}
+                              />))}
                         </div>
                       </div>
 
                       <p className="text-xs text-[var(--text-secondary)]">
                         {sp.treeVisuals.barkDescription}
                       </p>
-                    </div>
-                  ) : sp.animalVisuals ? (
-                    <div className="space-y-3 border-y border-[var(--border-subtle)] py-4">
+                    </div>) : sp.animalVisuals ? (<div className="space-y-3 border-y border-[var(--border-subtle)] py-4">
                       <div className="grid grid-cols-3 gap-2 text-xs">
                         <div>
                           <div className="text-[var(--text-muted)]">Weight</div>
@@ -280,8 +252,7 @@ export function CompareView({
                       <p className="text-xs text-[var(--text-secondary)]">
                         {sp.animalVisuals.distinctiveFeature}
                       </p>
-                    </div>
-                  ) : null}
+                    </div>) : null}
 
                   <AdaptationMeters scores={sp.adaptations} />
 
@@ -289,11 +260,8 @@ export function CompareView({
                     {sp.whyItDiverged}
                   </p>
                 </div>
-              </div>
-            );
+              </div>);
           })}
-        </div>
-      )}
-    </div>
-  );
+        </div>)}
+    </div>);
 }

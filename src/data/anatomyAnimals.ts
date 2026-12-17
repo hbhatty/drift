@@ -400,7 +400,7 @@ export const ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "bengal-tiger",
             headline: "Vertical black stripes on burnt orange",
-            whyEvolved: "Deer have dichromatic vision and see orange as dull green—so vertical stripes melt straight into Indian monsoon reeds.",
+            whyEvolved: "Deer have dichromatic vision and see orange as dull green, so vertical stripes melt straight into Indian monsoon reeds.",
           },
           {
             speciesId: "african-lion",
@@ -446,7 +446,7 @@ export const ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "eurasian-lynx",
             headline: "Stubby black-tipped bobtail",
-            whyEvolved: "Shortened to prevent frostbite and heat loss in sub-zero Nordic winters—it ambushes from ground snow, not cliffs.",
+            whyEvolved: "Shortened to prevent frostbite and heat loss in sub-zero Nordic winters, it ambushes from ground snow, not cliffs.",
           },
           {
             speciesId: "clouded-leopard",
@@ -482,7 +482,7 @@ export const ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "jaguar",
             headline: "Broadest skull & armor-piercing bite",
-            whyEvolved: "Strongest relative bite force of any big cat—evolved to crush caiman skulls and river turtle shells.",
+            whyEvolved: "Strongest relative bite force of any big cat, evolved to crush caiman skulls and river turtle shells.",
           },
           {
             speciesId: "eurasian-lynx",
@@ -607,7 +607,7 @@ export const ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
         y: 13,
         principleTitle: "Bark Camouflage vs. Wind Streamlining",
         principleSummary:
-          "Ear tufts aren't ears at all—they are feather disguises that mimic broken tree stubs or disappear entirely in open habitats.",
+          "Ear tufts aren't ears at all, they are feather disguises that mimic broken tree stubs or disappear entirely in open habitats.",
         variations: [
           {
             speciesId: "eurasian-eagle-owl",
@@ -617,7 +617,7 @@ export const ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "snowy-owl",
             headline: "Smooth tuftless snow-mound head",
-            whyEvolved: "No trees exist on the Arctic tundra—a round white dome mimics a lump of snow and cuts icy wind drag.",
+            whyEvolved: "No trees exist on the Arctic tundra, a round white dome mimics a lump of snow and cuts icy wind drag.",
           },
           {
             speciesId: "blakistons-fish-owl",
@@ -798,7 +798,7 @@ export const ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "moose",
             headline: "Dark heat-absorbing hollow coat",
-            whyEvolved: "Dark brown fur absorbs weak northern winter sun—so insulating moose actually overheat above 15 °C!",
+            whyEvolved: "Dark brown fur absorbs weak northern winter sun, so insulating moose actually overheat above 15 °C!",
           },
           {
             speciesId: "red-deer",
@@ -829,7 +829,7 @@ export const ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "southern-pudu",
             headline: "38 cm knee-high hunched frame",
-            whyEvolved: "World's smallest deer—sprints in sharp zig-zags right underneath tangled Chilean ferns and bamboo.",
+            whyEvolved: "World's smallest deer, sprints in sharp zig-zags right underneath tangled Chilean ferns and bamboo.",
           },
           {
             speciesId: "reindeer",
@@ -954,7 +954,7 @@ export const ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "emperor-penguin",
             headline: "Fully feathered golden-ear insulation",
-            whyEvolved: "Zero bare facial skin—every millimeter is sealed under 4 overlapping windproof feather layers.",
+            whyEvolved: "Zero bare facial skin, every millimeter is sealed under 4 overlapping windproof feather layers.",
           },
           {
             speciesId: "little-penguin",
@@ -970,7 +970,7 @@ export const ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
         y: 44,
         principleTitle: "Ocean Countershading & Blue Camouflage",
         principleSummary:
-          "Dark backs hide from predators above, white bellies vanish against sky light below—and Australian coasts even shifted black to indigo blue.",
+          "Dark backs hide from predators above, white bellies vanish against sky light below, and Australian coasts even shifted black to indigo blue.",
         variations: [
           {
             speciesId: "little-penguin",
@@ -1006,7 +1006,7 @@ export const ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "emperor-penguin",
             headline: "Egg balanced on feet under belly pouch",
-            whyEvolved: "No dirt or rocks exist on winter sea ice—fathers hold the egg off the ice for 2 straight months.",
+            whyEvolved: "No dirt or rocks exist on winter sea ice, fathers hold the egg off the ice for 2 straight months.",
           },
           {
             speciesId: "galapagos-penguin",

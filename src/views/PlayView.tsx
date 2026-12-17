@@ -27,14 +27,12 @@ import { getNaturalistRank } from "../utils/storage";
 
 interface PlayViewProps {
   progress: JournalProgress;
-  onFinishGame: (
-    mode: GameMode,
+  onFinishGame: (mode: GameMode,
     score: number,
     correct: number,
     answered: number,
     maxStreak: number,
-    seenSpeciesIds: string[]
-  ) => void;
+    seenSpeciesIds: string[]) => void;
   onSelectSpecies: (species: SpeciesEntry) => void;
 }
 
@@ -111,12 +109,10 @@ export function PlayView({
     const q = session.questions[session.index];
     if (q.kind !== "where-in-world") return;
 
-    const result = scoreWhereInWorldGuess(
-      q.species,
+    const result = scoreWhereInWorldGuess(q.species,
       isoNumeric,
       session.cluesRevealed,
-      session.streak
-    );
+      session.streak);
     const nextStreak = result.correct ? session.streak + 1 : 0;
 
     setSession({
@@ -161,14 +157,12 @@ export function PlayView({
     if (!session) return;
     const nextIndex = session.index + 1;
     if (nextIndex >= session.questions.length) {
-      onFinishGame(
-        session.mode,
+      onFinishGame(session.mode,
         session.score,
         session.correctCount,
         session.questions.length,
         session.maxStreak,
-        session.seenIds
-      );
+        session.seenIds);
       setSession({ ...session, finished: true });
       return;
     }
@@ -186,8 +180,7 @@ export function PlayView({
 
   // ==================== LOBBY VIEW ====================
   if (!session) {
-    return (
-      <div className="space-y-8">
+    return (<div className="space-y-8">
         <section className="bubbly-card p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -216,14 +209,11 @@ export function PlayView({
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
           <div className="flex flex-wrap items-center gap-4">
             <span className="text-[var(--text-muted)]">Deck:</span>
-            {(
-              [
+            {([
                 { id: "all", label: "Animals & Trees" },
                 { id: "animal", label: "Animals only" },
                 { id: "tree", label: "Trees only" },
-              ] as const
-            ).map((opt) => (
-              <button
+              ] as const).map((opt) => (<button
                 key={opt.id}
                 type="button"
                 onClick={() => setScope(opt.id)}
@@ -234,14 +224,12 @@ export function PlayView({
                 }`}
               >
                 {opt.label}
-              </button>
-            ))}
+              </button>))}
           </div>
 
           <div className="flex items-center gap-3">
             <span className="text-[var(--text-muted)]">Rounds:</span>
-            {[5, 8, 12].map((n) => (
-              <button
+            {[5, 8, 12].map((n) => (<button
                 key={n}
                 type="button"
                 onClick={() => setRoundCount(n)}
@@ -252,8 +240,7 @@ export function PlayView({
                 }`}
               >
                 {n}
-              </button>
-            ))}
+              </button>))}
           </div>
         </div>
 
@@ -277,7 +264,7 @@ export function PlayView({
               title: "Sibling Species",
               subtitle: "Same-family challenge",
               description:
-                "Compare 4 species from the exact same lineage—4 otters, 4 bears, or 4 maples—and pick the one that matches the environment.",
+                "Compare 4 species from the exact same lineage (4 otters, 4 bears, or 4 maples) and pick the one that matches the environment.",
               best: progress.bestScores["variation-showdown"],
             },
             {
@@ -290,8 +277,7 @@ export function PlayView({
                 "Given an animal from Canada, Japan, or Brazil, match it with the native tree that evolved in the same country.",
               best: progress.bestScores["biome-detective"],
             },
-          ].map((card) => (
-            <div
+          ].map((card) => (<div
               key={card.mode}
               className="bubbly-card flex flex-col justify-between overflow-hidden"
             >
@@ -320,7 +306,7 @@ export function PlayView({
 
               <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-muted)]/60 px-5 py-3.5">
                 <span className="font-mono-data text-xs font-extrabold text-[var(--text-muted)]">
-                  Best: {card.best > 0 ? `${card.best}` : "—"}
+                  Best: {card.best > 0 ? `${card.best}` : "-"}
                 </span>
                 <button
                   type="button"
@@ -335,22 +321,17 @@ export function PlayView({
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
-            </div>
-          ))}
+            </div>))}
         </div>
-      </div>
-    );
+      </div>);
   }
 
   // ==================== FINISHED SUMMARY ====================
   if (session.finished) {
-    const pct = Math.round(
-      (session.correctCount / Math.max(1, session.questions.length)) * 100
-    );
+    const pct = Math.round((session.correctCount / Math.max(1, session.questions.length)) * 100);
     const uniqueSeen = Array.from(new Set(session.seenIds));
 
-    return (
-      <div className="mx-auto max-w-2xl">
+    return (<div className="mx-auto max-w-2xl">
         <div className="surface-card rounded-3xl p-8 text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]">
             <Trophy className="h-8 w-8" />
@@ -401,16 +382,14 @@ export function PlayView({
             </button>
           </div>
         </div>
-      </div>
-    );
+      </div>);
   }
 
   // ==================== ACTIVE ROUND ====================
   const currentQ = session.questions[session.index];
   const progressPct = ((session.index + (session.answered ? 1 : 0)) / session.questions.length) * 100;
 
-  return (
-    <div className="space-y-5">
+  return (<div className="space-y-5">
       {/* Top HUD */}
       <div className="surface-card flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
         <div className="flex items-center gap-3">
@@ -445,8 +424,7 @@ export function PlayView({
       </div>
 
       {/* MODE 1: WHERE IN THE WORLD */}
-      {currentQ.kind === "where-in-world" && (
-        <div className="grid gap-5 lg:grid-cols-[0.95fr_1.35fr]">
+      {currentQ.kind === "where-in-world" && (<div className="grid gap-5 lg:grid-cols-[0.95fr_1.35fr]">
           {/* Photo & Clues Column */}
           <div className="surface-card flex flex-col overflow-hidden rounded-3xl">
             <div className="relative aspect-[4/3] bg-[var(--bg-muted)]">
@@ -475,18 +453,15 @@ export function PlayView({
               <div className="mt-4 space-y-2">
                 {currentQ.species.visualClues
                   .slice(0, session.answered ? 3 : session.cluesRevealed)
-                  .map((clue, idx) => (
-                    <div
+                  .map((clue, idx) => (<div
                       key={clue}
                       className="rounded-xl bg-[var(--bg-muted)]/60 px-3 py-2 text-xs text-[var(--text-primary)]"
                     >
                       <strong className="text-[var(--accent-warm)]">Clue {idx + 1}:</strong>{" "}
                       {clue}
-                    </div>
-                  ))}
+                    </div>))}
 
-                {!session.answered && session.cluesRevealed < 3 && (
-                  <button
+                {!session.answered && session.cluesRevealed < 3 && (<button
                     type="button"
                     onClick={() =>
                       setSession({
@@ -498,13 +473,11 @@ export function PlayView({
                   >
                     <Eye className="h-3.5 w-3.5" />
                     Reveal Visual Clue ({session.cluesRevealed}/3, -15 pts)
-                  </button>
-                )}
+                  </button>)}
               </div>
 
               {/* Result Feedback */}
-              {session.answered && session.mapGuessResult && (
-                <div
+              {session.answered && session.mapGuessResult && (<div
                   className={`mt-4 rounded-2xl border p-3.5 text-xs ${
                     session.mapGuessResult.correct
                       ? "border-emerald-500/40 bg-emerald-500/10"
@@ -512,18 +485,13 @@ export function PlayView({
                   }`}
                 >
                   <div className="flex items-center gap-2 font-semibold text-[var(--text-primary)]">
-                    {session.mapGuessResult.correct ? (
-                      <>
+                    {session.mapGuessResult.correct ? (<>
                         <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                         Spot on! +{session.mapGuessResult.points} pts
-                      </>
-                    ) : (
-                      <>
+                      </>) : (<>
                         <XCircle className="h-4 w-4 text-red-600" />
-                        You picked {session.mapGuessResult.guessedCountryName} (
-                        {formatDistanceKm(session.mapGuessResult.distanceKm)} away)
-                      </>
-                    )}
+                        You picked {session.mapGuessResult.guessedCountryName} ({formatDistanceKm(session.mapGuessResult.distanceKm)} away)
+                      </>)}
                   </div>
                   <p className="mt-1.5 leading-relaxed text-[var(--text-secondary)]">
                     <strong>
@@ -551,8 +519,7 @@ export function PlayView({
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                </div>
-              )}
+                </div>)}
             </div>
           </div>
 
@@ -608,8 +575,7 @@ export function PlayView({
                       style = "border-[var(--border-subtle)] bg-[var(--bg-surface)] opacity-55";
                     }
                   }
-                  return (
-                    <button
+                  return (<button
                       key={iso}
                       type="button"
                       disabled={session.answered}
@@ -623,24 +589,20 @@ export function PlayView({
                       <span className="text-[11px] text-[var(--text-muted)]">
                         {c.region}
                       </span>
-                    </button>
-                  );
+                    </button>);
                 })}
               </div>
             </div>
           </div>
-        </div>
-      )}
+        </div>)}
 
       {/* MODE 2: VARIATION SHOWDOWN & MODE 3: BIOME DETECTIVE */}
       {(currentQ.kind === "variation-showdown" ||
-        currentQ.kind === "biome-detective") && (
-        <div className="space-y-5">
+        currentQ.kind === "biome-detective") && (<div className="space-y-5">
           {/* Prompt Banner */}
           <div className="surface-card rounded-3xl p-5 sm:p-6">
             <div className="flex flex-wrap items-center gap-4">
-              {currentQ.kind === "biome-detective" && (
-                <img
+              {currentQ.kind === "biome-detective" && (<img
                   src={getMediaForSpecies(currentQ.anchorSpecies.id).imagePath}
                   alt={currentQ.anchorSpecies.name}
                   className="h-24 w-32 shrink-0 rounded-2xl object-cover shadow-sm"
@@ -649,8 +611,7 @@ export function PlayView({
                       ? { objectPosition: currentQ.anchorSpecies.imageObjectPosition }
                       : undefined
                   }
-                />
-              )}
+                />)}
               <div className="min-w-0 flex-1">
                 <div className="text-xs font-semibold tracking-wide text-[var(--accent-warm)] uppercase">
                   {currentQ.kind === "variation-showdown"
@@ -684,8 +645,7 @@ export function PlayView({
                 }
               }
 
-              return (
-                <button
+              return (<button
                   key={opt.id}
                   type="button"
                   disabled={session.answered}
@@ -703,18 +663,14 @@ export function PlayView({
                           : undefined
                       }
                     />
-                    {session.answered && isCorrect && (
-                      <div className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white">
+                    {session.answered && isCorrect && (<div className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white">
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         Correct
-                      </div>
-                    )}
-                    {session.answered && isPicked && !isCorrect && (
-                      <div className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-semibold text-white">
+                      </div>)}
+                    {session.answered && isPicked && !isCorrect && (<div className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-semibold text-white">
                         <XCircle className="h-3.5 w-3.5" />
                         Picked
-                      </div>
-                    )}
+                      </div>)}
                   </div>
 
                   <div className="p-3.5">
@@ -724,24 +680,20 @@ export function PlayView({
                     <div className="font-mono-data text-[11px] italic text-[var(--text-muted)]">
                       {opt.scientificName}
                     </div>
-                    {session.answered && (
-                      <div className="mt-2 text-xs text-[var(--text-secondary)]">
+                    {session.answered && (<div className="mt-2 text-xs text-[var(--text-secondary)]">
                         {COUNTRIES[opt.primaryCountry]?.flag}{" "}
                         {COUNTRIES[opt.primaryCountry]?.name} ·{" "}
                         {opt.treeVisuals
                           ? `${opt.treeVisuals.maxHeightMeters}m · ${opt.treeVisuals.maxAgeYears}yr`
                           : `${opt.animalVisuals?.weightKg}kg`}
-                      </div>
-                    )}
+                      </div>)}
                   </div>
-                </button>
-              );
+                </button>);
             })}
           </div>
 
           {/* Explanation & Next Round Bar */}
-          {session.answered && (
-            <div className="surface-card flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4">
+          {session.answered && (<div className="surface-card flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4">
               <p className="max-w-3xl text-sm text-[var(--text-primary)]">
                 {currentQ.explanation}
               </p>
@@ -749,9 +701,7 @@ export function PlayView({
                 <button
                   type="button"
                   onClick={() => {
-                    const winner = currentQ.options.find(
-                      (o) => o.id === currentQ.correctSpeciesId
-                    );
+                    const winner = currentQ.options.find((o) => o.id === currentQ.correctSpeciesId);
                     if (winner) onSelectSpecies(winner);
                   }}
                   className="text-xs font-semibold text-[var(--accent-forest)] hover:underline"
@@ -769,10 +719,7 @@ export function PlayView({
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  );
+            </div>)}
+        </div>)}
+    </div>);
 }

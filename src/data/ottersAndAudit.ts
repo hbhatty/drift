@@ -7,7 +7,7 @@ import type {
 } from "../types";
 
 // ============================================================================
-// ALL 13 LIVING OTTER SPECIES (Lutrinae) — 100% COMPLETE PER IUCN OSG
+// ALL 13 LIVING OTTER SPECIES (Lutrinae), 100% COMPLETE PER IUCN OSG
 // + 2 MISSING LIVING BEARS (Ursidae -> 8/8 100% COMPLETE)
 // ============================================================================
 export const OTTER_AND_MISSING_BEAR_SPECIES: SpeciesEntry[] = [
@@ -29,7 +29,7 @@ export const OTTER_AND_MISSING_BEAR_SPECIES: SpeciesEntry[] = [
       "Leaving freshwater rivers for freezing North Pacific kelp beds pushed it to trade blubber for the densest waterproof fur of any mammal, evolve flipper-like hind feet, and crack urchins with stones on its chest.",
     visualClues: [
       "Floats on its back wrapping in kelp beds with broad flipper-like hind paws",
-      "Thick velvety fur trapping an insulating air layer—up to 1M hairs per sq in",
+      "Thick velvety fur trapping an insulating air layer, up to 1M hairs per sq in",
       "Loose skin pouches under its forelegs used to carry favorite rock tools",
     ],
     funFact:
@@ -63,7 +63,7 @@ export const OTTER_AND_MISSING_BEAR_SPECIES: SpeciesEntry[] = [
     whyItDiverged:
       "Sharing vast muddy Amazon rivers with black caimans, jaguars, and giant catfish drove it to grow nearly 2 meters long, flatten its tail into a winged rudder, and form loud cooperative packs that even chase off caimans.",
     visualClues: [
-      "Up to 1.8 m long—longest member of the entire weasel family",
+      "Up to 1.8 m long, longest member of the entire weasel family",
       "Unique cream-white throat patch acting like a fingerprint for each otter",
       "Broad wing-edged flattened tail built for explosive river acceleration",
     ],
@@ -104,9 +104,9 @@ export const OTTER_AND_MISSING_BEAR_SPECIES: SpeciesEntry[] = [
     biome: "temperate-forest",
     conservationStatus: "NT",
     variationTagline:
-      "Earth's widest-ranging otter—spanning Atlantic rocky coasts to Himalayan streams",
+      "Earth's widest-ranging otter, spanning Atlantic rocky coasts to Himalayan streams",
     whyItDiverged:
-      "Keeping the versatile ancestral river-otter blueprint—sleek waterproof pelt, closing ear/nose valves, and flexible fish diet—let it colonize rivers, peat bogs, and icy fjords across three continents.",
+      "Keeping the versatile ancestral river-otter blueprint (sleek waterproof pelt, closing ear/nose valves, and flexible fish diet) let it colonize rivers, peat bogs, and icy fjords across three continents.",
     visualClues: [
       "Long slender body with a thick muscular tapering tail and pale throat",
       "Distinct W-shaped bare dark nose pad separating it from other species",
@@ -174,7 +174,7 @@ export const OTTER_AND_MISSING_BEAR_SPECIES: SpeciesEntry[] = [
     biome: "tropical-rainforest",
     conservationStatus: "VU",
     variationTagline:
-      "World's smallest otter—trading webbed claws for nimble crab-digging fingers",
+      "World's smallest otter, trading webbed claws for nimble crab-digging fingers",
     whyItDiverged:
       "Hunting crabs and snails in shallow muddy Asian mangroves and rice paddies favored shrinking its claws and webbing so its forepaws work like sensitive human hands to feel under rocks and mud.",
     visualClues: [
@@ -215,7 +215,7 @@ export const OTTER_AND_MISSING_BEAR_SPECIES: SpeciesEntry[] = [
     visualClues: [
       "Striking crisp white cheeks, chin, and chest bib against chestnut-brown fur",
       "Unwebbed front hands completely lacking claws for probing under rocks",
-      "Heavy stocky build—second-heaviest freshwater otter after the Giant Otter",
+      "Heavy stocky build, second-heaviest freshwater otter after the Giant Otter",
     ],
     funFact:
       "Despite living near Cape coastlines in South Africa, it hunts mostly at twilight and walks surprisingly long distances overland between rivers.",
@@ -253,7 +253,7 @@ export const OTTER_AND_MISSING_BEAR_SPECIES: SpeciesEntry[] = [
       "Long slender clawless front digits built for rooting in soft swamp mud",
     ],
     funFact:
-      "One of the least-studied carnivores on Earth—so secretive in Congo swamp forests that wild photos are extraordinarily rare.",
+      "One of the least-studied carnivores on Earth, so secretive in Congo swamp forests that wild photos are extraordinarily rare.",
     adaptations: { cold: 18, heat: 95, altitudeOrWind: 35, droughtOrScarcity: 52 },
     animalVisuals: {
       silhouetteGroup: "otter",
@@ -279,7 +279,7 @@ export const OTTER_AND_MISSING_BEAR_SPECIES: SpeciesEntry[] = [
     biome: "tropical-rainforest",
     conservationStatus: "VU",
     variationTagline:
-      "Sleek cooperative river fisher—famous for Singapore's thriving city otter families",
+      "Sleek cooperative river fisher, famous for Singapore's thriving city otter families",
     whyItDiverged:
       "Chasing schooling fish in broad warm Asian rivers and coastal mangroves favored ultra-short velvety fur, a flattened rudder tail, and tight V-shaped pack-herding tactics to drive fish into shallows.",
     visualClues: [
@@ -314,7 +314,7 @@ export const OTTER_AND_MISSING_BEAR_SPECIES: SpeciesEntry[] = [
     biome: "tropical-rainforest",
     conservationStatus: "EN",
     variationTagline:
-      "Asia's rarest otter—thought extinct until rediscovered in 1998 with a fur-covered nose",
+      "Asia's rarest otter, thought extinct until rediscovered in 1998 with a fur-covered nose",
     whyItDiverged:
       "Tucked inside acidic peat-swamp forests of Southeast Asia, it retained a completely furred nose pad (the only otter with hair across its rhinarium!) and a crisp pale lip marking.",
     visualClues: [
@@ -351,11 +351,11 @@ export const OTTER_AND_MISSING_BEAR_SPECIES: SpeciesEntry[] = [
     variationTagline:
       "Clear-water sight hunter of Africa's Great Lakes with cream throat blotches",
     whyItDiverged:
-      "Unlike its crab-feeling African Clawless neighbor, it specialized on fast fish in clear lakes like Lake Victoria and Lake Tanganyika—keeping sharp claws, full webbing, and keen underwater vision.",
+      "Unlike its crab-feeling African Clawless neighbor, it specialized on fast fish in clear lakes like Lake Victoria and Lake Tanganyika, keeping sharp claws, full webbing, and keen underwater vision.",
     visualClues: [
       "Creamy irregular spots and blotches scattered across the throat and neck",
       "Fully webbed clawed feet built for high-speed chases after cichlid fish",
-      "Slender streamlined body—about half the weight of the African Clawless Otter",
+      "Slender streamlined body, about half the weight of the African Clawless Otter",
     ],
     funFact:
       "Because it hunts primarily by sight in clear water, muddy river runoff from deforestation hits this species much harder than clawless otters.",
@@ -419,7 +419,7 @@ export const OTTER_AND_MISSING_BEAR_SPECIES: SpeciesEntry[] = [
     biome: "coastal-island",
     conservationStatus: "EN",
     variationTagline:
-      "South America's tiny 'sea cat'—built to surf crashing Pacific boulder waves",
+      "South America's tiny 'sea cat', built to surf crashing Pacific boulder waves",
     whyItDiverged:
       "Taking a completely separate evolutionary leap into the ocean from the Sea Otter, this tiny coastal river-otter cousin stayed under 5 kg so it could dart into wave-battered sea caves along Peru and Chile's desert coast.",
     visualClues: [
@@ -428,7 +428,7 @@ export const OTTER_AND_MISSING_BEAR_SPECIES: SpeciesEntry[] = [
       "Hunts crashing rocky surf zones rather than calm kelp beds",
     ],
     funFact:
-      "Known locally as 'chungungo' or 'gato marino' (sea cat)—unlike Sea Otters, it rarely sleeps in water and retreats into wave-cut cliff caves.",
+      "Known locally as 'chungungo' or 'gato marino' (sea cat), unlike Sea Otters, it rarely sleeps in water and retreats into wave-cut cliff caves.",
     adaptations: { cold: 72, heat: 54, altitudeOrWind: 92, droughtOrScarcity: 70 },
     animalVisuals: {
       silhouetteGroup: "otter",
@@ -463,7 +463,7 @@ export const OTTER_AND_MISSING_BEAR_SPECIES: SpeciesEntry[] = [
       "Dense root-bank dens hidden beneath southern beech overhangs",
     ],
     funFact:
-      "Called 'huillín' in Mapudungun—it has the smallest remaining range of any South American river otter.",
+      "Called 'huillín' in Mapudungun, it has the smallest remaining range of any South American river otter.",
     adaptations: { cold: 88, heat: 32, altitudeOrWind: 86, droughtOrScarcity: 58 },
     animalVisuals: {
       silhouetteGroup: "otter",
@@ -491,13 +491,13 @@ export const OTTER_AND_MISSING_BEAR_SPECIES: SpeciesEntry[] = [
     biome: "temperate-forest",
     conservationStatus: "LC",
     variationTagline:
-      "Agile tree-climbing woodland generalist—ranging from jet-black to cinnamon and rare white Spirit Bears",
+      "Agile tree-climbing woodland generalist, ranging from jet-black to cinnamon and rare white Spirit Bears",
     whyItDiverged:
       "Sharing North America with larger grizzlies pushed it to stay smaller, keep short sharply curved tree-climbing claws so cubs can escape up trunks, and diversify into black, cinnamon, glacier-blue, and white Kermode coats.",
     visualClues: [
       "Straight facial profile with taller pointed ears and no grizzly shoulder hump",
       "Short, tightly curved claws built for sprinting straight up pine trunks",
-      "Color varies by region—black in eastern woods, cinnamon in dry western slopes",
+      "Color varies by region, black in eastern woods, cinnamon in dry western slopes",
     ],
     funFact:
       "Along British Columbia's Great Bear Rainforest, a recessive gene produces snow-white 'Spirit Bears' that catch salmon better in bright daylight.",
@@ -567,11 +567,11 @@ export const OTTER_ANATOMY: FamilyAnatomySpec = {
       y: 36,
       principleTitle: "Water temperature dictates hair density",
       principleSummary:
-        "Otters have almost no blubber—instead they trap microscopic air bubbles inside specialized underfur, ranging from sleek short tropical coats to the densest fur on Earth.",
+        "Otters have almost no blubber, instead they trap microscopic air bubbles inside specialized underfur, ranging from sleek short tropical coats to the densest fur on Earth.",
       variations: [
         {
           speciesId: "sea-otter",
-          headline: "1 million hairs/sq in—densest fur on Earth",
+          headline: "1 million hairs/sq in, densest fur on Earth",
           whyEvolved:
             "Living full-time in 4 °C Pacific ocean water without blubber required an airtight microscopic air-blanket coat.",
         },
@@ -621,7 +621,7 @@ export const OTTER_ANATOMY: FamilyAnatomySpec = {
           speciesId: "hairy-nosed-otter",
           headline: "Unique furred nose pad + dark swamp coat",
           whyEvolved:
-            "The only otter whose nose pad itself grows protective hair—suited to dark acidic peat swamps.",
+            "The only otter whose nose pad itself grows protective hair, suited to dark acidic peat swamps.",
         },
         {
           speciesId: "spotted-necked-otter",
@@ -934,7 +934,7 @@ export const OTTER_EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Yunnan, China (Ancient Wetlands)",
     sizeHeadline: "~50 kg · size of a full-grown Gray Wolf",
     whyItDominated:
-      "Weighed nearly double today's largest otters with a bizarre badger-like skull and colossal shell-crushing bite—built to smash giant Miocene river clams and turtles.",
+      "Weighed nearly double today's largest otters with a bizarre badger-like skull and colossal shell-crushing bite, built to smash giant Miocene river clams and turtles.",
     whyItVanished:
       "Swamp drying and cooling climate shifts in East Asia eliminated the huge warm-water mollusk wetlands it depended on.",
     closestLivingId: "giant-otter",
@@ -955,7 +955,7 @@ export const OTTER_EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     whyItDominated:
       "Once abundant across Japan's clear mountain streams and coastal bays, inspiring centuries of Japanese folklore (kawauso).",
     whyItVanished:
-      "Relentless 19th–20th century fur hunting followed by post-war river pollution wiped it out—last confirmed sighting was in 1979.",
+      "Relentless 19th–20th century fur hunting followed by post-war river pollution wiped it out, last confirmed sighting was in 1979.",
     closestLivingId: "eurasian-otter",
     powerStats: [48, 52, 74, 58],
     signatureEdge: "Island-evolved river cousin lost in our lifetime (2012)",
@@ -969,9 +969,9 @@ export const OTTER_EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
 export const OTTER_EVOLUTION_TIMELINE: LineageEvolutionTimeline = {
   familyId: "otters",
   hookQuestion:
-    "How did one Eurasian river weasel split into 13 species—from 1.8 m Amazon pack hunters to rock-using Pacific divers?",
+    "How did one Eurasian river weasel split into 13 species, from 1.8 m Amazon pack hunters to rock-using Pacific divers?",
   hundredYearReality:
-    "Otters looked the same 150 years ago—except the 1800s fur trade wiped Sea Otters down to ~1,000 survivors and completely erased the Japanese River Otter.",
+    "Otters looked the same 150 years ago, except the 1800s fur trade wiped Sea Otters down to ~1,000 survivors and completely erased the Japanese River Otter.",
   stages: [
     {
       key: "deep-past",
@@ -983,7 +983,7 @@ export const OTTER_EVOLUTION_TIMELINE: LineageEvolutionTimeline = {
       subjectName: "Potamotherium & Early Lutrinae",
       sizeOrFormBadge: "~1.5 m · slender freshwater diver",
       whatItLookedLike:
-        "Otters branched off the weasel family (Mustelidae) in ancient Eurasia—elongating their spines, sealing their ears underwater, and turning whiskers into motion-sensing sonar.",
+        "Otters branched off the weasel family (Mustelidae) in ancient Eurasia, elongating their spines, sealing their ears underwater, and turning whiskers into motion-sensing sonar.",
       whyItChanged:
         "Freshwater rivers offered year-round fish and crabs with fewer land predators if a weasel could master underwater agility.",
       traits: ["Weasel family roots", "Water-sealing ears", "Sonar whiskers"],
@@ -1000,7 +1000,7 @@ export const OTTER_EVOLUTION_TIMELINE: LineageEvolutionTimeline = {
       whatItLookedLike:
         "Otters crossed land bridges into Africa and the Americas, splitting by habitat: clawless hand-paws for muddy Asian/African crab flats, huge pack-hunting Giant Otters in the Amazon, and TWO independent ocean leaps (North Pacific Sea Otter & South American Marine Otter)!",
       whyItChanged:
-        "Every waterway demanded a different tool—densest fur on Earth for 4 °C Pacific kelp, unwebbed fingers for mangrove mud, and hydrofoil tails for Amazon rivers.",
+        "Every waterway demanded a different tool, densest fur on Earth for 4 °C Pacific kelp, unwebbed fingers for mangrove mud, and hydrofoil tails for Amazon rivers.",
       traits: ["2 separate sea leaps", "Clawless hand-paws", "Amazon pack giants"],
     },
     {
@@ -1013,7 +1013,7 @@ export const OTTER_EVOLUTION_TIMELINE: LineageEvolutionTimeline = {
       subjectName: "Sea Otter Near-Extinction & Lutra nippon",
       sizeOrFormBadge: "~300,000 Sea Otters → <2,000 by 1911",
       whatItLookedLike:
-        "Wild otters looked identical in 1826, but maritime fur hunters nearly wiped out Sea Otters across the entire Pacific Rim by 1911—and fur hunting plus river pollution erased Japan's native river otter (last seen 1979).",
+        "Wild otters looked identical in 1826, but maritime fur hunters nearly wiped out Sea Otters across the entire Pacific Rim by 1911, and fur hunting plus river pollution erased Japan's native river otter (last seen 1979).",
       whyItChanged:
         "Having the densest fur on Earth made Sea Otters the #1 fur-trade target until the 1911 International Fur Seal Treaty saved them at the buzzer.",
       traits: ["1911 treaty rescue", "Japanese Otter lost", "Hairy-Nosed 'vanished'"],
@@ -1030,7 +1030,7 @@ export const OTTER_EVOLUTION_TIMELINE: LineageEvolutionTimeline = {
       whatItLookedLike:
         "Smooth-Coated Otters moved straight into downtown Singapore's skyscrapers and marinas, while returning Sea Otters are restoring entire Pacific kelp forests by keeping spiky sea urchins in check!",
       whyItChanged:
-        "Cleaner urban rivers and coastal protections show how fast smart, social otters adapt—even learning to cross city crosswalks together.",
+        "Cleaner urban rivers and coastal protections show how fast smart, social otters adapt, even learning to cross city crosswalks together.",
       traits: ["Singapore city clans", "Kelp forest guardians", "Hairy-Nosed rediscovered"],
     },
   ],
@@ -1191,7 +1191,7 @@ export const LINEAGE_AUDIT_LIST: LineageAuditInfo[] = [
     ancestorName: "Early Chondrichthyes",
     ancestorEra: "Silurian / Devonian",
     ancestorSummary:
-      "Older than trees, cartilage-skeleton sharks radiated into over 500 ocean specialists—from 400-year Arctic sleepers to bus-sized filter feeders.",
+      "Older than trees, cartilage-skeleton sharks radiated into over 500 ocean specialists, from 400-year Arctic sleepers to bus-sized filter feeders.",
     realSpeciesTotal: 536,
     isComplete: false,
     completenessLabel: "6 of 500+ Living Species (Curated Sample)",
@@ -1319,7 +1319,7 @@ export const LINEAGE_AUDIT_LIST: LineageAuditInfo[] = [
     ancestorName: "Cretaceous Pinus",
     ancestorEra: "Early Cretaceous",
     ancestorSummary:
-      "Dinosaur-era needle conifers mastered extreme wind, fire, and altitude—from Roman parasols to 4,800-year-old Nevada Bristlecones.",
+      "Dinosaur-era needle conifers mastered extreme wind, fire, and altitude, from Roman parasols to 4,800-year-old Nevada Bristlecones.",
     realSpeciesTotal: 115,
     isComplete: false,
     completenessLabel: "5 of ~115 Pine Species (Curated Sample)",
@@ -1351,7 +1351,7 @@ export const LINEAGE_AUDIT_LIST: LineageAuditInfo[] = [
     ancestorName: "Ancestral Prunus",
     ancestorEra: "Eocene",
     ancestorSummary:
-      "Mountain stone-fruit trees spread across Eurasia—evolving UV-reflecting Tibetan copper bark, European timber giants, and Japan's spring sakura.",
+      "Mountain stone-fruit trees spread across Eurasia, evolving UV-reflecting Tibetan copper bark, European timber giants, and Japan's spring sakura.",
     realSpeciesTotal: 430,
     isComplete: false,
     completenessLabel: "5 of ~430 Prunus Species (Curated Sample)",

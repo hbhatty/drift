@@ -8,9 +8,9 @@ export const FAMILIES: FamilyGroup[] = [
     scientificGroup: "Subfamily Lutrinae",
     domain: "animal",
     tagline:
-      "All 13 living species—from rock-using Pacific Sea Otters to 1.8 m Amazon Giant Otters",
+      "All 13 living species, from rock-using Pacific Sea Otters to 1.8 m Amazon Giant Otters",
     evolutionaryStory:
-      "Starting as slender Eurasian river weasels, otters radiated across five continents—evolving 1M-hair/sq-in marine fur, unwebbed crab-feeling hands, and cooperative Amazon pack giants.",
+      "Starting as slender Eurasian river weasels, otters radiated across five continents, evolving 1M-hair/sq-in marine fur, unwebbed crab-feeling hands, and cooperative Amazon pack giants.",
     accentColor: "#0f766e",
   },
   {
@@ -40,7 +40,7 @@ export const FAMILIES: FamilyGroup[] = [
     domain: "animal",
     tagline: "Stripes, rosettes, snow-shoe paws, and clouded camouflage",
     evolutionaryStory:
-      "Wild felines share the same ambush-hunter blueprint, yet coat patterns and builds diverge dramatically across countries—dense smoky fur in Himalayan cliffs, muscular swimmers in Amazon rivers, and tufted ear tips in Nordic snow.",
+      "Wild felines share the same ambush-hunter blueprint, yet coat patterns and builds diverge dramatically across countries, dense smoky fur in Himalayan cliffs, muscular swimmers in Amazon rivers, and tufted ear tips in Nordic snow.",
     accentColor: "#b45309",
   },
   {
@@ -50,7 +50,7 @@ export const FAMILIES: FamilyGroup[] = [
     domain: "animal",
     tagline: "Silent raptors adapted to tundra, fish rivers, and desert burrows",
     evolutionaryStory:
-      "Owls colonized every continent except Antarctica by tuning feather insulation, leg length, and ear tufts—ranging from pure white Arctic hunters to long-legged grassland burrowers in Argentina.",
+      "Owls colonized every continent except Antarctica by tuning feather insulation, leg length, and ear tufts, ranging from pure white Arctic hunters to long-legged grassland burrowers in Argentina.",
     accentColor: "#57534e",
   },
   {
@@ -68,9 +68,9 @@ export const FAMILIES: FamilyGroup[] = [
     name: "Penguins",
     scientificGroup: "Spheniscidae",
     domain: "animal",
-    tagline: "Not just ice—equatorial lava shores, African beaches, and fairy burrows",
+    tagline: "Not just ice, equatorial lava shores, African beaches, and fairy burrows",
     evolutionaryStory:
-      "Many assume penguins only live in snow, yet cold ocean currents carried them all the way to the Equator in Ecuador, sandy South African coves, and Australian coastal dunes—shrinking in size as waters warm.",
+      "Many assume penguins only live in snow, yet cold ocean currents carried them all the way to the Equator in Ecuador, sandy South African coves, and Australian coastal dunes, shrinking in size as waters warm.",
     accentColor: "#1d4ed8",
   },
   {
@@ -80,7 +80,7 @@ export const FAMILIES: FamilyGroup[] = [
     domain: "animal",
     tagline: "Arctic pack titans, stilt-legged South American runners, and painted endurance hunters",
     evolutionaryStory:
-      "Wild canids conquered every continent except Antarctica by adapting pack tactics, leg length, and coat density—from 70 kg Mackenzie Valley timber wolves to stilt-legged Brazilian Maned Wolves that eat fruit.",
+      "Wild canids conquered every continent except Antarctica by adapting pack tactics, leg length, and coat density, from 70 kg Mackenzie Valley timber wolves to stilt-legged Brazilian Maned Wolves that eat fruit.",
     accentColor: "#a3613c",
   },
   {
@@ -90,7 +90,7 @@ export const FAMILIES: FamilyGroup[] = [
     domain: "animal",
     tagline: "Ocean-crossing saltwater titans, needle-snouted river fishers, and armored swamp ambushers",
     evolutionaryStory:
-      "Survivors from the dinosaur age, crocodilians reshape their snouts and salt glands to fit their waters—broad bone-crushing jaws in Australian estuaries and razor-thin fish forceps in Indian rivers.",
+      "Survivors from the dinosaur age, crocodilians reshape their snouts and salt glands to fit their waters, broad bone-crushing jaws in Australian estuaries and razor-thin fish forceps in Indian rivers.",
     accentColor: "#6e7a52",
   },
   {
@@ -100,7 +100,7 @@ export const FAMILIES: FamilyGroup[] = [
     domain: "animal",
     tagline: "Warm-blooded great whites, 400-year Arctic sleepers, and bus-sized filter feeders",
     evolutionaryStory:
-      "Older than trees themselves, sharks split into radically different ocean designs—from 360-degree electro-sensing Hammerheads and deep-sea Goblin Sharks to slow-motion Greenland Sharks that outlive empires.",
+      "Older than trees themselves, sharks split into radically different ocean designs, from 360-degree electro-sensing Hammerheads and deep-sea Goblin Sharks to slow-motion Greenland Sharks that outlive empires.",
     accentColor: "#4b6a7d",
   },
   {
@@ -120,7 +120,7 @@ export const FAMILIES: FamilyGroup[] = [
     domain: "animal",
     tagline: "River-dwelling giant constrictors, hooded snake-eaters, and lightning-fast savanna strikers",
     evolutionaryStory:
-      "With zero limbs, snakes engineered two rival paths to apex dominance—colossal muscular constriction in tropical swamps and hyper-specialized neurotoxic venom across African savannas and Australian deserts.",
+      "With zero limbs, snakes engineered two rival paths to apex dominance, colossal muscular constriction in tropical swamps and hyper-specialized neurotoxic venom across African savannas and Australian deserts.",
     accentColor: "#7a5e48",
   },
   {
@@ -140,7 +140,7 @@ export const FAMILIES: FamilyGroup[] = [
     domain: "animal",
     tagline: "Mountain silverbacks, hot-spring snow monkeys, and canopy-swinging orange giants",
     evolutionaryStory:
-      "Primates span misty volcanic gorilla peaks, snowy Japanese hot springs, Ethiopian cliff-dwelling grass eaters, and Bornean tree canopies—evolving wildly different hands, jaws, and social structures.",
+      "Primates span misty volcanic gorilla peaks, snowy Japanese hot springs, Ethiopian cliff-dwelling grass eaters, and Bornean tree canopies, evolving wildly different hands, jaws, and social structures.",
     accentColor: "#8f5438",
   },
 
@@ -162,7 +162,7 @@ export const FAMILIES: FamilyGroup[] = [
     domain: "tree",
     tagline: "Fireproof cork armor, moss-draped southern limbs, and spiny evergreen leaves",
     evolutionaryStory:
-      "Oaks adapt to local weather by transforming both bark and leaves—growing spongy fire-resistant cork in Portugal, sprawling hurricane-proof horizontal arms in the US South, and waxy holly-like evergreen leaves around the Mediterranean.",
+      "Oaks adapt to local weather by transforming both bark and leaves, growing spongy fire-resistant cork in Portugal, sprawling hurricane-proof horizontal arms in the US South, and waxy holly-like evergreen leaves around the Mediterranean.",
     accentColor: "#3f6212",
   },
   {
@@ -182,7 +182,7 @@ export const FAMILIES: FamilyGroup[] = [
     domain: "tree",
     tagline: "Painted rainbow bark, 100-meter cloud-piercers, and alpine frost twists",
     evolutionaryStory:
-      "Native largely to Australia and nearby tropical islands, eucalypts span staggering extremes—from the kaleidoscopic Rainbow Eucalyptus of the Philippines to the towering Mountain Ash, Earth's tallest flowering tree.",
+      "Native largely to Australia and nearby tropical islands, eucalypts span staggering extremes, from the kaleidoscopic Rainbow Eucalyptus of the Philippines to the towering Mountain Ash, Earth's tallest flowering tree.",
     accentColor: "#0f766e",
   },
   {
@@ -192,7 +192,7 @@ export const FAMILIES: FamilyGroup[] = [
     domain: "tree",
     tagline: "Upside-down water towers of Madagascar, mainland Africa, and the Australian Outback",
     evolutionaryStory:
-      "Six of the world's eight baobab species grow only in Madagascar, joined by one in mainland Africa and one in Australia—each swelling its fibrous trunk into cylinders, bottles, or teapots to store thousands of liters of water.",
+      "Six of the world's eight baobab species grow only in Madagascar, joined by one in mainland Africa and one in Australia, each swelling its fibrous trunk into cylinders, bottles, or teapots to store thousands of liters of water.",
     accentColor: "#9a3412",
   },
   {

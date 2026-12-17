@@ -13,7 +13,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [-115.5, 58.2],
     biome: "boreal-taiga",
     conservationStatus: "LC",
-    variationTagline: "Largest living wolf—65 kg boreal pack hunter built to fell bison and moose",
+    variationTagline: "Largest living wolf, 65 kg boreal pack hunter built to fell bison and moose",
     whyItDiverged:
       "In the boreal spruce forests of northwestern Canada and Alaska, hunting huge moose and wood bison selected for broader skulls, deeper chests, and bone-crushing jaws far heavier than southern wolves.",
     visualClues: [
@@ -79,15 +79,15 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [23.2, -19.4],
     biome: "savanna-grassland",
     conservationStatus: "EN",
-    variationTagline: "Painted marathon pack hunter with an 80% kill rate—highest of any land predator",
+    variationTagline: "Painted marathon pack hunter with an 80% kill rate, highest of any land predator",
     whyItDiverged:
       "Chasing antelope across open Botswana and Tanzanian plains, it shed its dewclaws for pure sprinting speed, grew giant satellite ears to shed heat and coordinate packs, and votes on hunts by sneezing together.",
     visualClues: [
-      "Unique tricolor patchwork coat of black, gold, and white—no two dogs match",
+      "Unique tricolor patchwork coat of black, gold, and white, no two dogs match",
       "Enormous round satellite-dish ears and a crisp white-tipped tail",
       "Lean long-legged endurance runner missing the fifth front toe (dewclaw)",
     ],
-    funFact: "Packs literally hold democratic 'sneeze votes' before setting out—if enough dominant dogs sneeze, the hunt begins immediately.",
+    funFact: "Packs literally hold democratic 'sneeze votes' before setting out, if enough dominant dogs sneeze, the hunt begins immediately.",
     adaptations: { cold: 20, heat: 94, altitudeOrWind: 45, droughtOrScarcity: 78 },
     animalVisuals: {
       silhouetteGroup: "wolf",
@@ -114,13 +114,13 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     conservationStatus: "NT",
     variationTagline: "Stilt-legged red 'fox on stilts' towering over Brazilian tallgrass",
     whyItDiverged:
-      "Neither a true wolf nor a fox, it evolved absurdly long black stilt legs to peer above two-meter Cerrado savanna grass in Brazil—pacing like a giraffe by moving both legs on the same side together.",
+      "Neither a true wolf nor a fox, it evolved absurdly long black stilt legs to peer above two-meter Cerrado savanna grass in Brazil, pacing like a giraffe by moving both legs on the same side together.",
     visualClues: [
       "Extraordinarily tall, slender black 'stocking' legs reaching 90 cm at the shoulder",
       "Rust-orange coat with an erectile black mane along the shoulders",
       "Large alert ears and long narrow omnivore snout",
     ],
-    funFact: "Over half its diet isn't meat at all—it relies heavily on a tomato-like fruit called lobeira ('wolf's apple').",
+    funFact: "Over half its diet isn't meat at all, it relies heavily on a tomato-like fruit called lobeira ('wolf's apple').",
     adaptations: { cold: 30, heat: 86, altitudeOrWind: 45, droughtOrScarcity: 68 },
     animalVisuals: {
       silhouetteGroup: "wolf",
@@ -145,7 +145,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [39.7, 6.9],
     biome: "alpine-montane",
     conservationStatus: "EN",
-    variationTagline: "Africa's rarest predator—a slender highland rodent hunter above 3,000 meters",
+    variationTagline: "Africa's rarest predator, a slender highland rodent hunter above 3,000 meters",
     whyItDiverged:
       "Stranded on Ethiopia's cold Afro-alpine 'sky islands' after the last Ice Age, it abandoned pack hunting of big game for solo stalking of giant mole-rats, evolving a needle-slim snout and blazing ginger coat.",
     visualClues: [
@@ -153,7 +153,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Unusually long, narrow, pointed muzzle built to probe alpine burrows",
       "Bushy black-tipped tail and slender fox-like highland frame",
     ],
-    funFact: "It lives in tight packs to guard territory, yet hunts alone—sometimes even licking sweet red-hot poker flower nectar!",
+    funFact: "It lives in tight packs to guard territory, yet hunts alone, sometimes even licking sweet red-hot poker flower nectar!",
     adaptations: { cold: 82, heat: 42, altitudeOrWind: 96, droughtOrScarcity: 74 },
     animalVisuals: {
       silhouetteGroup: "wolf",
@@ -186,7 +186,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Wedge-shaped head with crisp upright triangular ears",
       "Lean athletic Outback frame with flexible climbing wrists",
     ],
-    funFact: "Unlike domestic dogs, dingoes cannot bark properly—instead they howl in eerie choruses and can rotate their wrists like cats to grip branches.",
+    funFact: "Unlike domestic dogs, dingoes cannot bark properly, instead they howl in eerie choruses and can rotate their wrists like cats to grip branches.",
     adaptations: { cold: 35, heat: 94, altitudeOrWind: 50, droughtOrScarcity: 90 },
     animalVisuals: {
       silhouetteGroup: "wolf",
@@ -213,7 +213,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [132.5, -12.6],
     biome: "coastal-island",
     conservationStatus: "LC",
-    variationTagline: "Largest living reptile—6 m, 1,000 kg ocean-crossing apex ambush titan",
+    variationTagline: "Largest living reptile, 6 m, 1,000 kg ocean-crossing apex ambush titan",
     whyItDiverged:
       "Armed with functional salt-excreting glands on its tongue, it rides open ocean currents between Australia, Indonesia, and India while delivering the strongest bite force ever measured in a living animal (3,700 PSI).",
     visualClues: [
@@ -285,7 +285,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     visualClues: [
       "Unmistakable ultra-thin, elongated needle snout packed with 110 interlocking teeth",
       "Bulbous fleshy knob ('ghara', named after an Indian clay pot) at the nose tip of adult males",
-      "Weak sprawling legs suited almost entirely for water—barely able to lift belly on land",
+      "Weak sprawling legs suited almost entirely for water, barely able to lift belly on land",
     ],
     funFact: "Males blow air through their snout bulb to create loud buzzing hums and bubble displays that vibrate through river water.",
     adaptations: { cold: 35, heat: 86, altitudeOrWind: 30, droughtOrScarcity: 58 },
@@ -314,13 +314,13 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Broad-snouted freeze-surviving swamp architect with a turtle-crushing bite",
     whyItDiverged:
-      "Pushing farther north than almost any crocodilian, it evolved a wide U-shaped bone-crushing jaw for snapping hard-shelled turtles and a winter 'icing' trick—poking just its nostrils through frozen pond ice to breathe.",
+      "Pushing farther north than almost any crocodilian, it evolved a wide U-shaped bone-crushing jaw for snapping hard-shelled turtles and a winter 'icing' trick, poking just its nostrils through frozen pond ice to breathe.",
     visualClues: [
       "Wide, rounded U-shaped snout (unlike a crocodile's pointed V-snout)",
       "Lower teeth hidden neatly inside the upper jaw when closed",
       "Dark charcoal-black armored hide blending into cypress swamp water",
     ],
-    funFact: "Alligators dig deep 'gator holes' in Florida wetlands that hold water during droughts—acting as lifeboats for fish, turtles, and wading birds.",
+    funFact: "Alligators dig deep 'gator holes' in Florida wetlands that hold water during droughts, acting as lifeboats for fish, turtles, and wading birds.",
     adaptations: { cold: 72, heat: 88, altitudeOrWind: 35, droughtOrScarcity: 80 },
     animalVisuals: {
       silhouetteGroup: "croc",
@@ -378,7 +378,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [-73.2, -4.5],
     biome: "tropical-rainforest",
     conservationStatus: "LC",
-    variationTagline: "World's smallest crocodilian—armored like a medieval knight to survive jaguars",
+    variationTagline: "World's smallest crocodilian, armored like a medieval knight to survive jaguars",
     whyItDiverged:
       "Living in fast rocky Amazon forest streams too shallow for giant caimans, it shrank to just 1.4 meters and fused solid bony osteoderm armor plates across both its back AND belly so jaguars and anacondas can't bite through.",
     visualClues: [
@@ -386,7 +386,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Heavily armored bony plates covering both dorsal back AND underside belly",
       "Rich chocolate-brown head and warm amber-brown eyes",
     ],
-    funFact: "Because its armor is so heavy and rigid, it is far more terrestrial than other crocodilians—often wandering forest floors at night.",
+    funFact: "Because its armor is so heavy and rigid, it is far more terrestrial than other crocodilians, often wandering forest floors at night.",
     adaptations: { cold: 20, heat: 86, altitudeOrWind: 35, droughtOrScarcity: 65 },
     animalVisuals: {
       silhouetteGroup: "croc",
@@ -415,13 +415,13 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     conservationStatus: "VU",
     variationTagline: "Warm-blooded 1,500 kg breaching torpedo with 300 serrated triangular blades",
     whyItDiverged:
-      "Hunting agile blubber-rich seals off South Africa and California, it evolved regional endothermy—warming its swimming muscles up to 14 °C above chilly ocean water for explosive 56 km/h full-body breaches.",
+      "Hunting agile blubber-rich seals off South Africa and California, it evolved regional endothermy, warming its swimming muscles up to 14 °C above chilly ocean water for explosive 56 km/h full-body breaches.",
     visualClues: [
       "Sharp countershading: slate-grey dorsal back meeting crisp stark-white belly",
       "Conical pointed snout with jet-black eyes and serrated triangular teeth",
       "Thick crescent-shaped tail fin built for high-speed oceanic cruising",
     ],
-    funFact: "Great Whites routinely migrate over 11,000 kilometers across open ocean—from South Africa straight to Western Australia and back.",
+    funFact: "Great Whites routinely migrate over 11,000 kilometers across open ocean, from South Africa straight to Western Australia and back.",
     adaptations: { cold: 82, heat: 68, altitudeOrWind: 85, droughtOrScarcity: 78 },
     animalVisuals: {
       silhouetteGroup: "shark",
@@ -446,13 +446,13 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [123.4, 9.5],
     biome: "coastal-island",
     conservationStatus: "EN",
-    variationTagline: "World's largest fish—12-meter starry filter feeder with a 1.5 m vacuum mouth",
+    variationTagline: "World's largest fish, 12-meter starry filter feeder with a 1.5 m vacuum mouth",
     whyItDiverged:
       "Trading sharp teeth for massive scale, it evolved 20 spongy filter pads inside a cavernous front-facing mouth to strain thousands of liters of tropical plankton and fish eggs per hour.",
     visualClues: [
       "Colossal bus-sized 10–14 meter body covered in starry white spots and checkerboard stripes",
       "Wide, flat front-positioned mouth with over 300 rows of tiny vestigial teeth",
-      "Thick 10 cm tough skin—the thickest hide of any animal on Earth",
+      "Thick 10 cm tough skin, the thickest hide of any animal on Earth",
     ],
     funFact: "Its starry white spot pattern behind the gills is unique to every individual shark, letting scientists track them globally like fingerprints.",
     adaptations: { cold: 35, heat: 90, altitudeOrWind: 80, droughtOrScarcity: 74 },
@@ -464,7 +464,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
       lifespanYears: 100,
       coatColors: ["#485866", "#d8e0e6", "#232c33"],
       distinctiveFeature: "12 m gentle giant & 10 cm world's thickest skin",
-      diet: "Filter feeder — plankton, krill, fish spawn, and tiny anchovies",
+      diet: "Filter feeder, plankton, krill, fish spawn, and tiny anchovies",
     },
     wikiTitle: "Whale_shark",
   },
@@ -479,15 +479,15 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [-52.0, 68.5],
     biome: "arctic-tundra",
     conservationStatus: "VU",
-    variationTagline: "400-year Arctic abyss sleeper—Earth's longest-lived vertebrate",
+    variationTagline: "400-year Arctic abyss sleeper. Earth's longest-lived vertebrate",
     whyItDiverged:
-      "Cruising pitch-black -1 °C Arctic depths at just 1.2 km/h, its ultra-slow metabolism stretches growth to 1 cm per year—reaching sexual maturity at age 150 and saturating its flesh with natural antifreeze compounds.",
+      "Cruising pitch-black -1 °C Arctic depths at just 1.2 km/h, its ultra-slow metabolism stretches growth to 1 cm per year, reaching sexual maturity at age 150 and saturating its flesh with natural antifreeze compounds.",
     visualClues: [
       "Heavy dark slate-brown cylindrical body with tiny rounded dorsal and pectoral fins",
       "Cloudy eyes often trailing bioluminescent parasitic copepods",
       "Short rounded snout patrolling near-freezing 2,000 m Arctic trenches",
     ],
-    funFact: "Radiocarbon eye-lens dating found Greenland Sharks alive today that were likely born in the 1600s—older than Canada and the United States!",
+    funFact: "Radiocarbon eye-lens dating found Greenland Sharks alive today that were likely born in the 1600s, older than Canada and the United States!",
     adaptations: { cold: 100, heat: 5, altitudeOrWind: 95, droughtOrScarcity: 98 },
     animalVisuals: {
       silhouetteGroup: "shark",
@@ -547,7 +547,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     conservationStatus: "NT",
     variationTagline: "Can-opener teeth built to saw straight through sea turtle shells",
     whyItDiverged:
-      "Patrolling warm reefs and murky estuaries worldwide, it evolved heavy, uniquely curved cockscomb teeth serrated on BOTH edges—capable of sawing straight through thick sea turtle carapaces and giant clams.",
+      "Patrolling warm reefs and murky estuaries worldwide, it evolved heavy, uniquely curved cockscomb teeth serrated on BOTH edges, capable of sawing straight through thick sea turtle carapaces and giant clams.",
     visualClues: [
       "Bold vertical dark tiger-like bars fading along bluish-grey flanks",
       "Broad, blunt, squared-off shovel snout and heavy muscular jaws",
@@ -646,7 +646,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [158.6, 54.0],
     biome: "boreal-taiga",
     conservationStatus: "VU",
-    variationTagline: "Heaviest living eagle—9 kg Kamchatka giant with a massive golden cleaver beak",
+    variationTagline: "Heaviest living eagle, 9 kg Kamchatka giant with a massive golden cleaver beak",
     whyItDiverged:
       "Enduring freezing Kamchatka and Hokkaido sea ice, it grew into the heaviest eagle alive with a colossal arched yellow bill built to rip frozen salmon carcasses and broad 2.5 m wings for icy coastal gales.",
     visualClues: [
@@ -679,7 +679,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [125.4, 7.1],
     biome: "tropical-rainforest",
     conservationStatus: "CR",
-    variationTagline: "Tallest living eagle—1 m shaggy-maned jungle hunter with piercing blue-grey eyes",
+    variationTagline: "Tallest living eagle, 1 m shaggy-maned jungle hunter with piercing blue-grey eyes",
     whyItDiverged:
       "Evolving on isolated Philippine rainforest islands as the undisputed apex predator, it developed the tallest frame of any living eagle, a narrow blade-like beak for slicing flying lemurs, and a dramatic shaggy lion-like crown.",
     visualClues: [
@@ -687,7 +687,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Tall narrow blue-grey compressed beak and pale blue-grey irises",
       "Towering 1-meter stature with crisp snowy-white underside",
     ],
-    funFact: "Its eyesight is roughly eight times sharper than a human's—able to spot a camouflaged colugo gliding through forest leaves from over a kilometer away.",
+    funFact: "Its eyesight is roughly eight times sharper than a human's, able to spot a camouflaged colugo gliding through forest leaves from over a kilometer away.",
     adaptations: { cold: 18, heat: 90, altitudeOrWind: 64, droughtOrScarcity: 56 },
     animalVisuals: {
       silhouetteGroup: "eagle",
@@ -714,7 +714,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "300 km/h mountain dive-bomber strong enough to drag ibex off cliffs",
     whyItDiverged:
-      "Patrolling vast Mongolian steppes, Scottish crags, and Canadian Rockies, it combines long 2.2 m thermal-riding wings with lethal 240–320 km/h stoop dives—making it the traditional falconry partner of Kazakh eagle hunters.",
+      "Patrolling vast Mongolian steppes, Scottish crags, and Canadian Rockies, it combines long 2.2 m thermal-riding wings with lethal 240–320 km/h stoop dives, making it the traditional falconry partner of Kazakh eagle hunters.",
     visualClues: [
       "Rich dark-brown plumage lit by shimmering golden-amber feathers on the nape",
       "Feathers running all the way down the legs to yellow toes ('booted eagle')",
@@ -745,7 +745,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [36.5, -2.5],
     biome: "savanna-grassland",
     conservationStatus: "EN",
-    variationTagline: "Africa's largest eagle—spotting savanna prey from 5 kilometers away",
+    variationTagline: "Africa's largest eagle, spotting savanna prey from 5 kilometers away",
     whyItDiverged:
       "Soaring invisibly high above scorching Kenyan and South African acacia plains, it evolved colossal eyesight, a speckled white-and-slate chest, and enough talon strength to break a human arm or lift young impala.",
     visualClues: [
@@ -753,7 +753,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Piercing bright yellow eyes beneath a short dark occipital crest",
       "Long broad 2.2 m soaring wings built for patrolling 150 km² territories",
     ],
-    funFact: "Martial Eagles spend hours soaring so high they look like faint specks to the human eye—yet can spot a monitor lizard walking 5 kilometers below.",
+    funFact: "Martial Eagles spend hours soaring so high they look like faint specks to the human eye, yet can spot a monitor lizard walking 5 kilometers below.",
     adaptations: { cold: 25, heat: 94, altitudeOrWind: 82, droughtOrScarcity: 84 },
     animalVisuals: {
       silhouetteGroup: "eagle",
@@ -786,7 +786,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Heavy hooked bright-yellow bill and bare scaly yellow talons",
       "2.1 m broad plank-like wings gliding cleanly over coastal rivers",
     ],
-    funFact: "Bald Eagles build the largest tree nests of any bird on Earth—adding sticks every year until a single nest can weigh over 1,000 kilograms.",
+    funFact: "Bald Eagles build the largest tree nests of any bird on Earth, adding sticks every year until a single nest can weigh over 1,000 kilograms.",
     adaptations: { cold: 86, heat: 58, altitudeOrWind: 82, droughtOrScarcity: 64 },
     animalVisuals: {
       silhouetteGroup: "eagle",
@@ -813,9 +813,9 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [-66.8, 6.2],
     biome: "tropical-rainforest",
     conservationStatus: "LC",
-    variationTagline: "Heaviest snake alive—100+ kg amphibious constrictor taking caiman and capybara",
+    variationTagline: "Heaviest snake alive, 100+ kg amphibious constrictor taking caiman and capybara",
     whyItDiverged:
-      "Buoyed by murky Orinoco and Amazon swamps, water supports its colossal muscular girth—while eyes and nostrils shifted to the very top of its skull like a crocodile's so it can ambush invisibly from underwater.",
+      "Buoyed by murky Orinoco and Amazon swamps, water supports its colossal muscular girth, while eyes and nostrils shifted to the very top of its skull like a crocodile's so it can ambush invisibly from underwater.",
     visualClues: [
       "Olive-green colossal body up to 30 cm thick patterned with oval black blotches",
       "Eyes and nostrils positioned high on top of a wide dark-striped head",
@@ -846,7 +846,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [114.5, 0.8],
     biome: "tropical-rainforest",
     conservationStatus: "LC",
-    variationTagline: "World's longest snake—iridescent 7+ meter island-swimming jungle constrictor",
+    variationTagline: "World's longest snake, iridescent 7+ meter island-swimming jungle constrictor",
     whyItDiverged:
       "Island-hopping across the Indonesian and Philippine archipelagos, it stretched into Earth's longest reptile with heat-sensing labial pits along its lips and complex geometric diamond camo that shimmers in jungle shade.",
     visualClues: [
@@ -879,15 +879,15 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [75.8, 12.2],
     biome: "tropical-rainforest",
     conservationStatus: "VU",
-    variationTagline: "World's longest venomous snake—5 m hooded predator that hunts other snakes",
+    variationTagline: "World's longest venomous snake, 5 m hooded predator that hunts other snakes",
     whyItDiverged:
-      "Its Latin name 'Ophiophagus' literally means 'snake-eater'—evolving massive size, high-volume neurotoxic venom, and the ability to rear a third of its 5 m body eye-level with an adult human while growling like a dog.",
+      "Its Latin name 'Ophiophagus' literally means 'snake-eater', evolving massive size, high-volume neurotoxic venom, and the ability to rear a third of its 5 m body eye-level with an adult human while growling like a dog.",
     visualClues: [
       "Narrow sweeping neck hood flared upright when standing 1.5 meters off the ground",
       "Pair of large distinctive occipital scale plates directly behind the head",
       "Olive-green to jet-black banded body reaching 4–5.5 meters",
     ],
-    funFact: "It is the ONLY snake on Earth that builds an actual nest—scraping piles of forest leaves together with its coils and guarding its eggs fiercely.",
+    funFact: "It is the ONLY snake on Earth that builds an actual nest, scraping piles of forest leaves together with its coils and guarding its eggs fiercely.",
     adaptations: { cold: 22, heat: 90, altitudeOrWind: 45, droughtOrScarcity: 66 },
     animalVisuals: {
       silhouetteGroup: "snake",
@@ -916,7 +916,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     whyItDiverged:
       "Hunting fast-moving rock hyraxes and birds across open African bushland, it evolved a sleek olive-gunmetal coffin-shaped head, blistering ground speed, and rapid-acting dendrotoxin venom that halts prey in seconds.",
     visualClues: [
-      "Not actually black outside—gunmetal grey to olive-brown skin with a pitch-black mouth interior",
+      "Not actually black outside, gunmetal grey to olive-brown skin with a pitch-black mouth interior",
       "Long angular coffin-shaped head raised high off the ground when gliding",
       "Slender whip-fast 3-meter frame capable of striking repeatedly",
     ],
@@ -945,7 +945,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [140.5, -26.5],
     biome: "desert-arid",
     conservationStatus: "LC",
-    variationTagline: "Most toxic land venom on Earth—color-shifting Australian desert specialist",
+    variationTagline: "Most toxic land venom on Earth, color-shifting Australian desert specialist",
     whyItDiverged:
       "Confined to cracked clay floodplains of arid Outback Australia where its sole prey (plague rats) live in deep crevices, it evolved hyper-potent mammalian-tuned venom to drop fierce biting rats instantly before they can fight back.",
     visualClues: [
@@ -953,7 +953,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Jet-black glossy head and neck contrasting with neat herringbone body scales",
       "Slender 1.8–2.2 m desert specialist rarely seen by humans",
     ],
-    funFact: "Despite carrying the most potent terrestrial snake venom ever tested, it is remarkably shy—and zero human deaths have ever been recorded from it.",
+    funFact: "Despite carrying the most potent terrestrial snake venom ever tested, it is remarkably shy, and zero human deaths have ever been recorded from it.",
     adaptations: { cold: 35, heat: 98, altitudeOrWind: 45, droughtOrScarcity: 96 },
     animalVisuals: {
       silhouetteGroup: "snake",
@@ -980,7 +980,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Horned desert viper that loops sideways at 29 km/h over loose Mojave dunes",
     whyItDiverged:
-      "Standard slithering slips uselessly on steep Sahara-like Mojave sand dunes—so it invented sidewinding, keeping only two body segments touching scorching sand at once, plus scaly 'horns' that fold like visors over its eyes.",
+      "Standard slithering slips uselessly on steep Sahara-like Mojave sand dunes, so it invented sidewinding, keeping only two body segments touching scorching sand at once, plus scaly 'horns' that fold like visors over its eyes.",
     visualClues: [
       "Distinctive pointed horn-like scale rising directly above each eye",
       "Pale sand-tan camouflage leaving unmistakable parallel J-shaped tracks across dunes",
@@ -1013,7 +1013,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [37.2, -2.6],
     biome: "savanna-grassland",
     conservationStatus: "EN",
-    variationTagline: "Largest land animal alive—6-ton savanna earth-shaker with continent-shaped ears",
+    variationTagline: "Largest land animal alive, 6-ton savanna earth-shaker with continent-shaped ears",
     whyItDiverged:
       "Roaming sun-baked East and Southern African savannas, its colossal 2-meter ears pump blood through thin webs to cool 6,000 kg of muscle, while massive curved tusks uproot entire acacia trees and dig dry riverbeds for water.",
     visualClues: [
@@ -1114,13 +1114,13 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     conservationStatus: "EN",
     variationTagline: "Baby-faced miniature rainforest elephant with a tail dragging the ground",
     whyItDiverged:
-      "Isolated on mountainous, densely forested Borneo, it became the smallest living elephant—plumper and gentler-tempered with oversized ears for its size, straight short tusks, and a remarkably long tail.",
+      "Isolated on mountainous, densely forested Borneo, it became the smallest living elephant, plumper and gentler-tempered with oversized ears for its size, straight short tusks, and a remarkably long tail.",
     visualClues: [
       "Plump, compact 2.2–2.5 m frame with a distinctly rounded 'baby-faced' head",
       "Extraordinarily long tail often brushing the forest floor",
       "Short straight tusks and large ears relative to its smaller Asian-elephant frame",
     ],
-    funFact: "DNA studies show Borneo's elephants were isolated from mainland Asian elephants for roughly 300,000 years—making them an ancient unique island lineage.",
+    funFact: "DNA studies show Borneo's elephants were isolated from mainland Asian elephants for roughly 300,000 years, making them an ancient unique island lineage.",
     adaptations: { cold: 15, heat: 90, altitudeOrWind: 45, droughtOrScarcity: 50 },
     animalVisuals: {
       silhouetteGroup: "elephant",
@@ -1149,7 +1149,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [29.5, -1.45],
     biome: "alpine-montane",
     conservationStatus: "CR",
-    variationTagline: "Strongest living primate—200 kg misty-volcano silverback with massive jaw crest",
+    variationTagline: "Strongest living primate, 200 kg misty-volcano silverback with massive jaw crest",
     whyItDiverged:
       "Living up to 4,000 meters on chilly Virunga volcano slopes in Rwanda and DR Congo, it grew the thickest shaggy black fur of any great ape, huge arm and chest musculature (roughly 6× human upper-body strength), and a towering sagittal skull crest anchoring crushing jaw muscles.",
     visualClues: [
@@ -1190,7 +1190,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Huge broad fleshy cheek pads ('flanges') framing dominant adult males' faces",
       "Hook-like grasping hands and feet built to suspend 90 kg high in trees",
     ],
-    funFact: "Every single evening, an orangutan weaves a brand-new springy treetop mattress out of branches in under ten minutes—and adds a leafy roof when it rains!",
+    funFact: "Every single evening, an orangutan weaves a brand-new springy treetop mattress out of branches in under ten minutes, and adds a leafy roof when it rains!",
     adaptations: { cold: 18, heat: 90, altitudeOrWind: 50, droughtOrScarcity: 58 },
     animalVisuals: {
       silhouetteGroup: "primate",
@@ -1223,7 +1223,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Long muscular arms and knuckle-walking hands built for both trees and ground",
       "Large prominent canines used in territorial displays and hunts",
     ],
-    funFact: "Different chimpanzee communities across Africa pass down distinct local 'cultures'—from termite-fishing sticks in Tanzania to stone nut-cracking anvils in West Africa.",
+    funFact: "Different chimpanzee communities across Africa pass down distinct local 'cultures', from termite-fishing sticks in Tanzania to stone nut-cracking anvils in West Africa.",
     adaptations: { cold: 32, heat: 86, altitudeOrWind: 55, droughtOrScarcity: 66 },
     animalVisuals: {
       silhouetteGroup: "primate",
@@ -1233,7 +1233,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
       lifespanYears: 45,
       coatColors: ["#1d1d1f", "#8a6f5a", "#4f4a45"],
       distinctiveFeature: "Tool-making cultures & dense fast-twitch muscle power",
-      diet: "Omnivore — tropical fruit, leaves, termites, honey, and monkeys",
+      diet: "Omnivore, tropical fruit, leaves, termites, honey, and monkeys",
     },
     wikiTitle: "Chimpanzee",
   },
@@ -1248,7 +1248,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [10.8, 2.2],
     biome: "tropical-rainforest",
     conservationStatus: "VU",
-    variationTagline: "World's largest monkey—painted scarlet-and-blue face with 5 cm fangs",
+    variationTagline: "World's largest monkey, painted scarlet-and-blue face with 5 cm fangs",
     whyItDiverged:
       "Living in colossal Central African rainforest hordes up to 800 strong, dominant males evolved vivid scarlet noses, ridged cobalt cheeks, golden beards, and leopard-deterring 5 cm canine fangs.",
     visualClues: [
@@ -1256,7 +1256,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Bright golden beard and thick olive-brown mantle over a stocky 35 kg frame",
       "5 cm sharp upper canines rivaling a leopard's",
     ],
-    funFact: "The vivid blue on a mandrill's cheeks isn't even blue pigment—it's microscopic aligned collagen fibers scattering light like a blue sky!",
+    funFact: "The vivid blue on a mandrill's cheeks isn't even blue pigment, it's microscopic aligned collagen fibers scattering light like a blue sky!",
     adaptations: { cold: 20, heat: 88, altitudeOrWind: 35, droughtOrScarcity: 56 },
     animalVisuals: {
       silhouetteGroup: "primate",
@@ -1281,7 +1281,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [138.45, 36.73],
     biome: "alpine-montane",
     conservationStatus: "LC",
-    variationTagline: "Northernmost wild primate—thick snow coat famous for soaking in hot springs",
+    variationTagline: "Northernmost wild primate, thick snow coat famous for soaking in hot springs",
     whyItDiverged:
       "Surviving -15 °C snowstorms across northern Japan, it grew a plush grey-brown winter fleece, shortened its tail to prevent frostbite, and culturally learned to bathe in volcanic Nagano hot springs and wash sweet potatoes in the sea.",
     visualClues: [
@@ -1289,7 +1289,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Short stubby heat-conserving tail",
       "Often dusted with snow while soaking neck-deep in steaming mountain pools",
     ],
-    funFact: "Young snow monkeys in Japan even roll and play with actual snowballs during winter—one of the very few non-human animals observed playing with snow!",
+    funFact: "Young snow monkeys in Japan even roll and play with actual snowballs during winter, one of the very few non-human animals observed playing with snow!",
     adaptations: { cold: 92, heat: 55, altitudeOrWind: 82, droughtOrScarcity: 70 },
     animalVisuals: {
       silhouetteGroup: "primate",
@@ -1316,7 +1316,7 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Cliff-sleeping Ethiopian grass-grazer with a lion mane and bright red chest hourglass",
     whyItDiverged:
-      "The world's ONLY grazing primate—confining itself to 4,000 m Ethiopian mountain plateaus where it plucks grass blades with ultra-dextrous thumbs by day and sleeps perched on sheer cliff faces safe from hyenas at night.",
+      "The world's ONLY grazing primate, confining itself to 4,000 m Ethiopian mountain plateaus where it plucks grass blades with ultra-dextrous thumbs by day and sleeps perched on sheer cliff faces safe from hyenas at night.",
     visualClues: [
       "Glowing bare red hourglass patch on the chest ('bleeding heart')",
       "Flowing golden-brown lion-like cape mane across adult males' shoulders",

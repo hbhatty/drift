@@ -49,7 +49,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
         y: 66,
         principleTitle: "Cinnamon Curls, Moss Blankets & Camo Plates",
         principleSummary:
-          "Bark isn't just brown wood—maples peel translucent copper curls, host aerial-rooted moss mats, or flake like camouflage.",
+          "Bark isn't just brown wood, maples peel translucent copper curls, host aerial-rooted moss mats, or flake like camouflage.",
         variations: [
           {
             speciesId: "paperbark-maple",
@@ -59,7 +59,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "bigleaf-maple",
             headline: "Moss-blanketed limbs with aerial roots",
-            whyEvolved: "Traps rainforest humidity in thick moss mats—then grows tiny canopy roots straight into its own moss for nutrients!",
+            whyEvolved: "Traps rainforest humidity in thick moss mats, then grows tiny canopy roots straight into its own moss for nutrients!",
           },
           {
             speciesId: "sycamore-maple",
@@ -95,7 +95,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "japanese-maple",
             headline: "Layered 6 m horizontal bonsai tiers",
-            whyEvolved: "Evolved beneath taller Japanese cedars—spreading wide flat tiers to catch every stray sunbeam.",
+            whyEvolved: "Evolved beneath taller Japanese cedars, spreading wide flat tiers to catch every stray sunbeam.",
           },
           {
             speciesId: "bigleaf-maple",
@@ -126,7 +126,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "sugar-maple",
             headline: "Sweetest sap + luminous tangerine-red fall",
-            whyEvolved: "Stores concentrated starch that converts to antifreeze sugar in late winter—producing pure maple syrup.",
+            whyEvolved: "Stores concentrated starch that converts to antifreeze sugar in late winter, producing pure maple syrup.",
           },
           {
             speciesId: "japanese-maple",
@@ -169,7 +169,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "cork-oak",
             headline: "Spongy fireproof harvestable cork armor",
-            whyEvolved: "Dead air-filled bark cells insulate living cambium from Iberian wildfires—and regrow smoothly after harvesting every 9 years.",
+            whyEvolved: "Dead air-filled bark cells insulate living cambium from Iberian wildfires, and regrow smoothly after harvesting every 9 years.",
           },
           {
             speciesId: "english-oak",
@@ -215,7 +215,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "southern-live-oak",
             headline: "Small smooth glossy evergreen ovals",
-            whyEvolved: "Mild US Southeast winters let it photosynthesize all 12 months—earning the name 'Live' Oak.",
+            whyEvolved: "Mild US Southeast winters let it photosynthesize all 12 months, earning the name 'Live' Oak.",
           },
           {
             speciesId: "cork-oak",
@@ -225,7 +225,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "konara-oak",
             headline: "Long chestnut-like saw-toothed leaves",
-            whyEvolved: "Sharp serrated blades instead of rounded lobes—turning warm amber across Japanese hillsides.",
+            whyEvolved: "Sharp serrated blades instead of rounded lobes, turning warm amber across Japanese hillsides.",
           },
         ],
       },
@@ -241,7 +241,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "southern-live-oak",
             headline: "Sweeping horizontal limbs touching the earth",
-            whyEvolved: "Low wide center of gravity prevents toppling in hurricanes—limbs curve down to prop themselves on the ground.",
+            whyEvolved: "Low wide center of gravity prevents toppling in hurricanes, limbs curve down to prop themselves on the ground.",
           },
           {
             speciesId: "english-oak",
@@ -272,7 +272,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
         y: 46,
         principleTitle: "Keystone Wildlife & Fungal Partnerships",
         principleSummary:
-          "Oak acorns, wood, and roots drive entire regional ecosystems—from European truffles to Japanese shiitake.",
+          "Oak acorns, wood, and roots drive entire regional ecosystems, from European truffles to Japanese shiitake.",
         variations: [
           {
             speciesId: "english-oak",
@@ -282,7 +282,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "holm-oak",
             headline: "Black winter truffle root partner",
-            whyEvolved: "Mycorrhizal fungi trade desert soil water and minerals for oak sugars—producing prized black truffles.",
+            whyEvolved: "Mycorrhizal fungi trade desert soil water and minerals for oak sugars, producing prized black truffles.",
           },
           {
             speciesId: "konara-oak",
@@ -330,7 +330,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "japanese-black-pine",
             headline: "Windswept coastal cloud-pruned lean",
-            whyEvolved: "Flexes and leans with Pacific typhoons—inspiring centuries of classic Japanese bonsai form.",
+            whyEvolved: "Flexes and leans with Pacific typhoons, inspiring centuries of classic Japanese bonsai form.",
           },
           {
             speciesId: "eastern-white-pine",
@@ -351,7 +351,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
         y: 34,
         principleTitle: "Needle Bundles Tell the Species Instantly",
         principleSummary:
-          "Count needles per bundle and feel stiffness to read each pine's climate—soft 5-needle plumes vs. salt-proof stiff pairs.",
+          "Count needles per bundle and feel stiffness to read each pine's climate, soft 5-needle plumes vs. salt-proof stiff pairs.",
         variations: [
           {
             speciesId: "eastern-white-pine",
@@ -412,7 +412,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "eastern-white-pine",
             headline: "Straight mast-grade timber trunk",
-            whyEvolved: "Grows arrow-straight toward forest canopy gaps—historically prized for 40 m single-piece ship masts.",
+            whyEvolved: "Grows arrow-straight toward forest canopy gaps, historically prized for 40 m single-piece ship masts.",
           },
         ],
       },
@@ -427,8 +427,8 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
         variations: [
           {
             speciesId: "bristlecone-pine",
-            headline: "4,850+ years — oldest individual trees",
-            whyEvolved: "Cold dry air eliminates fungi, insects, and forest fires—letting 'Methuselah' outlive entire human civilizations.",
+            headline: "4,850+ years, oldest individual trees",
+            whyEvolved: "Cold dry air eliminates fungi, insects, and forest fires, letting 'Methuselah' outlive entire human civilizations.",
           },
           {
             speciesId: "scots-pine",
@@ -471,7 +471,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "rainbow-eucalyptus",
             headline: "Neon lime, blue, purple & orange stripes",
-            whyEvolved: "Sheds thin bark strips at staggered times in Philippine rainforests—exposing bright green chlorophyll bark that oxidizes through rainbow hues.",
+            whyEvolved: "Sheds thin bark strips at staggered times in Philippine rainforests, exposing bright green chlorophyll bark that oxidizes through rainbow hues.",
           },
           {
             speciesId: "snow-gum",
@@ -542,7 +542,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
         variations: [
           {
             speciesId: "mountain-ash",
-            headline: "100.5 m — tallest flowering tree on Earth",
+            headline: "100.5 m, tallest flowering tree on Earth",
             whyEvolved: "Mist-soaked Tasmanian gullies spark a vertical race to outgrow competing rainforest canopies.",
           },
           {
@@ -553,7 +553,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "river-red-gum",
             headline: "40 m sprawling billabong giant",
-            whyEvolved: "Taps deep creek water to grow wide limbs—even self-pruning heavy branches during severe drought.",
+            whyEvolved: "Taps deep creek water to grow wide limbs, even self-pruning heavy branches during severe drought.",
           },
           {
             speciesId: "silver-dollar-gum",
@@ -579,7 +579,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "mountain-ash",
             headline: "Fire-triggered mass seed release",
-            whyEvolved: "Does not survive crown fire—instead heat bursts millions of canopy capsules onto fertile ash beds at once.",
+            whyEvolved: "Does not survive crown fire, instead heat bursts millions of canopy capsules onto fertile ash beds at once.",
           },
           {
             speciesId: "river-red-gum",
@@ -617,7 +617,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
         y: 60,
         principleTitle: "Living Cisterns Storing Up to 100,000 Liters",
         principleSummary:
-          "Spongy fibrous wood swells during monsoon rains and shrinks during drought—taking cylindrical, barrel, or squat teapot shapes.",
+          "Spongy fibrous wood swells during monsoon rains and shrinks during drought, taking cylindrical, barrel, or squat teapot shapes.",
         variations: [
           {
             speciesId: "grandidiers-baobab",
@@ -679,7 +679,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
         y: 20,
         principleTitle: "Why They Look Like 'Upside-Down Trees'",
         principleSummary:
-          "To stop losing precious water through leaves, baobabs stay completely bare for 7–9 months—leaving root-like twigs pointing at the sky.",
+          "To stop losing precious water through leaves, baobabs stay completely bare for 7–9 months, leaving root-like twigs pointing at the sky.",
         variations: [
           {
             speciesId: "grandidiers-baobab",
@@ -710,7 +710,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
         y: 30,
         principleTitle: "Nocturnal Pollinators & Ocean-Drifting Pods",
         principleSummary:
-          "Baobab blooms open only at dusk for fruit bats, lemurs, and hawkmoths—and buoyant pods once crossed an entire ocean.",
+          "Baobab blooms open only at dusk for fruit bats, lemurs, and hawkmoths, and buoyant pods once crossed an entire ocean.",
         variations: [
           {
             speciesId: "australian-boab",
@@ -758,7 +758,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "kwanzan-cherry",
             headline: "30-petal ruffled magenta pom-poms",
-            whyEvolved: "Selected mutation converted pollen stamens into extra ruffled petals—dazzlingly full and completely fruitless.",
+            whyEvolved: "Selected mutation converted pollen stamens into extra ruffled petals, dazzlingly full and completely fruitless.",
           },
           {
             speciesId: "black-cherry",
@@ -784,7 +784,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
         y: 28,
         principleTitle: "Why One Cherry Flipped to Autumn & Winter",
         principleSummary:
-          "Most cherries race to bloom in early spring before forest leaves block pollinators—except in the Himalayas.",
+          "Most cherries race to bloom in early spring before forest leaves block pollinators, except in the Himalayas.",
         variations: [
           {
             speciesId: "himalayan-wild-cherry",
@@ -825,7 +825,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
           {
             speciesId: "weeping-higan-cherry",
             headline: "Cascading willow-like pink waterfall",
-            whyEvolved: "Pendulous gene causes slender shoots to hang vertically—living over 1,000 years at ancient shrines.",
+            whyEvolved: "Pendulous gene causes slender shoots to hang vertically, living over 1,000 years at ancient shrines.",
           },
           {
             speciesId: "black-cherry",
@@ -856,7 +856,7 @@ export const TREE_ANATOMY: FamilyAnatomySpec[] = [
         y: 72,
         principleTitle: "Horizontal Breathing Stripes vs. 'Burnt Cornflakes'",
         principleSummary:
-          "Almost all cherries show crisp horizontal breathing slits (lenticels)—except mature North American Black Cherry.",
+          "Almost all cherries show crisp horizontal breathing slits (lenticels), except mature North American Black Cherry.",
         variations: [
           {
             speciesId: "black-cherry",

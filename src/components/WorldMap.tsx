@@ -184,8 +184,8 @@ export function WorldMap({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-3xl border-2 border-[var(--border-strong)] bg-[var(--bg-map-ocean)] shadow-[0_4px_0_var(--shadow-strong)] select-none ${
-        compact ? "aspect-[2.15/1]" : "aspect-[1.88/1]"
+      className={`relative w-full overflow-hidden rounded-2xl border-[1.5px] border-[var(--border-subtle)] bg-[var(--bg-map-ocean)] shadow-[var(--shadow-card)] select-none ${
+        compact ? "aspect-[2.35/1]" : "aspect-[1.9/1]"
       }`}
     >
       <svg

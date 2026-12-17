@@ -171,4 +171,19 @@ describe("WildBranch dataset integrity", () => {
       });
     }
   });
+
+  it("contains zero em dashes across all species and lineage copy", () => {
+    for (const sp of ALL_SPECIES) {
+      expect(sp.variationTagline).not.toContain("\u2014");
+      expect(sp.whyItDiverged).not.toContain("\u2014");
+      expect(sp.funFact).not.toContain("\u2014");
+      for (const clue of sp.visualClues) {
+        expect(clue).not.toContain("\u2014");
+      }
+    }
+    for (const f of FAMILIES) {
+      expect(f.tagline).not.toContain("\u2014");
+      expect(f.evolutionaryStory).not.toContain("\u2014");
+    }
+  });
 });

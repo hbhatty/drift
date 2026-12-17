@@ -21,19 +21,15 @@ export interface WhereInWorldQuestion {
   countryChoices: string[]; // 4 ISO numeric codes including primaryCountry
 }
 
-export function generateWhereInWorldQuestions(
-  pool: SpeciesEntry[],
+export function generateWhereInWorldQuestions(pool: SpeciesEntry[],
   count: number,
-  rng: Rng = Math.random
-): WhereInWorldQuestion[] {
+  rng: Rng = Math.random): WhereInWorldQuestion[] {
   const availableCountries = Array.from(new Set(pool.map((s) => s.primaryCountry)));
   const selected = shuffle(pool, rng).slice(0, Math.min(count, pool.length));
 
   return selected.map((species, idx) => {
     // Exclude any country where the species is native so distractors are unambiguously wrong
-    const nonNative = availableCountries.filter(
-      (iso) => !species.nativeCountries.includes(iso)
-    );
+    const nonNative = availableCountries.filter((iso) => !species.nativeCountries.includes(iso));
     const distractors = shuffle(nonNative, rng).slice(0, 3);
     const countryChoices = shuffle([species.primaryCountry, ...distractors], rng);
     return {
@@ -54,12 +50,10 @@ export interface MapGuessResult {
   guessedCountryName: string;
 }
 
-export function scoreWhereInWorldGuess(
-  species: SpeciesEntry,
+export function scoreWhereInWorldGuess(species: SpeciesEntry,
   guessedIso: string,
   cluesRevealed: number,
-  streak: number
-): MapGuessResult {
+  streak: number): MapGuessResult {
   const exactPrimary = guessedIso === species.primaryCountry;
   const nativeMatch = species.nativeCountries.includes(guessedIso);
   const guessedCountry = COUNTRIES[guessedIso];
@@ -108,11 +102,9 @@ export interface VariationShowdownQuestion {
   explanation: string;
 }
 
-export function generateVariationShowdownQuestions(
-  pool: SpeciesEntry[],
+export function generateVariationShowdownQuestions(pool: SpeciesEntry[],
   count: number,
-  rng: Rng = Math.random
-): VariationShowdownQuestion[] {
+  rng: Rng = Math.random): VariationShowdownQuestion[] {
   const byFamily = new Map<string, SpeciesEntry[]>();
   for (const s of pool) {
     const list = byFamily.get(s.familyId);
@@ -120,9 +112,7 @@ export function generateVariationShowdownQuestions(
     else byFamily.set(s.familyId, [s]);
   }
 
-  const eligibleFamilies = Array.from(byFamily.entries()).filter(
-    ([, members]) => members.length >= 3
-  );
+  const eligibleFamilies = Array.from(byFamily.entries()).filter(([, members]) => members.length >= 3);
   if (eligibleFamilies.length === 0) return [];
 
   const questions: VariationShowdownQuestion[] = [];
@@ -158,10 +148,8 @@ export function generateVariationShowdownQuestions(
       });
     } else if (roll < 0.74) {
       // Country & biome origin showdown (only if target's primaryCountry is unique among options)
-      const uniqueTargets = options.filter(
-        (opt) =>
-          options.filter((o) => o.nativeCountries.includes(opt.primaryCountry)).length === 1
-      );
+      const uniqueTargets = options.filter((opt) =>
+          options.filter((o) => o.nativeCountries.includes(opt.primaryCountry)).length === 1);
       if (uniqueTargets.length === 0) continue;
       const target = uniqueTargets[Math.floor(rng() * uniqueTargets.length)];
       const key = `country-${target.id}`;
@@ -190,8 +178,7 @@ export function generateVariationShowdownQuestions(
         const sorted = [...options].sort((a, b) =>
           checkOldest
             ? (b.treeVisuals?.maxAgeYears ?? 0) - (a.treeVisuals?.maxAgeYears ?? 0)
-            : (b.treeVisuals?.maxHeightMeters ?? 0) - (a.treeVisuals?.maxHeightMeters ?? 0)
-        );
+            : (b.treeVisuals?.maxHeightMeters ?? 0) - (a.treeVisuals?.maxHeightMeters ?? 0));
         const top = sorted[0];
         const second = sorted[1];
         const topVal = checkOldest
@@ -219,16 +206,15 @@ export function generateVariationShowdownQuestions(
           options,
           correctSpeciesId: top.id,
           explanation: checkOldest
-            ? `${top.name} can live up to ${topVal.toLocaleString("en-CA")} years—compared to ${second.name}'s ~${secondVal.toLocaleString("en-CA")} years.`
-            : `${top.name} towers up to ${topVal} m tall—compared to ${second.name}'s max ${secondVal} m.`,
+            ? `${top.name} can live up to ${topVal.toLocaleString("en-CA")} years, compared to ${second.name}'s ~${secondVal.toLocaleString("en-CA")} years.`
+            : `${top.name} towers up to ${topVal} m tall, compared to ${second.name}'s max ${secondVal} m.`,
         });
       } else {
         const checkSmallest = rng() < 0.45;
         const sorted = [...options].sort((a, b) =>
           checkSmallest
             ? (a.animalVisuals?.weightKg ?? 0) - (b.animalVisuals?.weightKg ?? 0)
-            : (b.animalVisuals?.weightKg ?? 0) - (a.animalVisuals?.weightKg ?? 0)
-        );
+            : (b.animalVisuals?.weightKg ?? 0) - (a.animalVisuals?.weightKg ?? 0));
         const top = sorted[0];
         const second = sorted[1];
         const topVal = top.animalVisuals?.weightKg ?? 0;
@@ -273,11 +259,9 @@ export interface BiomeDetectiveQuestion {
   explanation: string;
 }
 
-export function generateBiomeDetectiveQuestions(
-  allSpecies: SpeciesEntry[],
+export function generateBiomeDetectiveQuestions(allSpecies: SpeciesEntry[],
   count: number,
-  rng: Rng = Math.random
-): BiomeDetectiveQuestion[] {
+  rng: Rng = Math.random): BiomeDetectiveQuestion[] {
   const animals = allSpecies.filter((s) => s.domain === "animal");
   const trees = allSpecies.filter((s) => s.domain === "tree");
 
@@ -308,10 +292,8 @@ export function generateBiomeDetectiveQuestions(
     if (usedAnchors.has(`${anchor.id}-${target.id}`)) continue;
 
     const oppositePool = anchorIsAnimal ? trees : animals;
-    const distractors = shuffle(
-      oppositePool.filter((s) => !s.nativeCountries.includes(pair.iso)),
-      rng
-    ).slice(0, 3);
+    const distractors = shuffle(oppositePool.filter((s) => !s.nativeCountries.includes(pair.iso)),
+      rng).slice(0, 3);
     if (distractors.length < 3) continue;
 
     usedAnchors.add(`${anchor.id}-${target.id}`);

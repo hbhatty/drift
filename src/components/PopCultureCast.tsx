@@ -63,30 +63,30 @@ export function PopCulturePanel({ speciesId }: { speciesId: string }) {
   const zoomedImg = zoomed ? getCharacterImagePath(zoomed.id) : null;
 
   return (
-    <div className="rounded-2xl border-2 border-[var(--border-strong)] bg-[var(--bg-muted)] p-4">
+    <div className="space-y-3 border-t border-[var(--border-subtle)] pt-6">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-display text-lg font-bold text-[var(--text-primary)]">
-          🎬 Famous Characters
-        </span>
-        <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--accent-warm-soft)] px-2.5 py-0.5 text-[10px] font-extrabold text-[var(--accent-warm-text)]">
-          TAP PIC TO ZOOM
+        <h3 className="text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase">
+          🎬 Famous characters
+        </h3>
+        <span className="text-[11px] text-[var(--text-muted)]">
+          Tap a portrait to zoom
         </span>
       </div>
 
-      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3.5 sm:grid-cols-2">
         {cast.map((c) => {
           const img = getCharacterImagePath(c.id);
           return (
             <div
               key={c.id}
-              className="flex items-start gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3"
+              className="flex items-start gap-3.5 rounded-2xl bg-[var(--bg-muted)] p-3.5"
             >
               {img && (
                 <button
                   type="button"
                   onClick={() => setZoomed(c)}
                   title={`Zoom ${c.character}`}
-                  className="group relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 border-[var(--border-strong)] bg-white shadow-[0_2px_0_var(--shadow-strong)] transition-transform hover:scale-105"
+                  className="group relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-white transition-transform hover:scale-105"
                 >
                   <img
                     src={img}
@@ -99,17 +99,17 @@ export function PopCulturePanel({ speciesId }: { speciesId: string }) {
 
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
-                  <span className="font-display text-base leading-tight font-bold text-[var(--text-primary)]">
+                  <span className="font-display text-sm font-bold text-[var(--text-primary)]">
                     {c.character}
                   </span>
-                  <span className="rounded-lg bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-extrabold text-[var(--accent-soft-text)] uppercase">
+                  <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-soft-text)]">
                     {MEDIUM_LABEL[c.medium]}
                   </span>
                 </div>
-                <div className="mt-0.5 text-xs font-extrabold text-[var(--accent-primary)]">
+                <div className="mt-0.5 text-xs font-medium text-[var(--accent-primary)]">
                   {c.work}
                 </div>
-                <p className="mt-1 text-xs leading-snug font-semibold text-[var(--text-secondary)]">
+                <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                   {c.note}
                 </p>
               </div>

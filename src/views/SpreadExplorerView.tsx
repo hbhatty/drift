@@ -1,6 +1,4 @@
 import {
-  ArrowLeft,
-  ArrowRight,
   CheckCircle2,
   ExternalLink,
   Search,
@@ -14,7 +12,6 @@ import {
   ALL_SPECIES,
   ANATOMY_BY_FAMILY_ID,
   BIOMES,
-  CONSERVATION_LABELS,
   COUNTRIES,
   EXTINCT_SPECIES,
   FAMILIES,
@@ -34,7 +31,7 @@ interface SpreadExplorerViewProps {
   onSelectExtinct: (extinct: ExtinctSpeciesEntry) => void;
 }
 
-type SubMode = "spread" | "parts" | "past";
+type SubMode = "all" | "parts" | "past";
 type DomainFilter = "all" | Domain;
 
 const ORDERED_FAMILY_IDS = [
@@ -87,8 +84,9 @@ export function SpreadExplorerView({
 }: SpreadExplorerViewProps) {
   const [domainFilter, setDomainFilter] = useState<DomainFilter>("all");
   const [familyId, setFamilyId] = useState<string>("otters");
-  const [subMode, setSubMode] = useState<SubMode>("spread");
-  const [activeSpeciesId, setActiveSpeciesId] = useState<string>("sea-otter");
+  const [subMode, setSubMode] = useState<SubMode>("all");
+  const [hoveredSpeciesId, setHoveredSpeciesId] = useState<string | null>(null);
+  const [biomeFilter, setBiomeFilter] = useState<string>("all");
   const [eraIndex, setEraIndex] = useState<number>(0);
   const [searchQuery, setSearchQuery] = useState<string>("");
 
@@ -114,34 +112,41 @@ export function SpreadExplorerView({
   );
   const anatomySpec = ANATOMY_BY_FAMILY_ID[family.id];
   const timeline = getEvolutionTimeline(family.id);
-
   const largestId = useMemo(
     () => getLargestSpeciesId(familySpecies),
     [familySpecies]
   );
 
-  // Keep active species valid when switching families
-  useEffect(() => {
-    if (!familySpecies.some((s) => s.id === activeSpeciesId)) {
-      setActiveSpeciesId(familySpecies[0]?.id ?? "");
+  // Distinct biomes present in this lineage for clean filtering
+  const availableBiomes = useMemo(() => {
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const sp of familySpecies) {
+      if (!seen.has(sp.biome)) {
+        seen.add(sp.biome);
+        list.push(sp.biome);
+      }
     }
+    return list;
+  }, [familySpecies]);
+
+  const filteredFamilySpecies = useMemo(() => {
+    if (biomeFilter === "all") return familySpecies;
+    return familySpecies.filter((s) => s.biome === biomeFilter);
+  }, [familySpecies, biomeFilter]);
+
+  useEffect(() => {
+    setBiomeFilter("all");
+    setHoveredSpeciesId(null);
     setEraIndex(0);
-  }, [familySpecies, activeSpeciesId]);
+  }, [family.id]);
 
-  const activeSpecies =
-    familySpecies.find((s) => s.id === activeSpeciesId) ?? familySpecies[0];
-  const activeMedia = activeSpecies
-    ? getMediaForSpecies(activeSpecies.id)
-    : null;
-  const activeCountry = activeSpecies
-    ? COUNTRIES[activeSpecies.primaryCountry]
-    : null;
-  const activeBiome = activeSpecies ? BIOMES[activeSpecies.biome] : null;
-  const activeConservation = activeSpecies
-    ? CONSERVATION_LABELS[activeSpecies.conservationStatus]
-    : null;
+  const hoveredSpecies = useMemo(
+    () => familySpecies.find((s) => s.id === hoveredSpeciesId) ?? null,
+    [familySpecies, hoveredSpeciesId]
+  );
 
-  // Quick search results across all species, countries & famous characters
+  // Quick global search across species, countries, and characters
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return [];
@@ -161,31 +166,20 @@ export function SpreadExplorerView({
     }).slice(0, 8);
   }, [searchQuery]);
 
-  const currentSpeciesIdx = familySpecies.findIndex(
-    (s) => s.id === activeSpecies?.id
-  );
-
-  function stepSpecies(delta: number) {
-    if (familySpecies.length === 0) return;
-    const next =
-      (currentSpeciesIdx + delta + familySpecies.length) % familySpecies.length;
-    setActiveSpeciesId(familySpecies[next].id);
-  }
-
   function jumpToSearchResult(sp: SpeciesEntry) {
     setDomainFilter("all");
     setFamilyId(sp.familyId);
-    setActiveSpeciesId(sp.id);
-    setSubMode("spread");
+    setSubMode("all");
     setSearchQuery("");
+    onSelectSpecies(sp);
   }
 
   return (
-    <div className="space-y-5">
-      {/* 1. Clean Lineage Selector & Search Bar */}
-      <section className="bubbly-card p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
+    <div className="space-y-8">
+      {/* 1. Open, Breathable Lineage Selector */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2">
             {(
               [
                 { id: "all", label: "All (20)" },
@@ -217,10 +211,10 @@ export function SpreadExplorerView({
                         }
                       : undefined
                   }
-                  className={`rounded-xl border px-3 py-1 text-xs font-extrabold transition-colors ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     on
-                      ? "border-[var(--border-strong)]"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      ? ""
+                      : "bg-[var(--bg-surface)] text-[var(--text-secondary)] ring-1 ring-[var(--border-subtle)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {opt.label}
@@ -229,30 +223,30 @@ export function SpreadExplorerView({
             })}
           </div>
 
-          {/* Search any species, country, or character */}
+          {/* Clean Search Input */}
           <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search species, country, or anime..."
+              placeholder="Search species, country, or character..."
               aria-label="Search species, country, or character"
-              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] py-1.5 pr-8 pl-8 text-xs font-bold text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+              className="w-full rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-2 pr-9 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                className="absolute top-1/2 right-3 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="h-4 w-4" />
               </button>
             )}
 
             {searchResults.length > 0 && (
-              <div className="absolute right-0 left-0 z-30 mt-1.5 overflow-hidden rounded-2xl border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-xl">
+              <div className="absolute right-0 left-0 z-30 mt-2 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-xl">
                 {searchResults.map((sp) => {
                   const famTheme = getLineageTheme(sp.familyId);
                   return (
@@ -260,12 +254,12 @@ export function SpreadExplorerView({
                       key={sp.id}
                       type="button"
                       onClick={() => jumpToSearchResult(sp)}
-                      className="flex w-full items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-3 py-2 text-left text-xs last:border-b-0 hover:bg-[var(--bg-muted)]"
+                      className="flex w-full items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-4 py-2.5 text-left text-sm last:border-b-0 hover:bg-[var(--bg-muted)]"
                     >
-                      <span className="font-extrabold text-[var(--text-primary)]">
+                      <span className="font-medium text-[var(--text-primary)]">
                         {famTheme.emoji} {sp.name}
                       </span>
-                      <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+                      <span className="text-xs text-[var(--text-muted)]">
                         {COUNTRIES[sp.primaryCountry]?.flag}{" "}
                         {COUNTRIES[sp.primaryCountry]?.name}
                       </span>
@@ -277,8 +271,8 @@ export function SpreadExplorerView({
           </div>
         </div>
 
-        {/* Clean Bubbly Family Pills */}
-        <div className="mt-3 flex flex-wrap gap-1.5">
+        {/* Clean Family Pills */}
+        <div className="flex flex-wrap gap-2">
           {visibleFamilyIds.map((id) => {
             const t = getLineageTheme(id);
             const a = getLineageAudit(id);
@@ -296,18 +290,18 @@ export function SpreadExplorerView({
                       }
                     : undefined
                 }
-                className={`flex items-center gap-1.5 rounded-xl border-2 px-2.5 py-1 text-xs font-extrabold transition-all ${
+                className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-all ${
                   active
-                    ? "border-[var(--border-strong)] shadow-[0_2px_0_var(--shadow-strong)]"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                    ? "shadow-xs"
+                    : "bg-[var(--bg-surface)] text-[var(--text-secondary)] ring-1 ring-[var(--border-subtle)] hover:ring-[var(--accent-primary)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 <span>{t.emoji}</span>
                 <span>{t.shortName}</span>
                 {a?.isComplete && (
                   <span
-                    title="100% of real living species included"
-                    className={`text-[10px] ${
+                    title="All living species included"
+                    className={`text-xs ${
                       active ? "opacity-90" : "text-[var(--accent-primary)]"
                     }`}
                   >
@@ -320,53 +314,56 @@ export function SpreadExplorerView({
         </div>
       </section>
 
-      {/* 2. Calm Lineage Origin & Audit Bar + 3-Pill Focus Switcher */}
-      <section className="bubbly-card p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="max-w-2xl space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-display flex items-center gap-2 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+      {/* 2. Open Lineage Header + Compact Spread Map Side-by-Side (All Species Grid visible right below!) */}
+      <section className="grid items-center gap-6 border-b border-[var(--border-subtle)] pb-7 lg:grid-cols-[1fr_1.15fr]">
+        <div className="space-y-4">
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="font-display flex items-center gap-2.5 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
                 <span>{theme.emoji}</span>
                 <span>{family.name}</span>
               </h1>
-              <span className="font-mono-data text-xs font-semibold text-[var(--text-muted)]">
+              <span className="text-sm text-[var(--text-muted)]">
                 {family.scientificGroup}
               </span>
-              {audit && (
+            </div>
+
+            {audit && (
+              <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={audit.taxonomySourceUrl}
                   target="_blank"
                   rel="noreferrer"
                   title={audit.taxonomyNote}
-                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold transition-opacity hover:opacity-85 ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-opacity hover:opacity-80 ${
                     audit.isComplete
-                      ? "border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-soft-text)]"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-muted)] text-[var(--text-secondary)]"
+                      ? "bg-[var(--accent-soft)] text-[var(--accent-soft-text)]"
+                      : "bg-[var(--bg-muted)] text-[var(--text-secondary)]"
                   }`}
                 >
-                  {audit.isComplete && <CheckCircle2 className="h-3 w-3" />}
+                  {audit.isComplete && <CheckCircle2 className="h-3.5 w-3.5" />}
                   <span>{audit.completenessLabel}</span>
-                  <ExternalLink className="h-2.5 w-2.5 opacity-70" />
+                  <ExternalLink className="h-3 w-3 opacity-70" />
                 </a>
-              )}
-            </div>
+              </div>
+            )}
 
             {audit && (
-              <p className="text-sm leading-relaxed font-semibold text-[var(--text-secondary)]">
-                <span className="mr-1.5 inline-block rounded-md bg-[var(--accent-warm-soft)] px-1.5 py-0.5 text-[11px] font-extrabold text-[var(--accent-warm-text)]">
-                  🦴 Origin: {audit.originRegion}
+              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                <span className="font-semibold text-[var(--text-primary)]">
+                  Origin: {audit.originRegion}.{" "}
                 </span>
                 {audit.ancestorSummary}
               </p>
             )}
           </div>
 
-          {/* Progressive Disclosure Sub-Mode Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] p-1">
+          {/* Clean 3-Option Mode Switch */}
+          <div className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-muted)] p-1 ring-1 ring-[var(--border-subtle)]">
             {(
               [
-                { id: "spread", label: "World Spread", emoji: "🗺️" },
-                { id: "parts", label: "Inspect Parts", emoji: "🔍" },
+                { id: "all", label: `All Species (${familySpecies.length})`, emoji: "🗺️" },
+                { id: "parts", label: "Body Parts", emoji: "🔍" },
                 { id: "past", label: "Past & Extinct", emoji: "🕰️" },
               ] as const
             ).map((tab) => {
@@ -384,9 +381,9 @@ export function SpreadExplorerView({
                         }
                       : undefined
                   }
-                  className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-all ${
+                  className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
                     on
-                      ? "border border-[var(--border-strong)] shadow-[0_2px_0_var(--shadow-strong)]"
+                      ? "shadow-xs"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
@@ -397,206 +394,162 @@ export function SpreadExplorerView({
             })}
           </div>
         </div>
+
+        {/* Right: Origin -> Spread World Map */}
+        <div className="space-y-1.5">
+          <WorldMap
+            mode="family"
+            compact
+            species={filteredFamilySpecies}
+            activeSpeciesId={hoveredSpeciesId}
+            originCoords={audit?.originCoords ?? null}
+            originLabel={audit?.originRegion.split(" (")[0] ?? null}
+            highlightedCountries={hoveredSpecies?.nativeCountries}
+            onSelectSpecies={(sp) => onSelectSpecies(sp)}
+          />
+          <p className="text-right text-[11px] text-[var(--text-muted)]">
+            Hover any species card to highlight its homeland, or click any card or map pin.
+          </p>
+        </div>
       </section>
 
-      {/* ==================== MODE 1: WORLD SPREAD (HERO) ==================== */}
-      {subMode === "spread" && activeSpecies && activeMedia && (
-        <section className="animate-pop grid items-start gap-5 lg:grid-cols-[1.35fr_1fr]">
-          {/* LEFT: Origin -> Spread World Map + Species Stepper */}
-          <div className="space-y-3">
-            <WorldMap
-              mode="family"
-              species={familySpecies}
-              activeSpeciesId={activeSpecies.id}
-              originCoords={audit?.originCoords ?? null}
-              originLabel={audit?.originRegion.split(" (")[0] ?? null}
-              highlightedCountries={activeSpecies.nativeCountries}
-              onSelectSpecies={(sp) => setActiveSpeciesId(sp.id)}
-            />
+      {/* ==================== MODE 1: ALL SPECIES GRID AT ONCE ==================== */}
+      {subMode === "all" && (
+        <div className="animate-pop space-y-5">
+          {/* All Species Grid Header + Environment Filter */}
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
+                All {family.name} ({filteredFamilySpecies.length})
+              </h2>
 
-            {/* Calm Species Chip Strip + Prev/Next */}
-            <div className="bubbly-card p-3.5">
-              <div className="flex items-center justify-between gap-2 pb-2.5">
-                <span className="text-xs font-extrabold text-[var(--text-secondary)]">
-                  Tap any {family.name.toLowerCase()} species ({currentSpeciesIdx + 1} /{" "}
-                  {familySpecies.length}):
-                </span>
-                <div className="flex items-center gap-1.5">
+              {availableBiomes.length > 1 && (
+                <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
-                    onClick={() => stepSpecies(-1)}
-                    aria-label="Previous species"
-                    className="btn-push flex items-center gap-1 rounded-xl bg-[var(--bg-muted)] px-2.5 py-1 text-xs font-extrabold text-[var(--text-primary)]"
+                    onClick={() => setBiomeFilter("all")}
+                    className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                      biomeFilter === "all"
+                        ? "bg-[var(--text-primary)] text-[var(--bg-page)]"
+                        : "bg-[var(--bg-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
                   >
-                    <ArrowLeft className="h-3.5 w-3.5" /> Prev
+                    All habitats
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => stepSpecies(1)}
-                    aria-label="Next species"
-                    style={{
-                      backgroundColor: "var(--accent-primary)",
-                      color: "var(--accent-primary-text)",
-                    }}
-                    className="btn-push flex items-center gap-1 rounded-xl px-2.5 py-1 text-xs font-extrabold"
-                  >
-                    Next <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
+                  {availableBiomes.map((bId) => {
+                    const b = BIOMES[bId as keyof typeof BIOMES];
+                    if (!b) return null;
+                    const on = biomeFilter === bId;
+                    return (
+                      <button
+                        key={bId}
+                        type="button"
+                        onClick={() => setBiomeFilter(bId)}
+                        className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                          on
+                            ? "bg-[var(--text-primary)] text-[var(--bg-page)]"
+                            : "bg-[var(--bg-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                        }`}
+                      >
+                        {b.shortLabel}
+                      </button>
+                    );
+                  })}
                 </div>
-              </div>
+              )}
+            </div>
 
-              <div className="flex flex-wrap gap-1.5">
-                {familySpecies.map((sp) => {
-                  const isSel = sp.id === activeSpecies.id;
-                  const c = COUNTRIES[sp.primaryCountry];
-                  return (
-                    <button
-                      key={sp.id}
-                      type="button"
-                      onClick={() => setActiveSpeciesId(sp.id)}
-                      style={
-                        isSel
-                          ? {
-                              backgroundColor: "var(--accent-primary)",
-                              color: "var(--accent-primary-text)",
-                            }
-                          : undefined
-                      }
-                      className={`flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-bold transition-all ${
-                        isSel
-                          ? "border-[var(--border-strong)] shadow-[0_2px_0_var(--shadow-strong)]"
-                          : "border-[var(--border-subtle)] bg-[var(--bg-muted)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-                      }`}
-                    >
-                      <span>{c?.flag}</span>
-                      <span>{sp.name}</span>
-                      {sp.id === largestId && <span title="Largest living species in this lineage">👑</span>}
-                    </button>
-                  );
-                })}
-              </div>
+            {/* Spacious 3-Column Visual Grid of ALL Species in This Lineage */}
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredFamilySpecies.map((sp) => {
+                const media = getMediaForSpecies(sp.id);
+                const country = COUNTRIES[sp.primaryCountry];
+                const biome = BIOMES[sp.biome];
+                const isLargest = sp.id === largestId;
+                const cast = getPopCultureForSpecies(sp.id);
+
+                return (
+                  <article
+                    key={sp.id}
+                    onClick={() => onSelectSpecies(sp)}
+                    onMouseEnter={() => setHoveredSpeciesId(sp.id)}
+                    onMouseLeave={() => setHoveredSpeciesId(null)}
+                    className="bubbly-card group flex cursor-pointer flex-col overflow-hidden transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--accent-primary)]"
+                  >
+                    {/* Clean Photo */}
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-muted)]">
+                      <img
+                        src={media.imagePath}
+                        alt={sp.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        style={
+                          sp.imageObjectPosition || media.objectPosition
+                            ? {
+                                objectPosition:
+                                  sp.imageObjectPosition || media.objectPosition,
+                              }
+                            : undefined
+                        }
+                      />
+
+                      <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)]/92 px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] shadow-xs backdrop-blur-sm">
+                        <span>{country?.flag}</span>
+                        <span>{country?.name}</span>
+                      </div>
+
+                      {sp.taxonomicRank === "subspecies" ? (
+                        <div className="absolute top-3 right-3 rounded-full bg-[var(--accent-warm-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--accent-warm-text)]">
+                          Subspecies
+                        </div>
+                      ) : isLargest ? (
+                        <div className="absolute top-3 right-3 rounded-full bg-[var(--accent-warm-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--accent-warm-text)]">
+                          👑 Largest
+                        </div>
+                      ) : null}
+                    </div>
+
+                    {/* Generous Whitespace Card Body */}
+                    <div className="flex flex-1 flex-col gap-3 p-5">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+                          <span className="font-medium text-[var(--accent-primary)]">
+                            {biome?.label}
+                          </span>
+                          <span className="font-mono-data">
+                            {sp.domain === "tree"
+                              ? `${sp.treeVisuals?.maxHeightMeters} m`
+                              : `${sp.animalVisuals?.weightKg} kg`}
+                          </span>
+                        </div>
+
+                        <h3 className="font-display mt-1 text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
+                          {sp.name}
+                        </h3>
+                        <p className="text-xs italic text-[var(--text-muted)]">
+                          {sp.scientificName}
+                        </p>
+                      </div>
+
+                      <p className="line-clamp-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {sp.whyItDiverged}
+                      </p>
+
+                      {cast.length > 0 && (
+                        <div className="mt-auto pt-1">
+                          <PopCultureStrip speciesId={sp.id} maxItems={1} />
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
-
-          {/* RIGHT: Clean, Breathable Selected Species Card */}
-          <article className="bubbly-card overflow-hidden">
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-muted)]">
-              <img
-                src={activeMedia.imagePath}
-                alt={activeSpecies.name}
-                className="h-full w-full object-cover"
-                style={
-                  activeSpecies.imageObjectPosition || activeMedia.objectPosition
-                    ? {
-                        objectPosition:
-                          activeSpecies.imageObjectPosition ||
-                          activeMedia.objectPosition,
-                      }
-                    : undefined
-                }
-              />
-
-              {/* Country badge */}
-              <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 px-2.5 py-1 text-xs font-extrabold text-[var(--text-primary)] backdrop-blur">
-                <span>{activeCountry?.flag}</span>
-                <span>{activeCountry?.name}</span>
-              </div>
-
-              {/* Quiet Largest Living OR Subspecies Badge */}
-              {activeSpecies.taxonomicRank === "subspecies" ? (
-                <div className="absolute top-3 right-3 rounded-full border border-[var(--border-strong)] bg-[var(--accent-warm-soft)] px-2.5 py-1 text-[11px] font-extrabold text-[var(--accent-warm-text)]">
-                  Subspecies
-                </div>
-              ) : activeSpecies.id === largestId ? (
-                <div className="absolute top-3 right-3 rounded-full border border-[var(--border-strong)] bg-[var(--accent-warm-soft)] px-2.5 py-1 text-[11px] font-extrabold text-[var(--accent-warm-text)]">
-                  👑 Largest Living
-                </div>
-              ) : null}
-            </div>
-
-            <div className="space-y-4 p-5">
-              <div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {activeBiome && (
-                    <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--accent-soft-text)]">
-                      {activeBiome.label}
-                    </span>
-                  )}
-                  {activeConservation && (
-                    <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--text-secondary)]">
-                      IUCN: {activeConservation.label}
-                    </span>
-                  )}
-                  <span className="font-mono-data text-[11px] font-bold text-[var(--text-muted)]">
-                    {activeSpecies.domain === "tree"
-                      ? `Up to ${activeSpecies.treeVisuals?.maxHeightMeters} m`
-                      : `${activeSpecies.animalVisuals?.weightKg} kg · ${activeSpecies.animalVisuals?.bodyLengthCm} cm`}
-                  </span>
-                </div>
-
-                <h2 className="font-display mt-2 text-2xl font-bold text-[var(--text-primary)]">
-                  {activeSpecies.name}
-                </h2>
-                <p className="text-xs italic text-[var(--text-muted)]">
-                  {activeSpecies.scientificName}
-                  {activeSpecies.parentSpeciesNote
-                    ? ` · ${activeSpecies.parentSpeciesNote}`
-                    : ""}
-                </p>
-              </div>
-
-              {/* Why This Environment Shaped It */}
-              <div>
-                <div className="text-[11px] font-extrabold tracking-wide text-[var(--text-muted)] uppercase">
-                  Why this environment changed it
-                </div>
-                <p className="mt-1 text-sm leading-relaxed font-semibold text-[var(--text-primary)]">
-                  {activeSpecies.whyItDiverged}
-                </p>
-              </div>
-
-              {/* Visual Changes */}
-              <div className="flex flex-wrap gap-1.5">
-                {activeSpecies.visualClues.map((clue) => (
-                  <span
-                    key={clue}
-                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)]"
-                  >
-                    • {clue}
-                  </span>
-                ))}
-              </div>
-
-              {/* Famous Characters (if any) */}
-              <PopCultureStrip speciesId={activeSpecies.id} maxItems={3} />
-
-              {/* Footer Actions */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3.5">
-                <button
-                  type="button"
-                  onClick={() => setSubMode("parts")}
-                  className="text-xs font-extrabold text-[var(--accent-primary)] hover:underline"
-                >
-                  🔍 Compare body parts →
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onSelectSpecies(activeSpecies)}
-                  style={{
-                    backgroundColor: "var(--accent-primary)",
-                    color: "var(--accent-primary-text)",
-                  }}
-                  className="btn-push rounded-xl px-3.5 py-1.5 text-xs font-extrabold"
-                >
-                  Full Details &amp; Sources →
-                </button>
-              </div>
-            </div>
-          </article>
-        </section>
+        </div>
       )}
 
-      {/* ==================== MODE 2: INSPECT PARTS ==================== */}
+      {/* ==================== MODE 2: BODY PARTS ==================== */}
       {subMode === "parts" && anatomySpec && (
         <section className="animate-pop">
           <AnatomyExplorer
@@ -606,12 +559,11 @@ export function SpreadExplorerView({
         </section>
       )}
 
-      {/* ==================== MODE 3: CALM PAST & EXTINCT ==================== */}
+      {/* ==================== MODE 3: PAST & EXTINCT ==================== */}
       {subMode === "past" && timeline && (
-        <section className="animate-pop grid gap-5 lg:grid-cols-[1.3fr_1fr]">
-          {/* Left: Calm 4-Era Stepper (1 era at a time — zero clutter) */}
-          <div className="bubbly-card space-y-4 p-5">
-            <div className="flex flex-wrap items-center gap-1.5">
+        <section className="animate-pop grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+          <div className="bubbly-card space-y-5 p-6">
+            <div className="flex flex-wrap items-center gap-2">
               {timeline.stages.map((st, idx) => {
                 const on = idx === eraIndex;
                 return (
@@ -627,10 +579,10 @@ export function SpreadExplorerView({
                           }
                         : undefined
                     }
-                    className={`rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-all ${
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
                       on
-                        ? "border-[var(--border-strong)] shadow-[0_2px_0_var(--shadow-strong)]"
-                        : "border-[var(--border-subtle)] bg-[var(--bg-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                        ? ""
+                        : "bg-[var(--bg-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     {st.emoji} {st.label}
@@ -642,12 +594,12 @@ export function SpreadExplorerView({
             {(() => {
               const st = timeline.stages[eraIndex];
               return (
-                <div className="space-y-3.5 pt-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono-data text-[11px] font-bold text-[var(--accent-soft-text)]">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                    <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 font-mono-data font-medium text-[var(--accent-soft-text)]">
                       {st.timeBadge}
                     </span>
-                    <span className="rounded-full bg-[var(--bg-muted)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--text-secondary)]">
+                    <span className="text-[var(--text-muted)]">
                       {st.sizeOrFormBadge}
                     </span>
                   </div>
@@ -656,24 +608,26 @@ export function SpreadExplorerView({
                     <h3 className="font-display text-2xl font-bold text-[var(--text-primary)]">
                       {st.headline}
                     </h3>
-                    <div className="text-xs font-bold text-[var(--text-muted)]">
+                    <p className="mt-0.5 text-sm text-[var(--text-muted)]">
                       {st.subjectName}
-                    </div>
+                    </p>
                   </div>
 
-                  <p className="text-sm leading-relaxed font-semibold text-[var(--text-primary)]">
+                  <p className="text-[15px] leading-7 text-[var(--text-primary)]">
                     {st.whatItLookedLike}
                   </p>
-                  <p className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] p-3.5 text-sm leading-relaxed font-semibold text-[var(--text-secondary)]">
-                    <strong className="text-[var(--text-primary)]">
+                  <p className="rounded-2xl bg-[var(--bg-muted)] p-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    <span className="font-semibold text-[var(--text-primary)]">
                       Why it changed:{" "}
-                    </strong>
+                    </span>
                     {st.whyItChanged}
                   </p>
 
                   {st.highlightCallout && (
-                    <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--accent-warm-soft)] p-3 text-xs font-bold text-[var(--accent-warm-text)]">
-                      <strong>💡 {st.highlightCallout.label}: </strong>
+                    <div className="rounded-2xl bg-[var(--accent-warm-soft)] p-4 text-sm text-[var(--accent-warm-text)]">
+                      <span className="font-semibold">
+                        {st.highlightCallout.label}:{" "}
+                      </span>
                       {st.highlightCallout.text}
                     </div>
                   )}
@@ -682,13 +636,12 @@ export function SpreadExplorerView({
             })()}
           </div>
 
-          {/* Right: Prehistoric & Recently Extinct Cousins */}
-          <div className="bubbly-card space-y-3 p-5">
+          <div className="bubbly-card space-y-4 p-6">
             <div>
-              <div className="text-[11px] font-extrabold tracking-wide text-[var(--text-muted)] uppercase">
+              <p className="text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase">
                 Prehistoric &amp; Extinct Cousins
-              </div>
-              <h3 className="font-display text-xl font-bold text-[var(--text-primary)]">
+              </p>
+              <h3 className="font-display mt-1 text-xl font-bold text-[var(--text-primary)]">
                 Lost {family.name} Relatives
               </h3>
             </div>
@@ -706,9 +659,9 @@ export function SpreadExplorerView({
                       key={ext.id}
                       type="button"
                       onClick={() => onSelectExtinct(ext)}
-                      className="group flex w-full items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] p-3 text-left transition-colors hover:border-[var(--accent-primary)]"
+                      className="group flex w-full items-center gap-3.5 rounded-2xl bg-[var(--bg-muted)] p-3 text-left transition-colors hover:ring-1 hover:ring-[var(--accent-primary)]"
                     >
-                      <div className="h-18 w-20 shrink-0 overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]">
+                      <div className="h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-[var(--bg-surface)]">
                         {extMedia ? (
                           <img
                             src={extMedia.imagePath}
@@ -722,13 +675,13 @@ export function SpreadExplorerView({
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="font-mono-data text-[10px] font-bold text-[var(--accent-primary)] uppercase">
+                        <div className="font-mono-data text-[11px] font-medium text-[var(--accent-primary)]">
                           {ext.eraLabel}
                         </div>
                         <div className="font-display truncate text-base font-bold text-[var(--text-primary)]">
                           {ext.name}
                         </div>
-                        <div className="truncate text-xs font-semibold text-[var(--text-muted)]">
+                        <div className="truncate text-xs text-[var(--text-muted)]">
                           {ext.sizeHeadline}
                         </div>
                       </div>
@@ -739,16 +692,16 @@ export function SpreadExplorerView({
             )}
 
             {audit && (
-              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] p-3 text-xs text-[var(--text-secondary)]">
-                <div className="font-extrabold text-[var(--text-primary)]">
-                  🔎 Taxonomy Audit Note
+              <div className="border-t border-[var(--border-subtle)] pt-4 text-xs leading-relaxed text-[var(--text-secondary)]">
+                <div className="font-semibold text-[var(--text-primary)]">
+                  Taxonomy Audit Note
                 </div>
-                <p className="mt-1 leading-relaxed">{audit.taxonomyNote}</p>
+                <p className="mt-1">{audit.taxonomyNote}</p>
                 <a
                   href={audit.taxonomySourceUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-1.5 inline-flex items-center gap-1 font-extrabold text-[var(--accent-primary)] hover:underline"
+                  className="mt-2 inline-flex items-center gap-1 font-semibold text-[var(--accent-primary)] hover:underline"
                 >
                   Verify on {audit.taxonomySourceLabel}{" "}
                   <ExternalLink className="h-3 w-3" />

@@ -15,7 +15,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Tibetan Plateau (Himalayas)",
     sizeHeadline: "~9 kg · 20% larger than Red Fox",
     whyItDominated:
-      "The oldest known ancestor of the Arctic Fox—armed with sharper, hypercarnivorous shearing teeth built to slice flesh rather than omnivore fruit, ruling high Himalayan cold steppes before the Ice Age even began.",
+      "The oldest known ancestor of the Arctic Fox, armed with sharper, hypercarnivorous shearing teeth built to slice flesh rather than omnivore fruit, ruling high Himalayan cold steppes before the Ice Age even began.",
     whyItVanished:
       "Evolved and diversified into modern cold-adapted descendants (including the Arctic Fox) as Pleistocene ice sheets reshaped Eurasia.",
     closestLivingId: "arctic-fox",
@@ -34,7 +34,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Patagonia (Argentina & Chile)",
     sizeHeadline: "~15 kg · Stocky wolf-sized fox",
     whyItDominated:
-      "Weighed more than double a modern Red Fox with robust jaws capable of hunting guanacos and rheas across windswept South American grasslands—even buried alongside humans as a revered companion.",
+      "Weighed more than double a modern Red Fox with robust jaws capable of hunting guanacos and rheas across windswept South American grasslands, even buried alongside humans as a revered companion.",
     whyItVanished:
       "Climate shifts, competition with newly arrived pampas foxes, and human hunting pushed it to extinction shortly before European contact.",
     closestLivingId: "red-fox",
@@ -55,7 +55,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "North America (Canada, USA & Mexico)",
     sizeHeadline: "900–1,000 kg · 3.4 m standing tall",
     whyItDominated:
-      "One of the largest mammalian land predators ever to walk Earth—built on long marathon-runner legs with a broad bone-crushing skull capable of bullying saber-toothed cats and dire wolves straight off their kills.",
+      "One of the largest mammalian land predators ever to walk Earth, built on long marathon-runner legs with a broad bone-crushing skull capable of bullying saber-toothed cats and dire wolves straight off their kills.",
     whyItVanished:
       "Disappeared alongside North America's Ice Age megafauna (mammoths, giant ground sloths, and Pleistocene horses) at the end of the last glaciation.",
     closestLivingId: "spectacled-bear",
@@ -74,7 +74,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Europe & Eurasia (Alps to Caucasus)",
     sizeHeadline: "600–800 kg · Massive domed skull",
     whyItDominated:
-      "Up to a third heavier than modern grizzlies with colossal forelimbs and broad domed skulls—an armored Ice Age fortress that sheltered in alpine limestone caves across Europe.",
+      "Up to a third heavier than modern grizzlies with colossal forelimbs and broad domed skulls, an armored Ice Age fortress that sheltered in alpine limestone caves across Europe.",
     whyItVanished:
       "Severe cooling during the Last Glacial Maximum shrank its plant food supply while expanding Paleolithic humans competed for the exact same caves.",
     closestLivingId: "grizzly-bear",
@@ -95,7 +95,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "North America (Alaska to Mexico)",
     sizeHeadline: "350–430 kg · 25% larger than African Lion",
     whyItDominated:
-      "The largest lion species in history—combining huge 430 kg knockout mass with longer cursorial legs and a larger brain-to-body ratio than modern lions to ambush Ice Age bison and horses.",
+      "The largest lion species in history, combining huge 430 kg knockout mass with longer cursorial legs and a larger brain-to-body ratio than modern lions to ambush Ice Age bison and horses.",
     whyItVanished:
       "Collapsed with the Quaternary megafauna extinction wave as open mammoth steppes shifted into closed forests.",
     closestLivingId: "african-lion",
@@ -135,7 +135,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Cuba (Caribbean)",
     sizeHeadline: "1.1 m tall · ~9–13 kg (largest owl ever)",
     whyItDominated:
-      "Over 3× heavier than today's largest owl—nearly flightless with long powerful legs and terrifying talons that sprinted down giant rodents and dwarf ground sloths across prehistoric Cuba.",
+      "Over 3× heavier than today's largest owl, nearly flightless with long powerful legs and terrifying talons that sprinted down giant rodents and dwarf ground sloths across prehistoric Cuba.",
     whyItVanished:
       "Extinct near the end of the Pleistocene as sea levels rose, island habitats shrank, and its giant ground-sloth prey vanished.",
     closestLivingId: "blakistons-fish-owl",
@@ -154,9 +154,9 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Bahamas (Andros Island)",
     sizeHeadline: "~1.0 m tall · Giant island barn owl",
     whyItDominated:
-      "A towering meter-tall island version of the modern Barn Owl—perching in limestone caves and swooping silently onto hutias and island birds.",
+      "A towering meter-tall island version of the modern Barn Owl, perching in limestone caves and swooping silently onto hutias and island birds.",
     whyItVanished:
-      "Vanished following human arrival and deforestation in the Bahamas—likely inspiring the local 'Chickcharney' folklore legend!",
+      "Vanished following human arrival and deforestation in the Bahamas, likely inspiring the local 'Chickcharney' folklore legend!",
     closestLivingId: "barn-owl",
     powerStats: [84, 86, 82, 74],
     signatureEdge: "Meter-tall silent nocturnal cave predator",
@@ -175,7 +175,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Eurasia (Ireland to Siberia)",
     sizeHeadline: "700 kg · 3.65 m (12 ft) antler span",
     whyItDominated:
-      "Towered 2.1 m at the shoulder carrying 40 kg palmate antler racks spanning 3.65 meters tip-to-tip—the largest antlers ever grown by any animal, regrown fresh every single year.",
+      "Towered 2.1 m at the shoulder carrying 40 kg palmate antler racks spanning 3.65 meters tip-to-tip, the largest antlers ever grown by any animal, regrown fresh every single year.",
     whyItVanished:
       "Post-Ice Age forests replaced open mineral-rich steppes, starving males of the enormous calcium and phosphorus needed to regrow 40 kg antlers alongside human hunting.",
     closestLivingId: "red-deer",
@@ -215,7 +215,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "New Zealand (Otago Coast)",
     sizeHeadline: "~150 kg · Heaviest penguin ever known",
     whyItDominated:
-      "Weighed nearly 5× more than today's Emperor Penguin—an ocean-going torpedo diving deep into Paleocene seas right after the dinosaur extinction left giant marine predator niches wide open.",
+      "Weighed nearly 5× more than today's Emperor Penguin, an ocean-going torpedo diving deep into Paleocene seas right after the dinosaur extinction left giant marine predator niches wide open.",
     whyItVanished:
       "Later replaced by smaller, faster modern penguins as giant toothed whales, dolphins, and seals evolved and competed for the same fish and marine niches.",
     closestLivingId: "emperor-penguin",
@@ -234,7 +234,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Antarctica (Seymour Island)",
     sizeHeadline: "2.0 m tall · ~115 kg spear-beaked diver",
     whyItDominated:
-      "Stood as tall as an NBA guard—its colossal 2-meter hydrodynamic frame enabled marathon 40-minute dives deep beneath warmer Eocene Antarctic coasts.",
+      "Stood as tall as an NBA guard, its colossal 2-meter hydrodynamic frame enabled marathon 40-minute dives deep beneath warmer Eocene Antarctic coasts.",
     whyItVanished:
       "Antarctica's sudden deep-freeze glaciation at the Eocene–Oligocene boundary plus rising seal and whale competition ended the age of human-sized penguins.",
     closestLivingId: "emperor-penguin",
@@ -255,7 +255,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "North America (Great Plains to California)",
     sizeHeadline: "120–170 kg · Largest canid ever to live",
     whyItDominated:
-      "Built like a lion-sized hyena-wolf—packing a massive shortened skull and bone-pulverizing premolars capable of shearing straight through the leg bones of prehistoric rhinos and camels.",
+      "Built like a lion-sized hyena-wolf, packing a massive shortened skull and bone-pulverizing premolars capable of shearing straight through the leg bones of prehistoric rhinos and camels.",
     whyItVanished:
       "Replaced as North American savannas cooled and faster cursorial true wolves and big cats outcompeted heavy bone-crushing dogs.",
     closestLivingId: "gray-wolf",
@@ -295,7 +295,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Ancient Amazon Basin (Brazil, Peru & Colombia)",
     sizeHeadline: "10–12.5 m · ~8,000 kg (7-ton bite force!)",
     whyItDominated:
-      "Delivered an estimated 69,000 Newtons (~15,500 lbf) of bite force—roughly double a Tyrannosaurus rex—ruling vast prehistoric wetlands of northern South America as an untouchable super-predator.",
+      "Delivered an estimated 69,000 Newtons (~15,500 lbf) of bite force (roughly double a Tyrannosaurus rex) ruling vast prehistoric wetlands of northern South America as an untouchable super-predator.",
     whyItVanished:
       "Rising Andes mountains drained the giant Pebas wetland mega-sea into the modern Amazon River, shrinking its massive aquatic habitat.",
     closestLivingId: "black-caiman",
@@ -335,7 +335,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Global Warm Oceans",
     sizeHeadline: "15–20 m · 50,000+ kg (18 cm serrated teeth)",
     whyItDominated:
-      "The largest macropredatory shark in Earth's history—warm-blooded with jaws over 2.5 m wide and 18 cm triangular blades that bit whale ribcages and flippers clean in half.",
+      "The largest macropredatory shark in Earth's history, warm-blooded with jaws over 2.5 m wide and 18 cm triangular blades that bit whale ribcages and flippers clean in half.",
     whyItVanished:
       "Cooling Pliocene oceans collapsed coastal nurseries and small baleen whale populations while rising Great Whites and early orcas outcompeted its juveniles.",
     closestLivingId: "great-white-shark",
@@ -354,7 +354,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Ancient Panthalassa Ocean (Idaho, Russia & Australia)",
     sizeHeadline: "7–10 m · Spiral circular-saw lower jaw",
     whyItDominated:
-      "A bizarre shark relative (ratfish lineage) that never shed lower teeth—instead rolling them continuously forward into a 45 cm spiral buzzsaw that sliced soft-bodied squid and shelled ammonites cleanly in half.",
+      "A bizarre shark relative (ratfish lineage) that never shed lower teeth, instead rolling them continuously forward into a 45 cm spiral buzzsaw that sliced soft-bodied squid and shelled ammonites cleanly in half.",
     whyItVanished:
       "Survived tens of millions of years before disappearing right around the Permian–Triassic Great Dying.",
     closestLivingId: "goblin-shark",
@@ -375,7 +375,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "New Zealand (South Island)",
     sizeHeadline: "14–15 kg · 3 m wingspan (hunted 230 kg moas)",
     whyItDominated:
-      "The largest true eagle ever to live—diving at 80 km/h through New Zealand forests to crush the pelvis and skull of 3.6-meter giant moas weighing 15× its own body weight.",
+      "The largest true eagle ever to live, diving at 80 km/h through New Zealand forests to crush the pelvis and skull of 3.6-meter giant moas weighing 15× its own body weight.",
     whyItVanished:
       "Vanished within a century after Polynesians settled New Zealand and hunted its primary giant moa prey to extinction.",
     closestLivingId: "harpy-eagle",
@@ -394,7 +394,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Argentina (Pampas & Andes Foothills)",
     sizeHeadline: "70 kg · 5.5–6.5 m wingspan (Cessna-sized bird!)",
     whyItDominated:
-      "One of the largest flying birds in Earth's history—soaring across Argentine plains on thermal winds like a hang glider with a 6-meter wingspan and swallowing rabbit-sized prey whole.",
+      "One of the largest flying birds in Earth's history, soaring across Argentine plains on thermal winds like a hang glider with a 6-meter wingspan and swallowing rabbit-sized prey whole.",
     whyItVanished:
       "Disappeared during late Miocene South American climate cooling and faunal turnover.",
     closestLivingId: "golden-eagle",
@@ -434,7 +434,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "India (Gujarat Coastal Swamps)",
     sizeHeadline: "11–15 m · Colossal ancient Indian constrictor",
     whyItDominated:
-      "Described in 2024 from massive vertebrae in Gujarat, India—an ambush swamp titan rivaling or exceeding Titanoboa in length that patrolled warm coastal lagoons as India collided with Asia.",
+      "Described in 2024 from massive vertebrae in Gujarat, India, an ambush swamp titan rivaling or exceeding Titanoboa in length that patrolled warm coastal lagoons as India collided with Asia.",
     whyItVanished:
       "Vanished with the madtsoiid giant snake family as Eocene coastal hothouse swamps gave way to cooler, drier climates.",
     closestLivingId: "reticulated-python",
@@ -455,12 +455,12 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Asia (India to Japan)",
     sizeHeadline: "15–22 tons · 4.5–5.2 m tall (largest land mammal!)",
     whyItDominated:
-      "Towering nearly twice the weight of today's biggest African Bull Elephant with a thick skull brow crest and straight 4-meter tusks—a walking skyscraper immune to every predator on Earth.",
+      "Towering nearly twice the weight of today's biggest African Bull Elephant with a thick skull brow crest and straight 4-meter tusks, a walking skyscraper immune to every predator on Earth.",
     whyItVanished:
       "Collapsed across Pleistocene Asia due to abrupt Ice Age monsoon shifts and human hunting pressure.",
     closestLivingId: "asian-elephant",
     powerStats: [100, 98, 68, 96],
-    signatureEdge: "Up to 22 tons & 5 m tall — rivaling Earth's biggest land mammals",
+    signatureEdge: "Up to 22 tons & 5 m tall, rivaling Earth's biggest land mammals",
     wikiTitle: "Palaeoloxodon_namadicus",
   },
   {
@@ -474,7 +474,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Arctic Eurasia & North America (Siberia, Canada & Alaska)",
     sizeHeadline: "6,000 kg · 4 m spiraling tusks + 1 m shaggy fleece",
     whyItDominated:
-      "Engineered for -50 °C mammoth steppe blizzards with tiny frost-proof ears, 10 cm fat insulation, shaggy double fur, and giant sweeping tusks that plowed snowdrifts aside to uncover winter grass—outlasting the Egyptian pyramids on Wrangel Island!",
+      "Engineered for -50 °C mammoth steppe blizzards with tiny frost-proof ears, 10 cm fat insulation, shaggy double fur, and giant sweeping tusks that plowed snowdrifts aside to uncover winter grass, outlasting the Egyptian pyramids on Wrangel Island!",
     whyItVanished:
       "Warming Holocene tundra turned dry grass steppes into boggy moss while Paleolithic human hunters targeted shrinking herds.",
     closestLivingId: "asian-elephant",
@@ -495,7 +495,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Southern China (Guangxi Karst Forests)",
     sizeHeadline: "3.0 m tall · 200–300 kg (largest ape ever)",
     whyItDominated:
-      "A real-life 3-meter giant cousin of modern orangutans—carrying massive enamel-plated jaws and molars nearly twice the width of a gorilla's to crunch dense bamboo and woody rainforest fruit.",
+      "A real-life 3-meter giant cousin of modern orangutans, carrying massive enamel-plated jaws and molars nearly twice the width of a gorilla's to crunch dense bamboo and woody rainforest fruit.",
     whyItVanished:
       "Seasonal drying shrank southern China's fruit-rich forests into open grasslands, starving this huge fruit-and-bamboo specialist.",
     closestLivingId: "bornean-orangutan",
@@ -554,7 +554,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Pacific Northwest (Idaho, Oregon & Washington)",
     sizeHeadline: "Dominant lake-basin hardwood canopy oak",
     whyItDominated:
-      "One of the most abundant fossil oaks in North American history—forming towering warm-temperate forests around ancient Miocene lakes and surviving repeated volcanic ashfalls.",
+      "One of the most abundant fossil oaks in North American history, forming towering warm-temperate forests around ancient Miocene lakes and surviving repeated volcanic ashfalls.",
     whyItVanished:
       "Cooling and summer drying across the Columbia Plateau during the late Miocene eliminated its warm humid broadleaf ecosystem.",
     closestLivingId: "konara-oak",
@@ -573,7 +573,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Ancient Europe (Yorkshire, UK)",
     sizeHeadline: "Oldest verified crown-group pine · Fire-armored cones",
     whyItDominated:
-      "Evolved thick fire-adapted woody seed cones right alongside dinosaurs during Earth's oxygen-rich Cretaceous megafire era—pioneering the blueprint for all modern pines.",
+      "Evolved thick fire-adapted woody seed cones right alongside dinosaurs during Earth's oxygen-rich Cretaceous megafire era, pioneering the blueprint for all modern pines.",
     whyItVanished:
       "Replaced over 130 million years by its hundreds of specialized modern pine descendants as continents drifted apart.",
     closestLivingId: "scots-pine",
@@ -594,7 +594,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     whyItDominated:
       "Proved giant eucalypts once towered across ancient South America when Australia, Antarctica, and Patagonia were joined in warm Gondwanan rainforests.",
     whyItVanished:
-      "As Antarctica broke free and froze over, South America cooled and dried out—wiping native eucalypts completely off the continent while Australia kept them.",
+      "As Antarctica broke free and froze over, South America cooled and dried out, wiping native eucalypts completely off the continent while Australia kept them.",
     closestLivingId: "mountain-ash",
     powerStats: [86, 80, 84, 88],
     signatureEdge: "Lost Gondwanan continent-bridging eucalypt titan",
@@ -630,7 +630,7 @@ export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
     regionLabel: "Okanagan Highlands (BC, Canada & Washington)",
     sizeHeadline: "Ancient highland cherry · 50 Ma fossil blooms",
     whyItDominated:
-      "One of the oldest complete flowering cherries ever preserved—showing early northern highland cherries already evolved modern insect-pollinated blossom architecture 50 million years ago.",
+      "One of the oldest complete flowering cherries ever preserved, showing early northern highland cherries already evolved modern insect-pollinated blossom architecture 50 million years ago.",
     whyItVanished:
       "Ancient warm Eocene highland forests cooled over millions of years, giving rise to modern northern and East Asian Prunus cherries.",
     closestLivingId: "black-cherry",

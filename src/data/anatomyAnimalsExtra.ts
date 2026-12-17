@@ -91,10 +91,10 @@ export const EXTRA_ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
         y: 44,
         principleTitle: "One Jaw Blueprint: Chopsticks vs. Bone-Crushing Vise",
         principleSummary:
-          "Snout width tells you a crocodilian's entire menu—razor-thin for slippery fish, broad U-shaped for hard turtles, massive triangular for giant mammals.",
+          "Snout width tells you a crocodilian's entire menu, razor-thin for slippery fish, broad U-shaped for hard turtles, massive triangular for giant mammals.",
         variations: [
           { speciesId: "gharial", headline: "Ultra-thin 110-tooth hydrodynamic chopsticks", whyEvolved: "Slices sideways through rushing Himalayan rivers with near-zero water drag to snatch fast fish." },
-          { speciesId: "saltwater-crocodile", headline: "3,700 PSI broadest marine bone-crusher", whyEvolved: "Strongest measured bite of any living animal—built to haul buffalo and sharks underwater." },
+          { speciesId: "saltwater-crocodile", headline: "3,700 PSI broadest marine bone-crusher", whyEvolved: "Strongest measured bite of any living animal, built to haul buffalo and sharks underwater." },
           { speciesId: "american-alligator", headline: "Wide rounded U-shaped turtle cracker", whyEvolved: "Rounded crushing jaws shatter hard-shelled Florida snapping turtles and garfish." },
           { speciesId: "nile-crocodile", headline: "Heavy triangular migration-ambush jaws", whyEvolved: "Locks onto 250 kg crossing wildebeest and performs the high-torque death roll." },
           { speciesId: "black-caiman", headline: "Broad heavy Amazon nocturnal skull", whyEvolved: "Matches the bite bulk needed to tackle giant capybara and adult anacondas." },
@@ -144,7 +144,7 @@ export const EXTRA_ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
         principleSummary:
           "Muscular tails power explosive ambushes, while leg strength splits pure river swimmers from forest walkers.",
         variations: [
-          { speciesId: "gharial", headline: "Giant rudder tail + nearly non-walking legs", whyEvolved: "So committed to swift rivers that adults cannot lift their bellies off sand—only belly-sliding ashore." },
+          { speciesId: "gharial", headline: "Giant rudder tail + nearly non-walking legs", whyEvolved: "So committed to swift rivers that adults cannot lift their bellies off sand, only belly-sliding ashore." },
           { speciesId: "dwarf-caiman", headline: "Sturdy terrestrial forest-walking legs", whyEvolved: "Frequently patrols land at night between rocky rainforest streams." },
           { speciesId: "saltwater-crocodile", headline: "3-meter ocean-surfing propeller tail", whyEvolved: "Launches its entire 750 kg body vertically out of water to snatch riverbank prey." },
           { speciesId: "nile-crocodile", headline: "Explosive lunge tail + high-walk legs", whyEvolved: "Capable of brief high-walk gallops between drying savanna pools." },
@@ -168,7 +168,7 @@ export const EXTRA_ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
         y: 44,
         principleTitle: "Electromagnetic Radar, Hammer Foils & Deep-Sea Trowels",
         principleSummary:
-          "Sharks detect electric fields of beating hearts—stretching their heads into T-bars, overhanging swords, or blunt shovels.",
+          "Sharks detect electric fields of beating hearts, stretching their heads into T-bars, overhanging swords, or blunt shovels.",
         variations: [
           { speciesId: "great-hammerhead", headline: "T-bar cephalofoil with 360° vision & electro-array", whyEvolved: "Spreads electric sensors wide like a metal detector to locate buried stingrays under sand and turn on a dime." },
           { speciesId: "goblin-shark", headline: "Long trowel snout packed with abyssal sensors", whyEvolved: "Detects faint electric pulses of deep-sea fish in pitch-black 1,000 m Japanese canyons." },
@@ -185,7 +185,7 @@ export const EXTRA_ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
         y: 62,
         principleTitle: "Slingshots, Can-Openers, Saws & Filter Pads",
         principleSummary:
-          "Few structures in nature diversify as wildly as shark teeth—from 18 cm blades to microscopic plankton filters.",
+          "Few structures in nature diversify as wildly as shark teeth, from 18 cm blades to microscopic plankton filters.",
         variations: [
           { speciesId: "goblin-shark", headline: "Spring-loaded slingshot jaw (3.1 m/s snap)", whyEvolved: "Elastic ligaments catapult needle-sharp jaws forward so it ambushes prey without wasting energy swimming." },
           { speciesId: "tiger-shark", headline: "Double-serrated 'can-opener' shell saws", whyEvolved: "Curved asymmetrical cockscomb teeth saw cleanly through solid sea turtle carapaces." },
@@ -206,7 +206,7 @@ export const EXTRA_ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
         variations: [
           { speciesId: "greenland-shark", headline: "400-year lifespan & TMAO antifreeze flesh", whyEvolved: "Ultra-slow 1.2 km/h metabolism stretches life to 4 centuries while chemical antifreeze protects cells at -1 °C." },
           { speciesId: "great-white-shark", headline: "Warm-blooded muscle heat exchanger", whyEvolved: "Keeps swimming muscles up to 14 °C warmer than cold seas for explosive aerial breaches." },
-          { speciesId: "whale-shark", headline: "10 cm starry hide — thickest skin on Earth", whyEvolved: "Massive rubbery skin shields against accidental impacts while starry spots camouflage in sunlit surface water." },
+          { speciesId: "whale-shark", headline: "10 cm starry hide, thickest skin on Earth", whyEvolved: "Massive rubbery skin shields against accidental impacts while starry spots camouflage in sunlit surface water." },
           { speciesId: "goblin-shark", headline: "Pinkish translucent skin (invisible in deep sea)", whyEvolved: "Red wavelengths vanish at 1,000 m, turning its pink body pitch-black invisible to deep prey." },
           { speciesId: "tiger-shark", headline: "Vertical tiger stripes on juvenile & adult flanks", whyEvolved: "Disrupts its outline against shimmering reef light while stalking turtles." },
           { speciesId: "great-hammerhead", headline: "Lean hydrofoil body for sharp banking", whyEvolved: "Swims slightly tilted on its side to cut drag by up to 10% during long migrations." },
@@ -264,7 +264,7 @@ export const EXTRA_ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
         principleSummary:
           "Head crests double as sound reflectors and intimidation displays, while beaks narrow or widen to match prey flesh.",
         variations: [
-          { speciesId: "stellers-sea-eagle", headline: "Colossal marigold-yellow arched cleaver beak", whyEvolved: "Deepest heavy bill of any eagle—rips straight through frozen winter salmon and tough sea carcasses." },
+          { speciesId: "stellers-sea-eagle", headline: "Colossal marigold-yellow arched cleaver beak", whyEvolved: "Deepest heavy bill of any eagle, rips straight through frozen winter salmon and tough sea carcasses." },
           { speciesId: "philippine-eagle", headline: "Shaggy lion-mane crest & narrow blade bill", whyEvolved: "Tall compressed blue-grey bill slices cleanly through jungle mammals while shaggy crest frames piercing eyes." },
           { speciesId: "harpy-eagle", headline: "Owl-like facial disc + twin-peaked crest", whyEvolved: "Fanned face feathers funnel quiet rustles of hidden sloths straight to its ears." },
           { speciesId: "bald-eagle", headline: "High-contrast white adult territorial head", whyEvolved: "Signals maturity across wide coastal fjords and nesting lakes." },
@@ -298,10 +298,10 @@ export const EXTRA_ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
         principleSummary:
           "Females outweigh males by up to 30% in eagles, while nesting strategies scale from 1-ton stick fortresses to towering jungle emergents.",
         variations: [
-          { speciesId: "bald-eagle", headline: "1,000 kg multi-decade tree nests", whyEvolved: "Pairs return to the exact same nest for 30+ years—building the heaviest bird nests ever recorded." },
-          { speciesId: "stellers-sea-eagle", headline: "8.8 kg — heaviest eagle alive today", whyEvolved: "Bergmann's Rule bulk conserves warmth on sub-Arctic Kamchatka coasts." },
-          { speciesId: "philippine-eagle", headline: "102 cm — tallest living eagle", whyEvolved: "Evolved giant apex stature on mammal-predator-free Philippine islands." },
-          { speciesId: "harpy-eagle", headline: "Heaviest forest raptor — nests 50 m up", whyEvolved: "Claims the tallest emergent kapok trees to scan miles of uninterrupted Amazon canopy." },
+          { speciesId: "bald-eagle", headline: "1,000 kg multi-decade tree nests", whyEvolved: "Pairs return to the exact same nest for 30+ years, building the heaviest bird nests ever recorded." },
+          { speciesId: "stellers-sea-eagle", headline: "8.8 kg, heaviest eagle alive today", whyEvolved: "Bergmann's Rule bulk conserves warmth on sub-Arctic Kamchatka coasts." },
+          { speciesId: "philippine-eagle", headline: "102 cm, tallest living eagle", whyEvolved: "Evolved giant apex stature on mammal-predator-free Philippine islands." },
+          { speciesId: "harpy-eagle", headline: "Heaviest forest raptor, nests 50 m up", whyEvolved: "Claims the tallest emergent kapok trees to scan miles of uninterrupted Amazon canopy." },
           { speciesId: "golden-eagle", headline: "Cliff-ledge alpine stronghold nests", whyEvolved: "Anchored on sheer mountain faces safe from bears and wolves." },
           { speciesId: "martial-eagle", headline: "Sprawling savanna territories (150 km²)", whyEvolved: "Raises just one chick every two years in towering baobabs and acacias." },
         ],
@@ -325,7 +325,7 @@ export const EXTRA_ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
           "Snakes split into giant non-venomous constrictors that halt blood flow, or sleek venomous strikers armed with chemical lightning.",
         variations: [
           { speciesId: "inland-taipan", headline: "Most toxic land venom on Earth", whyEvolved: "Drops aggressive biting Australian desert rats instantly so prey cannot injure the snake inside tight clay cracks." },
-          { speciesId: "green-anaconda", headline: "100 kg circulatory-arrest coil vise", whyEvolved: "Zero venom—wraps thick aquatic muscles around capybara and caiman to cut off heartbeat in seconds." },
+          { speciesId: "green-anaconda", headline: "100 kg circulatory-arrest coil vise", whyEvolved: "Zero venom, wraps thick aquatic muscles around capybara and caiman to cut off heartbeat in seconds." },
           { speciesId: "king-cobra", headline: "High-volume neurotoxin built to kill snakes", whyEvolved: "Delivers enough rapid venom in one bite to drop a 3-meter python or even an adult elephant." },
           { speciesId: "black-mamba", headline: "Rapid-fire dendrotoxin fangs", whyEvolved: "Fast-acting savanna venom paralyzes agile rock hyraxes before they can scramble into boulders." },
           { speciesId: "reticulated-python", headline: "7-meter backward-curved grip teeth + coils", whyEvolved: "100 needle-curved teeth lock prey in place while 6+ meters of muscle finish the squeeze." },
@@ -358,7 +358,7 @@ export const EXTRA_ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
         principleSummary:
           "Without a single leg, snakes mastered loose sand, treetops, open straits, and high-speed savanna sprints.",
         variations: [
-          { speciesId: "sidewinder", headline: "29 km/h low-contact dune sidewinding", whyEvolved: "Only two points of its body touch burning loose Mojave sand at once—preventing slippage and burns." },
+          { speciesId: "sidewinder", headline: "29 km/h low-contact dune sidewinding", whyEvolved: "Only two points of its body touch burning loose Mojave sand at once, preventing slippage and burns." },
           { speciesId: "black-mamba", headline: "20 km/h raised-head savanna glide", whyEvolved: "One of the fastest snakes on Earth, lifting the front third of its body cleanly over bushland grass." },
           { speciesId: "reticulated-python", headline: "Open-sea island swimmer (recolonized Krakatoa)", whyEvolved: "Lean muscular 7 m body swims miles between Indonesian islands and climbs jungle trees effortlessly." },
           { speciesId: "green-anaconda", headline: "Water-buoyed aquatic colossus", whyEvolved: "Clumsy on dry ground, yet glides with eerie weightless speed underwater." },
@@ -401,7 +401,7 @@ export const EXTRA_ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
         principleSummary:
           "Because elephants cannot sweat, ear surface area maps directly onto local sun exposure and open-plain heat.",
         variations: [
-          { speciesId: "african-bush-elephant", headline: "Giant 2-meter Africa-shaped cooling fans", whyEvolved: "Pumps blood through thin ear capillaries under open Kenyan sun—dropping blood temperature up to 5 °C per flap." },
+          { speciesId: "african-bush-elephant", headline: "Giant 2-meter Africa-shaped cooling fans", whyEvolved: "Pumps blood through thin ear capillaries under open Kenyan sun, dropping blood temperature up to 5 °C per flap." },
           { speciesId: "asian-elephant", headline: "Much smaller straight-bottomed woodland ears", whyEvolved: "Shadier Indian and Southeast Asian forests require far less open-sky heat dumping." },
           { speciesId: "african-forest-elephant", headline: "Compact rounder oval jungle ears", whyEvolved: "Smaller rounded edges stay clear of dense thorny Congo Basin vines." },
           { speciesId: "borneo-elephant", headline: "Plump oversized ears for its miniature body", whyEvolved: "Helps shed humid equatorial Borneo rainforest heat." },
@@ -417,7 +417,7 @@ export const EXTRA_ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
           "Tusk curvature and skull domes diverge cleanly between savanna bulldozers and tight rainforest navigators.",
         variations: [
           { speciesId: "african-bush-elephant", headline: "Huge forward-curving tusks in BOTH sexes", whyEvolved: "Pries bark off baobabs, digs dry riverbeds for water, and bulldozes open savanna trees." },
-          { speciesId: "african-forest-elephant", headline: "Straight downward-pointing pinkish ivory", whyEvolved: "Wide curved savanna tusks would snag fatally in dense Congo vines—straight downward blades slice cleanly through undergrowth." },
+          { speciesId: "african-forest-elephant", headline: "Straight downward-pointing pinkish ivory", whyEvolved: "Wide curved savanna tusks would snag fatally in dense Congo vines, straight downward blades slice cleanly through undergrowth." },
           { speciesId: "asian-elephant", headline: "Twin-domed forehead & mostly male-only tusks", whyEvolved: "High double-bumped skull distinguishes it instantly; females lack visible tusks entirely." },
           { speciesId: "borneo-elephant", headline: "Short straight tusks & rounded baby-face dome", whyEvolved: "Compact tusks fit narrow mountainous Borneo forest trails." },
         ],
@@ -444,7 +444,7 @@ export const EXTRA_ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
         y: 66,
         principleTitle: "6-Ton Seismic Listeners vs. Island Dwarfism",
         principleSummary:
-          "Open plains build 6-ton titans while island forests shrink elephants in half—and all elephants 'hear' sub-audible rumbles through their feet.",
+          "Open plains build 6-ton titans while island forests shrink elephants in half, and all elephants 'hear' sub-audible rumbles through their feet.",
         variations: [
           { speciesId: "african-bush-elephant", headline: "6,000 kg earth-shaker with seismic foot pads", whyEvolved: "Fatty foot cushions detect low-frequency herd rumbles traveling through African soil from 10 km away." },
           { speciesId: "borneo-elephant", headline: "Smallest living elephant + ground-dragging tail", whyEvolved: "300,000 years of Borneo island isolation shrank its height to ~2.3 m while its tail sweeps insects off dense foliage." },
@@ -485,7 +485,7 @@ export const EXTRA_ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
         y: 20,
         principleTitle: "Skull Crests, Structural-Blue Cheeks & Male Flanges",
         principleSummary:
-          "Primate faces evolve into loud social billboards—flanges, rainbow ridges, bone crests, and bleeding-heart signals.",
+          "Primate faces evolve into loud social billboards, flanges, rainbow ridges, bone crests, and bleeding-heart signals.",
         variations: [
           { speciesId: "mandrill", headline: "Crimson nose + structural-blue cheek ridges & 5 cm fangs", whyEvolved: "Light-scattering collagen turns cheeks electric blue to advertise dominance in 800-strong hordes while 5 cm fangs deter leopards." },
           { speciesId: "eastern-gorilla", headline: "Towering sagittal bone crest for crushing jaws", whyEvolved: "Anchors immense temporal muscles required to chew tough fibrous mountain stems all day." },
@@ -502,7 +502,7 @@ export const EXTRA_ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
         y: 44,
         principleTitle: "Sub-Zero Snow Fleece vs. Volcanic Shag & Lion Manes",
         principleSummary:
-          "Primates aren't just tropical—some grew winter coats thick enough to sleep in Japanese blizzards and 4,000 m mountain frost.",
+          "Primates aren't just tropical, some grew winter coats thick enough to sleep in Japanese blizzards and 4,000 m mountain frost.",
         variations: [
           { speciesId: "japanese-macaque", headline: "Plush -15 °C winter snow fleece + hot springs", whyEvolved: "Northernmost wild non-human primate; dense grey winter fur plus cultural bathing in volcanic pools beats Japanese winters." },
           { speciesId: "eastern-gorilla", headline: "Thickest shaggy black mountain ape coat + silver saddle", whyEvolved: "Insulates against freezing rainy nights at 3,800 m on Rwandan volcanoes." },

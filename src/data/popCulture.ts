@@ -173,7 +173,7 @@ export const POP_CULTURE_BY_SPECIES: Record<string, PopCultureCharacter[]> = {
       character: "Paddington Bear",
       work: "Paddington",
       medium: "Movie",
-      note: "Literally from 'Darkest Peru'—the real homeland of the Spectacled Bear!",
+      note: "Literally from 'Darkest Peru', the real homeland of the Spectacled Bear!",
     },
   ],
   "sloth-bear": [
@@ -431,7 +431,7 @@ export const POP_CULTURE_BY_SPECIES: Record<string, PopCultureCharacter[]> = {
       character: "Bruce",
       work: "Finding Nemo",
       medium: "Movie",
-      note: "'Fish are friends, not food'—named after the mechanical shark from Jaws!",
+      note: "'Fish are friends, not food', named after the mechanical shark from Jaws!",
     },
     {
       id: "jaws-shark",
@@ -447,7 +447,7 @@ export const POP_CULTURE_BY_SPECIES: Record<string, PopCultureCharacter[]> = {
       character: "Jinbe",
       work: "One Piece",
       medium: "Anime",
-      note: "Helmsman of the Straw Hat Pirates—literally a Whale Shark fish-man!",
+      note: "Helmsman of the Straw Hat Pirates, literally a Whale Shark fish-man!",
     },
     {
       id: "destiny-dory",
@@ -524,7 +524,7 @@ export const POP_CULTURE_BY_SPECIES: Record<string, PopCultureCharacter[]> = {
       character: "Arbok",
       work: "Pokémon",
       medium: "Anime",
-      note: "Team Rocket's hooded cobra—literally 'Kobra' spelled backwards!",
+      note: "Team Rocket's hooded cobra, literally 'Kobra' spelled backwards!",
     },
     {
       id: "manda",
@@ -708,8 +708,6 @@ export const POP_CULTURE_BY_SPECIES: Record<string, PopCultureCharacter[]> = {
   ],
 };
 
-export function getPopCultureForSpecies(
-  speciesId: string
-): PopCultureCharacter[] {
+export function getPopCultureForSpecies(speciesId: string): PopCultureCharacter[] {
   return POP_CULTURE_BY_SPECIES[speciesId] ?? [];
 }

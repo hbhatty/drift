@@ -83,7 +83,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Russet woodland generalist with black boots and white tail tip",
     whyItDiverged:
-      "Thriving across temperate forests, meadows, and cities from Britain to Japan, it evolved balanced proportions—medium triangular ears, long agile legs, and a high-contrast russet coat.",
+      "Thriving across temperate forests, meadows, and cities from Britain to Japan, it evolved balanced proportions, medium triangular ears, long agile legs, and a high-contrast russet coat.",
     visualClues: [
       "Bright orange-red fur with a crisp white chest and tail tip",
       "Black 'stockings' on the lower legs and black ear backs",
@@ -99,7 +99,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
       lifespanYears: 8,
       coatColors: ["#c45123", "#f4f1ea", "#231f20"],
       distinctiveFeature: "Black ear backs & white-tipped brush tail",
-      diet: "Omnivore — rodents, rabbits, birds, berries, and insects",
+      diet: "Omnivore, rodents, rabbits, birds, berries, and insects",
     },
     wikiTitle: "Red_fox",
   },
@@ -149,7 +149,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Silvery savanna termite-hunter with extra teeth and radar dishes",
     whyItDiverged:
-      "Specialized for insect hunting across East and Southern African savannas, it evolved enormous dark-rimmed ears to hear subterranean harvester termites and up to 50 small chewing teeth—more than almost any land mammal.",
+      "Specialized for insect hunting across East and Southern African savannas, it evolved enormous dark-rimmed ears to hear subterranean harvester termites and up to 50 small chewing teeth, more than almost any land mammal.",
     visualClues: [
       "Enormous dark-edged rounded ears over a black facial mask",
       "Silvery-grey grizzled coat with dark legs",
@@ -182,9 +182,9 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
     conservationStatus: "NT",
     variationTagline: "House-cat-sized fox shaped by California island dwarfism",
     whyItDiverged:
-      "Isolated for thousands of years on California's Channel Islands with scarce large prey, gray foxes shrank by a third—becoming a distinct miniature species with a different subspecies on each of the six islands.",
+      "Isolated for thousands of years on California's Channel Islands with scarce large prey, gray foxes shrank by a third, becoming a distinct miniature species with a different subspecies on each of the six islands.",
     visualClues: [
-      "House-cat size—about one-third smaller than mainland gray foxes",
+      "House-cat size, about one-third smaller than mainland gray foxes",
       "Salt-and-pepper grey back with cinnamon neck and belly",
       "Bold black stripe running down the top of a shorter tail",
     ],
@@ -233,7 +233,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
       lifespanYears: 25,
       coatColors: ["#f3f2ed", "#d9d6cc", "#1f2428"],
       distinctiveFeature: "Hollow snow-white fur & huge swimming paws",
-      diet: "Carnivore — ringed and bearded seals",
+      diet: "Carnivore, ringed and bearded seals",
     },
     wikiTitle: "Polar_bear",
   },
@@ -256,7 +256,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Round broad skull built to anchor crushing jaw muscles",
       "Extra wrist-bone 'pseudo-thumb' for holding bamboo",
     ],
-    funFact: "Its bold black-and-white pattern actually doubles as camouflage—white blends into winter snow and black into dark mountain shade.",
+    funFact: "Its bold black-and-white pattern actually doubles as camouflage, white blends into winter snow and black into dark mountain shade.",
     adaptations: { cold: 76, heat: 35, altitudeOrWind: 82, droughtOrScarcity: 55 },
     animalVisuals: {
       silhouetteGroup: "bear",
@@ -322,7 +322,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Shaggy dark brown-black coat suited to damp Andean mist",
       "Shorter, rounder face than northern bears",
     ],
-    funFact: "Every Spectacled Bear's cream face markings are as unique as a human fingerprint—and it inspired Paddington Bear!",
+    funFact: "Every Spectacled Bear's cream face markings are as unique as a human fingerprint, and it inspired Paddington Bear!",
     adaptations: { cold: 68, heat: 48, altitudeOrWind: 88, droughtOrScarcity: 56 },
     animalVisuals: {
       silhouetteGroup: "bear",
@@ -332,7 +332,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
       lifespanYears: 22,
       coatColors: ["#24201d", "#e3cca8", "#5b4e43"],
       distinctiveFeature: "Cream 'spectacle' rings & treetop sleeping platforms",
-      diet: "Mostly herbivorous — bromeliads, Andean fruits, cacti, and palms",
+      diet: "Mostly herbivorous, bromeliads, Andean fruits, cacti, and palms",
     },
     wikiTitle: "Spectacled_bear",
   },
@@ -382,7 +382,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
     conservationStatus: "VU",
     variationTagline: "Shaggy Indian termite-vacuum with a white chest V and suction lips",
     whyItDiverged:
-      "Evolving alongside tigers in Indian dry forests and grasslands, it specialized in insect mounds—losing two upper incisors to form a straw-like gap that vacuums termites so loudly it can be heard 100 m away.",
+      "Evolving alongside tigers in Indian dry forests and grasslands, it specialized in insect mounds, losing two upper incisors to form a straw-like gap that vacuums termites so loudly it can be heard 100 m away.",
     visualClues: [
       "Wild, unkempt, dusty-black shaggy mane around the shoulders",
       "Pale dusty snout with flexible protruding lips",
@@ -423,7 +423,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Extraordinarily thick tail nearly as long as its body",
       "Wide fur-cushioned paws that act like natural snowshoes",
     ],
-    funFact: "It cannot roar like lions or tigers—instead it chuffs, yowls, and leaps up to 15 meters across mountain ravines.",
+    funFact: "It cannot roar like lions or tigers, instead it chuffs, yowls, and leaps up to 15 meters across mountain ravines.",
     adaptations: { cold: 96, heat: 18, altitudeOrWind: 100, droughtOrScarcity: 76 },
     animalVisuals: {
       silhouetteGroup: "cat",
@@ -483,7 +483,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
     conservationStatus: "EN",
     variationTagline: "Vertical orange-and-black ambush stripes tuned to tall monsoon grass",
     whyItDiverged:
-      "Stalking deer through sun-dappled Indian jungles and Sundarbans mangroves, vertical stripes fracture its huge 220 kg outline into reed shadows—since its prey sees orange as dull green.",
+      "Stalking deer through sun-dappled Indian jungles and Sundarbans mangroves, vertical stripes fracture its huge 220 kg outline into reed shadows, since its prey sees orange as dull green.",
     visualClues: [
       "Bold vertical black stripes over vivid burnt-orange fur",
       "White 'eye-spot' flashes on the backs of rounded ears",
@@ -651,7 +651,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Colossal 1.8 m wingspan cliff raptor with fiery orange eyes",
     whyItDiverged:
-      "Dominating rocky European gorges and boreal cliffs, it grew into one of Earth's heaviest owls—capable of subduing foxes and young deer—with prominent tilted ear tufts that break up its outline against pine bark.",
+      "Dominating rocky European gorges and boreal cliffs, it grew into one of Earth's heaviest owls (capable of subduing foxes and young deer) with prominent tilted ear tufts that break up its outline against pine bark.",
     visualClues: [
       "Fiery glowing orange eyes under dramatic sweeping black ear tufts",
       "Massive barrel chest streaked with rich tawny-brown and black",
@@ -691,7 +691,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Dark coal-black eyes instead of yellow or orange",
       "Golden-buff speckled back contrasting with snow-white undersides",
     ],
-    funFact: "It doesn't hoot—it emits an eerie, drawn-out raspy shriek that inspired countless countryside ghost stories.",
+    funFact: "It doesn't hoot, it emits an eerie, drawn-out raspy shriek that inspired countless countryside ghost stories.",
     adaptations: { cold: 46, heat: 70, altitudeOrWind: 45, droughtOrScarcity: 60 },
     animalVisuals: {
       silhouetteGroup: "owl",
@@ -725,7 +725,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Streaked dusty-brown plumage and bright yellow eyes",
       "Spiky gripping scales on toes adapted to snatch wet salmon",
     ],
-    funFact: "Revered by the Indigenous Ainu people of Hokkaido as Kotan-kor-kamuy—the guardian deity of the village.",
+    funFact: "Revered by the Indigenous Ainu people of Hokkaido as Kotan-kor-kamuy, the guardian deity of the village.",
     adaptations: { cold: 92, heat: 24, altitudeOrWind: 70, droughtOrScarcity: 58 },
     animalVisuals: {
       silhouetteGroup: "owl",
@@ -759,7 +759,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Expressive white 'eyebrows' above bright lemon-yellow eyes",
       "Small compact speckled-brown body perched right on the dirt",
     ],
-    funFact: "It lines the entrance of its underground burrow with mammal dung—not for warmth, but to bait dung beetles right to its doorstep!",
+    funFact: "It lines the entrance of its underground burrow with mammal dung, not for warmth, but to bait dung beetles right to its doorstep!",
     adaptations: { cold: 38, heat: 84, altitudeOrWind: 62, droughtOrScarcity: 82 },
     animalVisuals: {
       silhouetteGroup: "owl",
@@ -792,7 +792,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Sharp white eyebrow 'spectacles' framing blazing yellow eyes",
       "Smooth rounded head with no ear tufts",
     ],
-    funFact: "Its chicks look almost inverted—hatching completely fluffy snow-white with a jet-black mask around their eyes!",
+    funFact: "Its chicks look almost inverted, hatching completely fluffy snow-white with a jet-black mask around their eyes!",
     adaptations: { cold: 18, heat: 90, altitudeOrWind: 35, droughtOrScarcity: 42 },
     animalVisuals: {
       silhouetteGroup: "owl",
@@ -828,7 +828,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Long bulbous drooping snout and hanging throat 'bell'",
       "Towering dark-brown humped shoulders on pale stilt legs",
     ],
-    funFact: "Moose are strong swimmers that dive up to 5 meters underwater to graze on aquatic pondweeds—and are occasionally hunted by orcas along coasts.",
+    funFact: "Moose are strong swimmers that dive up to 5 meters underwater to graze on aquatic pondweeds, and are occasionally hunted by orcas along coasts.",
     adaptations: { cold: 94, heat: 26, altitudeOrWind: 68, droughtOrScarcity: 60 },
     animalVisuals: {
       silhouetteGroup: "deer",
@@ -855,7 +855,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
     conservationStatus: "VU",
     variationTagline: "Clicking-hoof Arctic nomad where both males and females grow antlers",
     whyItDiverged:
-      "Built for epic tundra migrations across Norway and northern Canada, its hooves expand into spongy pads in summer and harden into sharp ice-cleats in winter—and its eyes even shift from gold to deep blue for polar twilight.",
+      "Built for epic tundra migrations across Norway and northern Canada, its hooves expand into spongy pads in summer and harden into sharp ice-cleats in winter, and its eyes even shift from gold to deep blue for polar twilight.",
     visualClues: [
       "Sweeping forward-curving antlers grown by BOTH sexes",
       "Thick pale-cream neck mane over a smoky-brown coat",
@@ -927,7 +927,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Crisp white throat patch and dark dorsal stripe down the spine",
       "Long graceful 3-tined lyre-shaped antlers up to 75 cm",
     ],
-    funFact: "Chital frequently follow troops of gray langur monkeys—eating dropped fruit and listening to monkey alarm barks for approaching tigers.",
+    funFact: "Chital frequently follow troops of gray langur monkeys, eating dropped fruit and listening to monkey alarm barks for approaching tigers.",
     adaptations: { cold: 20, heat: 88, altitudeOrWind: 35, droughtOrScarcity: 66 },
     animalVisuals: {
       silhouetteGroup: "deer",
@@ -952,11 +952,11 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
     coordinates: [-73.5, -42.3],
     biome: "temperate-forest",
     conservationStatus: "NT",
-    variationTagline: "World's smallest deer—knee-high with tiny 10 cm spike antlers",
+    variationTagline: "World's smallest deer, knee-high with tiny 10 cm spike antlers",
     whyItDiverged:
       "Navigating tangled Chilean Valdivian rainforest bamboo thickets, it shrank to the size of a terrier with a hunched low-slung back and simple unbranched spikes so it never snags in dense undergrowth.",
     visualClues: [
-      "Tiny 38 cm shoulder height—smaller than a medium dog",
+      "Tiny 38 cm shoulder height, smaller than a medium dog",
       "Short stubby unbranched spike antlers barely 10 cm long",
       "Dense chestnut-brown coat with rounded ears and dark legs",
     ],
@@ -993,7 +993,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Rich reddish-brown summer coat shifting to shaggy grey-brown in winter",
       "Creamy-buff rump patch and thick dark autumn neck mane",
     ],
-    funFact: "A stag completely sheds and regrows its entire bony antler rack from scratch every single spring—some of the fastest-growing tissue in mammals.",
+    funFact: "A stag completely sheds and regrows its entire bony antler rack from scratch every single spring, some of the fastest-growing tissue in mammals.",
     adaptations: { cold: 76, heat: 50, altitudeOrWind: 78, droughtOrScarcity: 56 },
     animalVisuals: {
       silhouetteGroup: "deer",
@@ -1089,7 +1089,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
     conservationStatus: "CR",
     variationTagline: "Beach-dwelling South African penguin with pink sweat-free eye glands",
     whyItDiverged:
-      "Breeding on sunny Cape beaches like Boulders Beach, it evolved vivid pink heat-dumping glands right above its eyes—the hotter the penguin gets, the more blood rushes to those glands, turning them deeper pink.",
+      "Breeding on sunny Cape beaches like Boulders Beach, it evolved vivid pink heat-dumping glands right above its eyes, the hotter the penguin gets, the more blood rushes to those glands, turning them deeper pink.",
     visualClues: [
       "Distinctive pink bare skin patches directly above the eyes",
       "Bold inverted black U-stripe across a white speckled chest",
@@ -1125,7 +1125,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
       "Along temperate Australian and New Zealand coastlines, it traded standard jet-black plumage for oceanic indigo-blue camouflage, shrinks to just 33 cm tall, and marches ashore in parades only after dusk.",
     visualClues: [
       "Distinctive slate-blue to indigo-blue back instead of pure black",
-      "Tiny 33 cm stature—about the height of a bowling pin",
+      "Tiny 33 cm stature, about the height of a bowling pin",
       "Clean snowy-white throat and belly with no dark chest bands",
     ],
     funFact: "Every evening at sunset on Phillip Island, Australia, hundreds waddle out of the surf together in the famous Penguin Parade.",

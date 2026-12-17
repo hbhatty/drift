@@ -41,10 +41,8 @@ export function scoreToTier(score: number): PowerTier {
   return "C";
 }
 
-export function computeWeightedScore(
-  domain: Domain,
-  stats: [number, number, number, number]
-): number {
+export function computeWeightedScore(domain: Domain,
+  stats: [number, number, number, number]): number {
   const [s1, s2, s3, s4] = stats;
   if (domain === "animal") {
     return Math.round(s1 * 0.32 + s2 * 0.28 + s3 * 0.2 + s4 * 0.2);
@@ -78,7 +76,7 @@ const LIVING_STAT_OVERRIDES: Record<
   // BIG & WILD CATS
   "bengal-tiger": { stats: [92, 95, 88, 80], edge: "215 kg ambush apex predator with crushing forelimbs" },
   "african-lion": { stats: [90, 92, 86, 80], edge: "Coordinated pride tactics & protective combat mane" },
-  jaguar: { stats: [80, 94, 82, 78], edge: "Strongest relative bite force—pierces caiman skulls" },
+  jaguar: { stats: [80, 94, 82, 78], edge: "Strongest relative bite force, pierces caiman skulls" },
   "snow-leopard": { stats: [66, 76, 90, 96], edge: "15 m Himalayan cliff leaps at 5,000 m altitude" },
   "eurasian-lynx": { stats: [56, 68, 84, 86], edge: "Snowshoe-pawed boreal ambush hunter" },
   "clouded-leopard": { stats: [54, 76, 88, 66], edge: "Mini saber-tooth canines & headfirst tree descents" },
@@ -108,7 +106,7 @@ const LIVING_STAT_OVERRIDES: Record<
   // WOLVES & WILD DOGS
   "gray-wolf": { stats: [78, 82, 84, 90], edge: "65 kg boreal apex pack hunter bringing down bison & moose" },
   "arctic-wolf": { stats: [72, 78, 80, 99], edge: "Pure white High-Arctic survivor enduring -50 °C polar nights" },
-  "african-wild-dog": { stats: [58, 74, 94, 82], edge: "80% pack hunt success — highest of any land predator" },
+  "african-wild-dog": { stats: [58, 74, 94, 82], edge: "80% pack hunt success, highest of any land predator" },
   "maned-wolf": { stats: [60, 56, 78, 72], edge: "92 cm stilt-legged South American tallgrass runner" },
   "dingo": { stats: [52, 64, 82, 86], edge: "Flexible climbing wrists & arid Outback survival" },
   "ethiopian-wolf": { stats: [48, 56, 80, 86], edge: "High-altitude 3,500 m Afro-alpine sky-island hunter" },
@@ -125,7 +123,7 @@ const LIVING_STAT_OVERRIDES: Record<
   "great-white-shark": { stats: [94, 96, 90, 88], edge: "Warm-blooded 56 km/h breaching apex predator" },
   "whale-shark": { stats: [99, 52, 64, 90], edge: "15-ton world's largest fish & 10 cm world's thickest skin" },
   "tiger-shark": { stats: [88, 92, 80, 86], edge: "Double-serrated can-opener teeth sawing sea turtle shells" },
-  "greenland-shark": { stats: [86, 76, 48, 100], edge: "400-year lifespan — Earth's longest-lived vertebrate" },
+  "greenland-shark": { stats: [86, 76, 48, 100], edge: "400-year lifespan, Earth's longest-lived vertebrate" },
   "great-hammerhead": { stats: [82, 86, 92, 76], edge: "360° vision & T-bar electro-radar pinning stingrays" },
   "goblin-shark": { stats: [70, 80, 62, 92], edge: "3.1 m/s spring-loaded slingshot jaw in 1,000 m canyons" },
 
@@ -138,7 +136,7 @@ const LIVING_STAT_OVERRIDES: Record<
   "bald-eagle": { stats: [74, 80, 84, 84], edge: "Spiky salmon-clamping talons & 1-ton stick fortresses" },
 
   // SNAKES
-  "green-anaconda": { stats: [94, 92, 64, 84], edge: "Heaviest snake alive — 100 kg swamp constrictor taking caiman" },
+  "green-anaconda": { stats: [94, 92, 64, 84], edge: "Heaviest snake alive, 100 kg swamp constrictor taking caiman" },
   "reticulated-python": { stats: [92, 88, 72, 82], edge: "Longest snake alive (7+ m) swimming across open sea straits" },
   "king-cobra": { stats: [80, 96, 80, 78], edge: "5 m hooded snake-eater rearing eye-level with humans" },
   "black-mamba": { stats: [68, 96, 96, 80], edge: "20 km/h savanna rocket with lightning neurotoxin" },
@@ -174,14 +172,14 @@ const LIVING_STAT_OVERRIDES: Record<
   "konara-oak": { stats: [68, 70, 70, 76], edge: "Resilient coppicing keystone of Japanese satoyama woods" },
 
   // PINES
-  "bristlecone-pine": { stats: [74, 100, 100, 92], edge: "4,850+ years old — Earth's oldest living individual trees" },
+  "bristlecone-pine": { stats: [74, 100, 100, 92], edge: "4,850+ years old, Earth's oldest living individual trees" },
   "eastern-white-pine": { stats: [92, 84, 82, 86], edge: "50 m towering Ontario mast-timber conifer" },
-  "scots-pine": { stats: [82, 86, 90, 88], edge: "Widest pine range on Earth—Scotland to Siberia" },
+  "scots-pine": { stats: [82, 86, 90, 88], edge: "Widest pine range on Earth. Scotland to Siberia" },
   "japanese-black-pine": { stats: [72, 82, 92, 76], edge: "Typhoon-proof salt-armored coastal sentinel" },
   "italian-stone-pine": { stats: [78, 74, 86, 80], edge: "Fire-elevated parasol crown & Mediterranean pine nuts" },
 
   // EUCALYPTUS
-  "mountain-ash": { stats: [100, 88, 84, 96], edge: "100.5 m — tallest flowering tree on planet Earth" },
+  "mountain-ash": { stats: [100, 88, 84, 96], edge: "100.5 m, tallest flowering tree on planet Earth" },
   "rainbow-eucalyptus": { stats: [94, 68, 72, 84], edge: "75 m rapid tropical giant with living rainbow bark" },
   "river-red-gum": { stats: [86, 86, 88, 86], edge: "500-year flood-synced Outback survivor" },
   "snow-gum": { stats: [60, 76, 94, 74], edge: "Antifreeze leaves & underground fire/frost backup burls" },
@@ -274,9 +272,7 @@ export function buildAllRankedSpecies(): RankedSpeciesCard[] {
     };
   });
 
-  return [...livingCards, ...extinctCards].sort(
-    (a, b) => b.power.overall - a.power.overall || a.name.localeCompare(b.name)
-  );
+  return [...livingCards, ...extinctCards].sort((a, b) => b.power.overall - a.power.overall || a.name.localeCompare(b.name));
 }
 
 export function getFamilyLeaderboard(familyId: string): {

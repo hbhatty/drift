@@ -15,7 +15,7 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Towering 30 m Canadian canopy icon with sweet sap and fiery orange leaves",
     whyItDiverged:
-      "In freezing eastern Canadian winters, Sugar Maples store dense sugars in trunk wood to prevent cellular freezing—creating maple syrup sap and igniting autumn hills in luminous gold, tangerine, and crimson.",
+      "In freezing eastern Canadian winters, Sugar Maples store dense sugars in trunk wood to prevent cellular freezing, creating maple syrup sap and igniting autumn hills in luminous gold, tangerine, and crimson.",
     visualClues: [
       "Broad classic 5-lobed leaf with smooth U-shaped sinuses (the Canadian flag leaf)",
       "Dense symmetrical oval crown rising 25–35 meters tall",
@@ -55,13 +55,13 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Sculpted understory tree with deeply cut 7-lobed ruby lace leaves",
     whyItDiverged:
-      "Evolving beneath taller Japanese mountain cedars and oaks, it stayed compact and graceful—spreading layered horizontal branches to catch dappled woodland light, later giving rise to over 1,000 leaf-shape and color cultivars.",
+      "Evolving beneath taller Japanese mountain cedars and oaks, it stayed compact and graceful, spreading layered horizontal branches to catch dappled woodland light, later giving rise to over 1,000 leaf-shape and color cultivars.",
     visualClues: [
       "Delicate hand-like leaves deeply split into 5 to 9 serrated fingers",
       "Layered, sculptural low-branching architecture (4–8 m tall)",
       "Smooth greenish-grey or reddish-purple bark and intense crimson foliage",
     ],
-    funFact: "Botanists and Japanese gardeners have bred more than 1,000 named variations of Acer palmatum—from weeping thread-leaf dwarfs to coral-bark forms.",
+    funFact: "Botanists and Japanese gardeners have bred more than 1,000 named variations of Acer palmatum, from weeping thread-leaf dwarfs to coral-bark forms.",
     adaptations: { cold: 72, heat: 55, altitudeOrWind: 50, droughtOrScarcity: 44 },
     treeVisuals: {
       canopyShape: "sculpted-bonsai",
@@ -135,13 +135,13 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Pacific Northwest rainforest giant with dinner-plate 30 cm leaves",
     whyItDiverged:
-      "In the dim, mist-soaked coastal rainforests of British Columbia and Oregon, it evolved the largest leaves of any maple on Earth—up to 30–60 cm wide—and thick limbs blanketed in hanging clubmoss and licorice ferns.",
+      "In the dim, mist-soaked coastal rainforests of British Columbia and Oregon, it evolved the largest leaves of any maple on Earth (up to 30–60 cm wide) and thick limbs blanketed in hanging clubmoss and licorice ferns.",
     visualClues: [
       "Enormous deeply cut 5-lobed leaves the size of dinner plates",
       "Sprawling limbs draped in lush green rainforest moss curtains",
       "Hanging yellow-green spring flower tassels and fuzzy winged seeds",
     ],
-    funFact: "A single Bigleaf Maple in Olympic or BC rainforests can host hundreds of kilograms of epiphytic moss—and even grows aerial roots straight into its own moss mats!",
+    funFact: "A single Bigleaf Maple in Olympic or BC rainforests can host hundreds of kilograms of epiphytic moss, and even grows aerial roots straight into its own moss mats!",
     adaptations: { cold: 62, heat: 48, altitudeOrWind: 64, droughtOrScarcity: 35 },
     treeVisuals: {
       canopyShape: "vase-spreading",
@@ -158,7 +158,7 @@ export const TREE_SPECIES: SpeciesEntry[] = [
         autumn: "#d99b26",
         winter: "#5c7a3d",
       },
-      leafDetail: "Huge 20–35 cm deeply lobed palmate leaves—largest of any maple",
+      leafDetail: "Huge 20–35 cm deeply lobed palmate leaves, largest of any maple",
     },
     wikiTitle: "Acer_macrophyllum",
   },
@@ -223,7 +223,7 @@ export const TREE_SPECIES: SpeciesEntry[] = [
       "Acorns dangling on noticeably long slender stalks (peduncles)",
       "Wide, muscular, gnarled spreading boughs and deep grey bark fissures",
     ],
-    funFact: "A single mature English Oak supports over 2,300 different wildlife species—including insects, lichens, fungi, and birds.",
+    funFact: "A single mature English Oak supports over 2,300 different wildlife species, including insects, lichens, fungi, and birds.",
     adaptations: { cold: 78, heat: 54, altitudeOrWind: 78, droughtOrScarcity: 58 },
     treeVisuals: {
       canopyShape: "dome",
@@ -257,10 +257,10 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Hurricane-proof evergreen oak with sweeping horizontal limbs draped in moss",
     whyItDiverged:
-      "Facing fierce Atlantic hurricanes and mild winters along the US Southeast coast, it grows wider than it is tall—anchoring low sprawling limbs that curve down to touch the earth and holding glossy unlobed leaves all winter.",
+      "Facing fierce Atlantic hurricanes and mild winters along the US Southeast coast, it grows wider than it is tall, anchoring low sprawling limbs that curve down to touch the earth and holding glossy unlobed leaves all winter.",
     visualClues: [
       "Massive horizontal limbs reaching outward farther than the tree's height",
-      "Small glossy oval evergreen leaves—NOT deeply lobed like northern oaks",
+      "Small glossy oval evergreen leaves. NOT deeply lobed like northern oaks",
       "Boughs famously draped in silvery curtains of Spanish moss",
     ],
     funFact: "Its interlocking timber is so dense and curved it formed the cannonball-deflecting hull of the USS Constitution ('Old Ironsides').",
@@ -297,13 +297,13 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Portuguese fire-armored oak wrapped in spongy harvestable cork bark",
     whyItDiverged:
-      "In sun-baked, fire-prone Portuguese and Iberian montados, it evolved an extraordinarily thick spongy bark filled with microscopic air cells that insulates its living trunk from wildfires—and regrows cleanly after harvesting.",
+      "In sun-baked, fire-prone Portuguese and Iberian montados, it evolved an extraordinarily thick spongy bark filled with microscopic air cells that insulates its living trunk from wildfires, and regrows cleanly after harvesting.",
     visualClues: [
-      "Thick, deeply grooved, spongy grey cork bark—or smooth terracotta-red freshly stripped trunks",
+      "Thick, deeply grooved, spongy grey cork bark, or smooth terracotta-red freshly stripped trunks",
       "Small leathery evergreen olive-green leaves with pale undersides",
       "Twisted wide-branched crown dotting sunlit Iberian savannas",
     ],
-    funFact: "A single Cork Oak is never cut down for wine corks—its bark is hand-stripped once every 9 years for up to two centuries.",
+    funFact: "A single Cork Oak is never cut down for wine corks, its bark is hand-stripped once every 9 years for up to two centuries.",
     adaptations: { cold: 38, heat: 90, altitudeOrWind: 64, droughtOrScarcity: 90 },
     treeVisuals: {
       canopyShape: "dome",
@@ -337,10 +337,10 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Spiny holly-leaved Mediterranean evergreen built for dry summers",
     whyItDiverged:
-      "Conserving every drop of moisture during parched Italian and Spanish summers, its small evergreen leaves stay dark waxy green on top and felted silver-white underneath—growing prickly holly-like teeth on lower branches to deter grazing goats.",
+      "Conserving every drop of moisture during parched Italian and Spanish summers, its small evergreen leaves stay dark waxy green on top and felted silver-white underneath, growing prickly holly-like teeth on lower branches to deter grazing goats.",
     visualClues: [
       "Dense dark-green rounded evergreen crown casting heavy Mediterranean shade",
-      "Small tough leaves—spiny like holly on lower shoots, smooth higher up",
+      "Small tough leaves, spiny like holly on lower shoots, smooth higher up",
       "Dark finely checkered bark resembling small square tiles",
     ],
     funFact: "Its roots form prized partnerships with black winter truffles across Italy, France, and Spain.",
@@ -419,13 +419,13 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "4,800-year living wood sculpture twisted by high-altitude desert winds",
     whyItDiverged:
-      "Growing at 3,200 m in dry, icy White Mountains of California and Nevada, extreme scarcity slows its growth to paper-thin rings—packing wood so dense and resinous it resists rot for millennia while living bark clings to just one side.",
+      "Growing at 3,200 m in dry, icy White Mountains of California and Nevada, extreme scarcity slows its growth to paper-thin rings, packing wood so dense and resinous it resists rot for millennia while living bark clings to just one side.",
     visualClues: [
       "Dramatically gnarled, wind-polished amber deadwood with a living ribbon of bark",
       "Dense bottlebrush-like tufted shoots of 5 short dark-green needles",
       "Compact twisted alpine posture rarely taller than 12 meters",
     ],
-    funFact: "A single Great Basin Bristlecone Pine named Methuselah is over 4,850 years old—already centuries old when the Egyptian pyramids were built.",
+    funFact: "A single Great Basin Bristlecone Pine named Methuselah is over 4,850 years old, already centuries old when the Egyptian pyramids were built.",
     adaptations: { cold: 96, heat: 42, altitudeOrWind: 100, droughtOrScarcity: 98 },
     treeVisuals: {
       canopyShape: "gnarled-ancient",
@@ -459,7 +459,7 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Flat Mediterranean umbrella parasol towering above Roman avenues",
     whyItDiverged:
-      "Shaped by intense Mediterranean sunshine and warm sea breezes, it sheds its lower branches to lift a wide, flat umbrella canopy high overhead—capturing maximum sun while keeping its heavy pine-nut cones away from ground fires.",
+      "Shaped by intense Mediterranean sunshine and warm sea breezes, it sheds its lower branches to lift a wide, flat umbrella canopy high overhead, capturing maximum sun while keeping its heavy pine-nut cones away from ground fires.",
     visualClues: [
       "Unmistakable flat-topped mushroom or umbrella parasol crown",
       "Tall bare reddish-brown trunk fissured into large vertical jigsaw plates",
@@ -539,7 +539,7 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Glowing salmon-orange upper bark paired with twisted blue-green needles",
     whyItDiverged:
-      "Spanning from the Scottish Highlands clear across Scandinavia to Siberia, it is the world's most widely distributed pine—instantly recognized by papery foxy-orange upper trunk bark that sheds snow and glows in low northern sun.",
+      "Spanning from the Scottish Highlands clear across Scandinavia to Siberia, it is the world's most widely distributed pine, instantly recognized by papery foxy-orange upper trunk bark that sheds snow and glows in low northern sun.",
     visualClues: [
       "Unmistakable glowing orange-salmon papery bark along the upper trunk and limbs",
       "Short twisted blue-green needles grouped in pairs",
@@ -579,7 +579,7 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Towering Ontario sentinel with feather-soft 5-needle plumes and sweeping arms",
     whyItDiverged:
-      "Rising above eastern Canadian and Ontario mixed forests as the tallest conifer in eastern North America, it stretches out wide horizontal plume-like branches sculpted by prevailing northwest winds—iconic in Group of Seven paintings.",
+      "Rising above eastern Canadian and Ontario mixed forests as the tallest conifer in eastern North America, it stretches out wide horizontal plume-like branches sculpted by prevailing northwest winds, iconic in Group of Seven paintings.",
     visualClues: [
       "Silky-soft blue-green needles bundled strictly in 5s (5 letters in W-H-I-T-E)",
       "Asymmetrical windswept horizontal tiers emerging above surrounding trees",
@@ -621,13 +621,13 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "VU",
     variationTagline: "Living brushstroke trunk peeling in neon green, blue, purple, and orange",
     whyItDiverged:
-      "Unlike its dry-country Australian cousins, this is the only eucalyptus native to the Northern Hemisphere tropics—shedding thin bark strips at staggered times so fresh neon-green inner bark oxidizes through blue, purple, orange, and maroon.",
+      "Unlike its dry-country Australian cousins, this is the only eucalyptus native to the Northern Hemisphere tropics, shedding thin bark strips at staggered times so fresh neon-green inner bark oxidizes through blue, purple, orange, and maroon.",
     visualClues: [
       "Surreal vertical streaks of lime green, teal, purple, orange, and maroon on the trunk",
       "Tall straight rainforest trunk reaching up to 60–75 meters",
       "Clusters of creamy-white powdery blossoms and lance-shaped evergreen leaves",
     ],
-    funFact: "No two moments look identical—the trunk is constantly repainting itself as bark strips peel and age at different speeds.",
+    funFact: "No two moments look identical, the trunk is constantly repainting itself as bark strips peel and age at different speeds.",
     adaptations: { cold: 10, heat: 94, altitudeOrWind: 48, droughtOrScarcity: 35 },
     treeVisuals: {
       canopyShape: "columnar",
@@ -659,15 +659,15 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     coordinates: [145.6, -37.6],
     biome: "temperate-forest",
     conservationStatus: "LC",
-    variationTagline: "Earth's tallest flowering tree—soaring 100 meters in cool Australian valleys",
+    variationTagline: "Earth's tallest flowering tree, soaring 100 meters in cool Australian valleys",
     whyItDiverged:
-      "Growing in mist-drenched Tasmanian and Victorian gullies, it races straight upward at over a meter per year to beat rainforest neighbors to the sky—building a pale smooth column crowned by an airy canopy.",
+      "Growing in mist-drenched Tasmanian and Victorian gullies, it races straight upward at over a meter per year to beat rainforest neighbors to the sky, building a pale smooth column crowned by an airy canopy.",
     visualClues: [
       "Colossal arrow-straight pale grey-white trunk with fibrous dark 'stocking' bark at the base",
       "Ribbon-like bark strips hanging high off upper branches",
       "Towering height rivaling California coast redwoods (~90–100 m)",
     ],
-    funFact: "Named 'Centurion', the tallest living Mountain Ash in Tasmania stands 100.5 meters tall—making it the tallest flowering plant on Earth.",
+    funFact: "Named 'Centurion', the tallest living Mountain Ash in Tasmania stands 100.5 meters tall, making it the tallest flowering plant on Earth.",
     adaptations: { cold: 52, heat: 58, altitudeOrWind: 70, droughtOrScarcity: 42 },
     treeVisuals: {
       canopyShape: "columnar",
@@ -741,7 +741,7 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Powdery blue-silver coin leaves paired with shaggy rust-red bark",
     whyItDiverged:
-      "Growing across dry New South Wales tablelands, it retains its round stem-clasping juvenile leaves far into adulthood—coating them in a powdery blue-silver wax that reflects harsh Australian sunlight and cuts water loss.",
+      "Growing across dry New South Wales tablelands, it retains its round stem-clasping juvenile leaves far into adulthood, coating them in a powdery blue-silver wax that reflects harsh Australian sunlight and cuts water loss.",
     visualClues: [
       "Distinctive round silvery-blue 'coin' leaves threaded tightly along stems",
       "Thick shaggy reddish-brown fibrous bark contrasting with powdery silver foliage",
@@ -787,7 +787,7 @@ export const TREE_SPECIES: SpeciesEntry[] = [
       "Broad irregular sprawling crown hanging over dry creekbeds and billabongs",
       "Long weeping slender olive-green lance leaves",
     ],
-    funFact: "River Red Gums sometimes self-prune entire massive branches cleanly during extreme drought to save water—earning the nickname 'widow-maker'.",
+    funFact: "River Red Gums sometimes self-prune entire massive branches cleanly during extreme drought to save water, earning the nickname 'widow-maker'.",
     adaptations: { cold: 40, heat: 94, altitudeOrWind: 62, droughtOrScarcity: 90 },
     treeVisuals: {
       canopyShape: "vase-spreading",
@@ -823,7 +823,7 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "EN",
     variationTagline: "Madagascar's iconic smooth cylinder monoliths of the Avenue of the Baobabs",
     whyItDiverged:
-      "Endemic exclusively to southwestern Madagascar, it grows far taller and straighter than mainland baobabs—lifting a smooth reddish-grey cylindrical water tower 25–30 m straight up to a flat horizontal tuft of branches.",
+      "Endemic exclusively to southwestern Madagascar, it grows far taller and straighter than mainland baobabs, lifting a smooth reddish-grey cylindrical water tower 25–30 m straight up to a flat horizontal tuft of branches.",
     visualClues: [
       "Towering smooth cylindrical reddish-grey trunk with almost no lower branches",
       "Flat horizontal starburst crown perched right on the very top",
@@ -863,7 +863,7 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Colossal 11-meter-wide 'upside-down tree' storing 100,000 liters of water",
     whyItDiverged:
-      "Across dry sub-Saharan African savannas, multiple fused stems swell into an immense elephant-hide barrel that expands during monsoon rains and shrinks during drought—bare root-like twigs crowning the top for most of the year.",
+      "Across dry sub-Saharan African savannas, multiple fused stems swell into an immense elephant-hide barrel that expands during monsoon rains and shrinks during drought, bare root-like twigs crowning the top for most of the year.",
     visualClues: [
       "Immensely wide, bulbous, silvery-grey trunk that looks like folded elephant skin",
       "Gnarled bare branches resembling roots sticking into the sky ('upside-down tree')",
@@ -903,13 +903,13 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Squat teapot-bellied dwarf baobab of Madagascar's spiny desert",
     whyItDiverged:
-      "Endemic to Madagascar's arid spiny forests, this is the smallest Malagasy baobab—trading skyscraper height for a comical swollen bottle-belly narrower at the neck beneath a bright copper-red papery bark.",
+      "Endemic to Madagascar's arid spiny forests, this is the smallest Malagasy baobab, trading skyscraper height for a comical swollen bottle-belly narrower at the neck beneath a bright copper-red papery bark.",
     visualClues: [
       "Short squat bottle-shaped trunk (often just 5–12 m tall) pinching right below the crown",
       "Reddish-brown bark peeling in tiny flakes",
       "Bright yellow-orange nocturnal blooms instead of white",
     ],
-    funFact: "Its Malagasy name 'Fony' reflects its plump bottle silhouette—sometimes wider at the waist than a small room while barely taller than a house.",
+    funFact: "Its Malagasy name 'Fony' reflects its plump bottle silhouette, sometimes wider at the waist than a small room while barely taller than a house.",
     adaptations: { cold: 10, heat: 98, altitudeOrWind: 60, droughtOrScarcity: 99 },
     treeVisuals: {
       canopyShape: "bottle",
@@ -943,7 +943,7 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Kimberley Outback bottle-tree isolated across the Indian Ocean",
     whyItDiverged:
-      "The only baobab species native outside Africa and Madagascar—believed to have floated as buoyant seed pods across the Indian Ocean to northwest Australia's Kimberley sandstone ranges, evolving a swollen grey bottle silhouette.",
+      "The only baobab species native outside Africa and Madagascar, believed to have floated as buoyant seed pods across the Indian Ocean to northwest Australia's Kimberley sandstone ranges, evolving a swollen grey bottle silhouette.",
     visualClues: [
       "Swollen flask- or gourd-shaped pale grey trunk set against red Outback earth",
       "Bare tangled silhouette during the dry season, bursting into lush green for the Wet",
@@ -985,7 +985,7 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Japan's classic spring cloud of blush-white five-petaled sakura",
     whyItDiverged:
-      "Created as a natural/cultivated hybrid in Edo-period Japan and cloned across the entire country, nearly all Yoshino trees are genetically identical—causing whole cities to burst into pale blush blossoms in perfect unison before leaves even appear.",
+      "Created as a natural/cultivated hybrid in Edo-period Japan and cloned across the entire country, nearly all Yoshino trees are genetically identical, causing whole cities to burst into pale blush blossoms in perfect unison before leaves even appear.",
     visualClues: [
       "Billowing clouds of single 5-petaled blush-white blooms opening on bare branches",
       "Wide, spreading graceful dome with glossy horizontal-lenticel grey bark",
@@ -1025,7 +1025,7 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Cascading waterfall curtains of pale-pink blossoms living over 1,000 years",
     whyItDiverged:
-      "A pendulous variation of Japan's long-lived mountain Edo Higan cherry, its slender twigs droop straight toward the ground like willow curtains—turning ancient temple courtyards into shimmering fountains of pink.",
+      "A pendulous variation of Japan's long-lived mountain Edo Higan cherry, its slender twigs droop straight toward the ground like willow curtains, turning ancient temple courtyards into shimmering fountains of pink.",
     visualClues: [
       "Dramatic cascading curtain of slender vertical weeping branches",
       "Tiny star-like pale-to-rose pink flowers carpeting drooping twigs",
@@ -1065,7 +1065,7 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Autumn-and-winter blooming mountain sakura lighting up Himalayan hills",
     whyItDiverged:
-      "Thriving at 1,200–2,400 meters across Nepal and northern India, it flipped the normal cherry calendar—bursting into vivid rose-pink blossoms in late autumn and winter to feed mountain sunbirds and honeybees when little else blooms.",
+      "Thriving at 1,200–2,400 meters across Nepal and northern India, it flipped the normal cherry calendar, bursting into vivid rose-pink blossoms in late autumn and winter to feed mountain sunbirds and honeybees when little else blooms.",
     visualClues: [
       "Vivid rose-pink to crimson bell-like blossoms opening in October–December",
       "Glossy reddish-brown bark peeling in crisp horizontal bands",
@@ -1105,7 +1105,7 @@ export const TREE_SPECIES: SpeciesEntry[] = [
     conservationStatus: "LC",
     variationTagline: "Tall North American timber cherry with 'burnt cornflakes' flaky bark",
     whyItDiverged:
-      "Competing in dense deciduous forests of southern Ontario and the eastern US, this wild cherry grew into a towering 30 m timber giant—hanging bottlebrush racemes of tiny white flowers and dark bitter-sweet berries for woodland birds.",
+      "Competing in dense deciduous forests of southern Ontario and the eastern US, this wild cherry grew into a towering 30 m timber giant, hanging bottlebrush racemes of tiny white flowers and dark bitter-sweet berries for woodland birds.",
     visualClues: [
       "Unmistakable dark flaky scaly bark widely nicknamed 'burnt cornflakes'",
       "Long drooping white bottlebrush flower spikes instead of pink sakura clusters",
@@ -1151,7 +1151,7 @@ export const TREE_SPECIES: SpeciesEntry[] = [
       "Distinctive upright V-shaped vase canopy silhouette",
       "Bronze-copper emerging leaves contrasting against bright pink flowers",
     ],
-    funFact: "Unlike fruiting cherries, Kwanzan blossoms traded their stamens for extra petals—making them dazzlingly full and completely fruitless.",
+    funFact: "Unlike fruiting cherries, Kwanzan blossoms traded their stamens for extra petals, making them dazzlingly full and completely fruitless.",
     adaptations: { cold: 72, heat: 60, altitudeOrWind: 58, droughtOrScarcity: 50 },
     treeVisuals: {
       canopyShape: "vase-spreading",

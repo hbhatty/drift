@@ -88,32 +88,32 @@ export function App() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[var(--bg-page)] text-[var(--text-primary)]">
-      {/* Calm, Bubbly 2-Tab Header */}
-      <header className="sticky top-0 z-40 border-b-2 border-[var(--border-strong)] bg-[var(--bg-surface)]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+      {/* Clean, Airy 2-Tab Header */}
+      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
           <button
             type="button"
             onClick={() => setTab("explore")}
-            className="flex shrink-0 items-center gap-2.5 text-left transition-transform hover:scale-[1.01]"
+            className="flex shrink-0 items-center gap-3 text-left transition-opacity hover:opacity-90"
           >
             <span
-              className="flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-[var(--border-strong)] text-xl shadow-[0_3px_0_var(--shadow-strong)]"
-              style={{ backgroundColor: "var(--accent-primary)" }}
+              className="flex h-9 w-9 items-center justify-center rounded-xl text-lg"
+              style={{ backgroundColor: "var(--accent-soft)" }}
             >
               🦦
             </span>
             <div>
-              <div className="font-display text-xl leading-none font-bold text-[var(--text-primary)]">
+              <div className="font-display text-lg leading-none font-bold text-[var(--text-primary)]">
                 {APP_NAME}
               </div>
-              <div className="hidden text-[11px] font-bold text-[var(--text-muted)] sm:block">
+              <div className="hidden text-xs text-[var(--text-muted)] sm:block">
                 {APP_TAGLINE}
               </div>
             </div>
           </button>
 
-          <div className="flex items-center gap-2">
-            <nav aria-label="Main navigation" className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2.5">
+            <nav aria-label="Main navigation" className="flex items-center gap-1">
               {navItems.map((item) => {
                 const active = tab === item.id;
                 return (
@@ -130,10 +130,10 @@ export function App() {
                           }
                         : undefined
                     }
-                    className={`flex items-center gap-1.5 rounded-2xl border-2 px-4 py-1.5 text-xs font-extrabold transition-all sm:text-sm ${
+                    className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
                       active
-                        ? "border-[var(--border-strong)] shadow-[0_3px_0_var(--shadow-strong)]"
-                        : "border-transparent text-[var(--text-secondary)] hover:border-[var(--border-subtle)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]"
+                        ? ""
+                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     <span>{item.emoji}</span>
@@ -151,16 +151,16 @@ export function App() {
                 darkMode ? "Switch to light mode" : "Switch to dark mode"
               }
               title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
-              className="btn-push flex h-9 items-center gap-1.5 rounded-xl bg-[var(--bg-muted)] px-2.5 text-xs font-extrabold text-[var(--text-primary)]"
+              className="flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-muted)]"
             >
               {darkMode ? (
                 <>
-                  <Sun className="h-4 w-4 text-[var(--accent-warm)]" />
+                  <Sun className="h-3.5 w-3.5 text-[var(--accent-warm)]" />
                   <span className="hidden sm:inline">Light</span>
                 </>
               ) : (
                 <>
-                  <Moon className="h-4 w-4" />
+                  <Moon className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">Dark</span>
                 </>
               )}
@@ -170,7 +170,7 @@ export function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-7">
+      <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
         {tab === "explore" && (
           <SpreadExplorerView
             onSelectSpecies={handleSelectSpecies}
@@ -188,9 +188,9 @@ export function App() {
       </main>
 
       {/* Clean Footer */}
-      <footer className="mt-12 border-t-2 border-[var(--border-strong)] bg-[var(--bg-surface)] py-5 text-center text-xs font-semibold text-[var(--text-muted)]">
-        <div className="mx-auto max-w-6xl px-4">
-          🦦 {APP_NAME} — {ALL_SPECIES.length} species &amp; variations across{" "}
+      <footer className="mt-16 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-6 text-center text-xs text-[var(--text-muted)]">
+        <div className="mx-auto max-w-6xl px-5">
+          🦦 {APP_NAME}: {ALL_SPECIES.length} species &amp; variations across{" "}
           {FAMILIES.length} animal &amp; tree lineages · Photos from Wikimedia
           Commons · Taxonomy links to IUCN &amp; GBIF
         </div>
@@ -199,11 +199,8 @@ export function App() {
       {/* Living Species Modal */}
       <SpeciesDetailModal
         species={selectedSpecies}
-        isCompared={false}
         onClose={() => setSelectedSpecies(null)}
         onSelectSpecies={handleSelectSpecies}
-        onToggleCompare={() => {}}
-        onOpenCountryInAtlas={() => setSelectedSpecies(null)}
       />
 
       {/* Extinct Specimen Modal */}
