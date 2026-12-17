@@ -216,6 +216,16 @@ export const ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
             headline: "Lanky shaggy grassland frame",
             whyEvolved: "Built to trek dry Indian forests raiding scattered termite mounds and carrying cubs on its back.",
           },
+          {
+            speciesId: "american-black-bear",
+            headline: "Agile 135 kg woodland climber (no shoulder hump)",
+            whyEvolved: "Staying lighter than grizzlies lets it sprint straight up pine trunks to dodge predators and raid canopy mast.",
+          },
+          {
+            speciesId: "asiatic-black-bear",
+            headline: "Muscular upper-body mountain climber",
+            whyEvolved: "Powerful forequarters carry it high into Himalayan and Japanese oak trees to build leafy feeding platforms.",
+          },
         ],
       },
       {
@@ -256,6 +266,16 @@ export const ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
             speciesId: "spectacled-bear",
             headline: "Short powerful bromeliad-chewing face",
             whyEvolved: "Last living short-faced bear; strong jaws strip tough Andean palm hearts and cacti.",
+          },
+          {
+            speciesId: "american-black-bear",
+            headline: "Straight Roman-nose generalist muzzle",
+            whyEvolved: "Flexible lips pluck tiny wild blueberries delicately while strong jaws crack acorns and rotten logs for grubs.",
+          },
+          {
+            speciesId: "asiatic-black-bear",
+            headline: "Big satellite ears & nut-crushing jaws",
+            whyEvolved: "Large rounded ears detect threats in dense mountain forests while broad molars crush oak acorns and beechnuts.",
           },
         ],
       },
@@ -298,6 +318,16 @@ export const ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
             headline: "Silver-frosted ('grizzled') alpine coat",
             whyEvolved: "Dense underfur insulates through Canadian winters while pale tips blend into rocky mountain slopes.",
           },
+          {
+            speciesId: "american-black-bear",
+            headline: "Jet-black, cinnamon, or rare white Spirit Bear coat",
+            whyEvolved: "Coat color matches local shade: black in dense eastern woods, lighter cinnamon in open western sun, and white on misty BC salmon rivers.",
+          },
+          {
+            speciesId: "asiatic-black-bear",
+            headline: "Bright white 'moon' chest crescent + fluffy neck ruff",
+            whyEvolved: "The stark chest V breaks up its silhouette when standing upright and thick neck fur cushions bites from rival bears and tigers.",
+          },
         ],
       },
       {
@@ -338,6 +368,16 @@ export const ANIMAL_ANATOMY: FamilyAnatomySpec[] = [
             speciesId: "spectacled-bear",
             headline: "Flexible tree-gripping Andean paws",
             whyEvolved: "Clambers effortlessly up moss-slick cloud-forest trunks to weave treetop nests.",
+          },
+          {
+            speciesId: "american-black-bear",
+            headline: "Short tightly curved tree-sprinting claws",
+            whyEvolved: "Acts like built-in climbing hooks so cubs and adults can scramble straight up vertical pine bark in seconds.",
+          },
+          {
+            speciesId: "asiatic-black-bear",
+            headline: "Strong hooked canopy-foraging claws",
+            whyEvolved: "Grips steep monsoon-forest oak branches and tears open mountain logs for grubs and wild hives.",
           },
         ],
       },

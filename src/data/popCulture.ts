@@ -20,6 +20,33 @@ export function getCharacterImagePath(characterId: string): string | null {
 }
 
 export const POP_CULTURE_BY_SPECIES: Record<string, PopCultureCharacter[]> = {
+  // ======================== OTTERS ========================
+  "sea-otter": [
+    {
+      id: "pascal-otter",
+      character: "Pascal",
+      work: "Animal Crossing",
+      medium: "Game",
+      note: "Chill scallop-loving sea otter who floats on his back dropping deep shower thoughts.",
+    },
+    {
+      id: "oshawott",
+      character: "Oshawott",
+      work: "Pokémon",
+      medium: "Anime",
+      note: "Water-type starter carrying a scallop shell right on its belly like a real sea otter's rock anvil.",
+    },
+  ],
+  "north-american-river-otter": [
+    {
+      id: "lylla-otter",
+      character: "Lylla",
+      work: "Guardians of the Galaxy Vol. 3",
+      medium: "Movie",
+      note: "Heartbreakingly loyal cybernetic river otter and Rocket's closest friend.",
+    },
+  ],
+
   // ======================== FOXES ========================
   "red-fox": [
     {

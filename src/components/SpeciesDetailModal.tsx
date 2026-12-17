@@ -1,4 +1,4 @@
-import { Check, ExternalLink, X } from "lucide-react";
+import { ExternalLink, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   ALL_SPECIES,
@@ -12,7 +12,6 @@ import {
 } from "../data";
 import type { SpeciesEntry } from "../types";
 import { formatCoordinates } from "../utils/geo";
-import { evaluateLivingPower } from "../utils/powerRanking";
 import {
   AdaptationMeters,
   LeafShapeGlyph,
@@ -37,14 +36,10 @@ type SeasonKey = "spring" | "summer" | "autumn" | "winter";
 
 export function SpeciesDetailModal({
   species,
-  isCompared,
   onClose,
   onSelectSpecies,
-  onToggleCompare,
   onOpenCountryInAtlas,
   onOpenParts,
-  onOpenRankings,
-  onOpenTimeline,
 }: SpeciesDetailModalProps) {
   const [season, setSeason] = useState<SeasonKey>("autumn");
   const [selectedPartId, setSelectedPartId] = useState<string>("");
@@ -69,7 +64,6 @@ export function SpeciesDetailModal({
   const biome = BIOMES[species.biome];
   const conservation = CONSERVATION_LABELS[species.conservationStatus];
   const isTree = species.domain === "tree";
-  const power = evaluateLivingPower(species);
   const evolutionTimeline = getEvolutionTimeline(species.familyId);
 
   const countryNeighbors = ALL_SPECIES.filter(
@@ -147,36 +141,40 @@ export function SpeciesDetailModal({
                 {family?.name} · {primaryCountry?.name} ({formatCoordinates(species.coordinates)}) ·{" "}
                 {biome.label} · {conservation.label}
               </div>
-              <h2 className="font-display mt-1 text-3xl font-normal text-[var(--text-primary)] sm:text-4xl">
+              <h2 className="font-display mt-1 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
                 {species.name}
               </h2>
               <p className="font-display text-sm italic text-[var(--text-muted)]">
                 {species.scientificName}
+                {species.parentSpeciesNote ? ` · ${species.parentSpeciesNote}` : ""}
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
-              {onOpenRankings && (
-                <button
-                  type="button"
-                  onClick={() => onOpenRankings(species.familyId)}
-                  className="rounded-md border border-[var(--border-subtle)] px-3 py-1.5 font-mono-data text-xs text-[var(--text-primary)] hover:border-[var(--border-strong)]"
-                >
-                  Power {power.overall} ({power.tier}) →
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => onToggleCompare(species.id)}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
-                  isCompared
-                    ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-page)]"
-                    : "border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
-                }`}
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={`https://www.iucnredlist.org/search?query=${encodeURIComponent(species.scientificName)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2.5 py-1.5 text-xs font-bold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
               >
-                {isCompared && <Check className="h-3.5 w-3.5" />}
-                {isCompared ? "Comparing" : "+ Compare"}
-              </button>
+                IUCN Red List <ExternalLink className="h-3 w-3" />
+              </a>
+              <a
+                href={`https://www.gbif.org/species/search?q=${encodeURIComponent(species.scientificName)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2.5 py-1.5 text-xs font-bold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+              >
+                GBIF <ExternalLink className="h-3 w-3" />
+              </a>
+              <a
+                href={`https://en.wikipedia.org/wiki/${encodeURIComponent(species.wikiTitle)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2.5 py-1.5 text-xs font-bold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+              >
+                Wikipedia <ExternalLink className="h-3 w-3" />
+              </a>
             </div>
           </div>
 
@@ -194,23 +192,14 @@ export function SpeciesDetailModal({
             {evolutionTimeline && (
               <div className="rounded-2xl border-2 border-[var(--border-strong)] bg-[var(--bg-muted)] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[#d1fae5] px-2.5 py-0.5 text-[11px] font-extrabold text-[#065f46]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--accent-soft-text)]">
                     🕰️ {family?.name} Evolution &amp; 100–200 Years Ago
                   </span>
-                  {onOpenTimeline && (
-                    <button
-                      type="button"
-                      onClick={() => onOpenTimeline(species.familyId)}
-                      className="text-xs font-extrabold text-[#059669] hover:underline"
-                    >
-                      Open 4-Era Time Machine →
-                    </button>
-                  )}
                 </div>
 
                 <div className="mt-3 grid gap-2.5 text-xs sm:grid-cols-3">
                   <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5">
-                    <div className="font-mono-data text-[10px] font-bold text-[#8b5cf6] uppercase">
+                    <div className="font-mono-data text-[10px] font-bold text-[var(--accent-primary)] uppercase">
                       🦴 {evolutionTimeline.stages[0].timeBadge}
                     </div>
                     <div className="mt-0.5 font-extrabold text-[var(--text-primary)]">
@@ -222,7 +211,7 @@ export function SpeciesDetailModal({
                   </div>
 
                   <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5">
-                    <div className="font-mono-data text-[10px] font-bold text-[#d97706] uppercase">
+                    <div className="font-mono-data text-[10px] font-bold text-[var(--accent-warm)] uppercase">
                       📜 100–200 Years Ago
                     </div>
                     <p className="mt-1 text-[11px] leading-snug text-[var(--text-primary)]">
@@ -231,7 +220,7 @@ export function SpeciesDetailModal({
                   </div>
 
                   <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5">
-                    <div className="font-mono-data text-[10px] font-bold text-[#059669] uppercase">
+                    <div className="font-mono-data text-[10px] font-bold text-[var(--accent-primary)] uppercase">
                       ⚡ Live Evolution Today
                     </div>
                     <div className="mt-0.5 font-extrabold text-[var(--text-primary)]">

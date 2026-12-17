@@ -1,6 +1,8 @@
 import type { LineageEvolutionTimeline } from "../types";
+import { OTTER_EVOLUTION_TIMELINE } from "./ottersAndAudit";
 
 export const EVOLUTION_TIMELINES: LineageEvolutionTimeline[] = [
+  OTTER_EVOLUTION_TIMELINE,
   // ======================== 1. BEARS ========================
   {
     familyId: "bears",

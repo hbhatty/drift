@@ -1,4 +1,139 @@
 {
+  "sea-otter": {
+    "imagePath": "/images/species/sea-otter.jpg",
+    "sourceTitle": "Sea_otter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sea_Otter_(Enhydra_lutris)_(25169790524)_crop.jpg",
+    "author": "Marshal Hedin from San Diego",
+    "license": "CC BY-SA 2.0",
+    "width": 922,
+    "height": 843
+  },
+  "giant-otter": {
+    "imagePath": "/images/species/giant-otter.jpg",
+    "sourceTitle": "Giant_otter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giant_otters_(Pteronura_brasiliensis).jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 640
+  },
+  "eurasian-otter": {
+    "imagePath": "/images/species/eurasian-otter.jpg",
+    "sourceTitle": "Eurasian_otter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fischotter,_Lutra_Lutra.JPG",
+    "author": "Bernard Landgraf",
+    "license": "CC BY-SA 3.0",
+    "width": 908,
+    "height": 497
+  },
+  "north-american-river-otter": {
+    "imagePath": "/images/species/north-american-river-otter.jpg",
+    "sourceTitle": "North_American_river_otter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Northern_River_Otter_on_Seedskadee_NWR_(22802102984).jpg",
+    "author": "USFWS Mountain-Prairie",
+    "license": "Public domain",
+    "width": 960,
+    "height": 650
+  },
+  "asian-small-clawed-otter": {
+    "imagePath": "/images/species/asian-small-clawed-otter.jpg",
+    "sourceTitle": "Asian_small-clawed_otter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Otter_-_melbourne_zoo.jpg",
+    "author": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Canon 70-200mm f/2.8 L",
+    "license": "GFDL 1.2",
+    "width": 960,
+    "height": 640
+  },
+  "african-clawless-otter": {
+    "imagePath": "/images/species/african-clawless-otter.jpg",
+    "sourceTitle": "African_clawless_otter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aonyx_capensis,_male,_Shamvura.jpg",
+    "author": "Mark Paxton of Shamvura Camp, Namibia, who releases it under the licenses below.",
+    "license": "CC BY-SA 3.0",
+    "width": 800,
+    "height": 600
+  },
+  "congo-clawless-otter": {
+    "imagePath": "/images/species/congo-clawless-otter.jpg",
+    "sourceTitle": "Congo_clawless_otter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mazu_from_Congo.jpg",
+    "author": "IOSF1957",
+    "license": "CC BY-SA 3.0",
+    "width": 338,
+    "height": 450
+  },
+  "smooth-coated-otter": {
+    "imagePath": "/images/species/smooth-coated-otter.jpg",
+    "sourceTitle": "Smooth-coated_otter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Smooth-coated_otter_(Lutrogale_perspicillata)_Kota_Kinabatangan.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 640
+  },
+  "hairy-nosed-otter": {
+    "imagePath": "/images/species/hairy-nosed-otter.jpg",
+    "sourceTitle": "Hairy-nosed_otter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Otter_from_Cambodia.jpg",
+    "author": "IOSF1957",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 1445
+  },
+  "spotted-necked-otter": {
+    "imagePath": "/images/species/spotted-necked-otter.jpg",
+    "sourceTitle": "Spotted-necked_otter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spotted-necked_otter_1.jpg",
+    "author": "derekkeats",
+    "license": "CC BY-SA 2.0",
+    "width": 960,
+    "height": 695
+  },
+  "neotropical-otter": {
+    "imagePath": "/images/species/neotropical-otter.jpg",
+    "sourceTitle": "Neotropical_otter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lontra_longicaudis_4.jpeg",
+    "author": "© 2006 Carla Antonini",
+    "license": "CC BY-SA 2.5 ar",
+    "width": 960,
+    "height": 720
+  },
+  "marine-otter": {
+    "imagePath": "/images/species/marine-otter.jpg",
+    "sourceTitle": "Marine_otter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marine_otter_(Lontra_felina)_Chiloe.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "width": 960,
+    "height": 640
+  },
+  "southern-river-otter": {
+    "imagePath": "/images/species/southern-river-otter.jpg",
+    "sourceTitle": "Southern_river_otter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Southern_River_Otter.jpg",
+    "author": "Henrik Kibak",
+    "license": "CC BY 4.0",
+    "width": 500,
+    "height": 318
+  },
+  "american-black-bear": {
+    "imagePath": "/images/species/american-black-bear.jpg",
+    "sourceTitle": "American_black_bear",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:01_Schwarzb%C3%A4r.jpg",
+    "author": "Diginatur",
+    "license": "CC BY-SA 3.0",
+    "width": 427,
+    "height": 578
+  },
+  "asiatic-black-bear": {
+    "imagePath": "/images/species/asiatic-black-bear.jpg",
+    "sourceTitle": "Asian_black_bear",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ursus_thibetanus_3_(Wroclaw_zoo).JPG",
+    "author": "Guérin Nicolas (messages)",
+    "license": "CC BY-SA 3.0",
+    "width": 960,
+    "height": 1280
+  },
   "fennec-fox": {
     "imagePath": "/images/species/fennec-fox.jpg",
     "sourceTitle": "Fennec_fox",

@@ -3,6 +3,17 @@ import type { FamilyGroup } from "../types";
 export const FAMILIES: FamilyGroup[] = [
   // ANIMAL FAMILIES
   {
+    id: "otters",
+    name: "Otters",
+    scientificGroup: "Subfamily Lutrinae",
+    domain: "animal",
+    tagline:
+      "All 13 living species—from rock-using Pacific Sea Otters to 1.8 m Amazon Giant Otters",
+    evolutionaryStory:
+      "Starting as slender Eurasian river weasels, otters radiated across five continents—evolving 1M-hair/sq-in marine fur, unwebbed crab-feeling hands, and cooperative Amazon pack giants.",
+    accentColor: "#0f766e",
+  },
+  {
     id: "foxes",
     name: "Foxes",
     scientificGroup: "Vulpes & Urocyon",

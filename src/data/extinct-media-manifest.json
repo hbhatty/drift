@@ -1,4 +1,10 @@
 {
+  "ext-japanese-river-otter": {
+    "imagePath": "/images/extinct/ext-japanese-river-otter.jpg",
+    "author": "KKPCW",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lutra_nippon.jpg"
+  },
   "ext-patagonian-giant-fox": {
     "imagePath": "/images/extinct/ext-patagonian-giant-fox.jpg",
     "author": "Juandertal",

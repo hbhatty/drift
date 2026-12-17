@@ -16,6 +16,11 @@ import {
   getCharacterImagePath,
   getPopCultureForSpecies,
 } from "./popCulture";
+import {
+  LINEAGE_AUDIT_BY_FAMILY_ID,
+  LINEAGE_AUDIT_LIST,
+  getLineageAudit,
+} from "./ottersAndAudit";
 import { COMPARISON_PRESETS } from "./presets";
 import { TREE_SPECIES } from "./trees";
 
@@ -60,9 +65,12 @@ export {
   EVOLUTION_TIMELINES,
   EXTINCT_SPECIES,
   FAMILIES,
+  LINEAGE_AUDIT_BY_FAMILY_ID,
+  LINEAGE_AUDIT_LIST,
   POP_CULTURE_BY_SPECIES,
   TREE_SPECIES,
   getCharacterImagePath,
   getEvolutionTimeline,
+  getLineageAudit,
   getPopCultureForSpecies,
 };

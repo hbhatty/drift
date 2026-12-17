@@ -118,6 +118,19 @@ function AnatomyPlateSvg({
         </g>
       )}
 
+      {type === "otter" && (
+        <g stroke={stroke} strokeWidth="1.8" fill={fill} strokeLinejoin="round">
+          <circle cx="54" cy="70" r="15" />
+          <circle cx="48" cy="56" r="4" />
+          <circle cx="62" cy="57" r="4" />
+          <path d="M36 73 Q42 78 48 75" fill="none" strokeWidth="1.4" />
+          <path d="M64 68 C94 64 134 68 158 84 C166 96 164 114 148 122 L76 122 C62 116 56 96 64 68 Z" />
+          <path d="M156 96 C182 96 206 106 218 118 C206 126 182 126 156 116 Z" />
+          <path d="M78 120 L74 156 L86 158 L90 120 Z" />
+          <path d="M132 122 L128 156 L142 158 L146 122 Z" />
+        </g>
+      )}
+
       {type === "croc" && (
         <g stroke={stroke} strokeWidth="1.6" fill={fill} strokeLinejoin="round">
           {/* Long jaws */}
@@ -273,24 +286,21 @@ export function AnatomyExplorer({
   const activePart =
     spec.parts.find((p) => p.id === activePartId) ?? spec.parts[0];
   const theme = getLineageTheme(spec.familyId);
-  const accent = theme.color;
+  const accent = "#0f766e";
 
   if (!activePart) return null;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[0.95fr_1.35fr]">
-      {/* LEFT: Bubbly Toy Diagram with Tactile Clickable Hotspots */}
-      <div className="bubbly-card flex flex-col justify-between p-5">
+    <div className="grid items-start gap-6 lg:grid-cols-[0.95fr_1.35fr]">
+      {/* LEFT: Bubbly Diagram with Clickable Hotspots */}
+      <div className="bubbly-card flex flex-col p-5 lg:sticky lg:top-20">
         <div>
           <div className="flex items-center justify-between gap-2">
             <span className="font-display text-lg font-bold text-[var(--text-primary)]">
-              {theme.emoji} Tap a numbered part!
+              {theme.emoji} Tap a body part
             </span>
-            <span
-              className="rounded-xl border-2 border-[#1b1826] px-2.5 py-0.5 text-[11px] font-extrabold text-white"
-              style={{ backgroundColor: accent }}
-            >
-              {spec.parts.length} Hotspots
+            <span className="rounded-xl border border-[var(--border-subtle)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--accent-soft-text)]">
+              {spec.parts.length} parts
             </span>
           </div>
           <p className="mt-1 text-xs font-semibold text-[var(--text-secondary)]">
@@ -314,21 +324,35 @@ export function AnatomyExplorer({
                 className="group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none"
               >
                 <span
-                  style={isActive ? { backgroundColor: accent } : undefined}
-                  className={`flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#1b1826] font-display text-sm font-bold shadow-[0_3px_0_#1b1826] transition-transform ${
+                  style={
                     isActive
-                      ? "scale-115 text-white"
-                      : "bg-white text-[#1b1826] hover:scale-110 hover:bg-[#facc15]"
+                      ? {
+                          backgroundColor: "var(--accent-primary)",
+                          color: "var(--accent-primary-text)",
+                        }
+                      : undefined
+                  }
+                  className={`flex h-9 w-9 items-center justify-center rounded-full border-2 border-[var(--border-strong)] font-display text-sm font-bold shadow-[0_3px_0_var(--shadow-strong)] transition-transform ${
+                    isActive
+                      ? "scale-110"
+                      : "bg-[var(--bg-surface)] text-[var(--text-primary)] hover:scale-105"
                   }`}
                 >
                   {idx + 1}
                 </span>
                 <span
-                  style={isActive ? { backgroundColor: accent } : undefined}
-                  className={`pointer-events-none absolute top-full left-1/2 mt-1 -translate-x-1/2 rounded-xl border-2 border-[#1b1826] px-2.5 py-0.5 text-[11px] font-extrabold whitespace-nowrap shadow-[0_2px_0_#1b1826] ${
+                  style={
                     isActive
-                      ? "text-white"
-                      : "bg-white text-[#1b1826]"
+                      ? {
+                          backgroundColor: "var(--accent-primary)",
+                          color: "var(--accent-primary-text)",
+                        }
+                      : undefined
+                  }
+                  className={`pointer-events-none absolute top-full left-1/2 mt-1 -translate-x-1/2 rounded-xl border border-[var(--border-strong)] px-2.5 py-0.5 text-[11px] font-extrabold whitespace-nowrap shadow-[0_2px_0_var(--shadow-strong)] ${
+                    isActive
+                      ? ""
+                      : "bg-[var(--bg-surface)] text-[var(--text-primary)]"
                   }`}
                 >
                   {part.label}
@@ -338,7 +362,7 @@ export function AnatomyExplorer({
           })}
         </div>
 
-        {/* Big Tactile Part Buttons */}
+        {/* Clean Part Buttons */}
         <div className="grid grid-cols-2 gap-2">
           {spec.parts.map((part, idx) => {
             const isActive = part.id === activePart.id;
@@ -347,14 +371,21 @@ export function AnatomyExplorer({
                 key={part.id}
                 type="button"
                 onClick={() => setActivePartId(part.id)}
-                style={isActive ? { backgroundColor: accent } : undefined}
+                style={
+                  isActive
+                    ? {
+                        backgroundColor: "var(--accent-primary)",
+                        color: "var(--accent-primary-text)",
+                      }
+                    : undefined
+                }
                 className={`btn-push flex items-center gap-2 rounded-2xl px-3 py-2 text-left text-xs font-extrabold ${
                   isActive
-                    ? "text-white"
+                    ? ""
                     : "bg-[var(--bg-surface)] text-[var(--text-primary)]"
                 }`}
               >
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#1b1826] bg-white font-display text-[11px] text-[#1b1826]">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] font-display text-[11px] text-[var(--text-primary)]">
                   {idx + 1}
                 </span>
                 <span className="truncate">{part.label}</span>
@@ -364,14 +395,17 @@ export function AnatomyExplorer({
         </div>
       </div>
 
-      {/* RIGHT: Bouncy Evolution Cards */}
+      {/* RIGHT: Clean Evolution Cards */}
       <div className="bubbly-card flex flex-col p-5 sm:p-6">
         <div className="border-b-2 border-[var(--border-subtle)] pb-4">
           <span
-            className="inline-block rounded-xl border-2 border-[#1b1826] px-3 py-0.5 text-xs font-extrabold text-white shadow-[0_2px_0_#1b1826]"
-            style={{ backgroundColor: accent }}
+            className="inline-block rounded-xl border border-[var(--border-strong)] px-3 py-0.5 text-xs font-extrabold"
+            style={{
+              backgroundColor: "var(--accent-soft)",
+              color: "var(--accent-soft-text)",
+            }}
           >
-            ✨ {activePart.label}
+            🔍 {activePart.label}
           </span>
           <h2 className="font-display mt-2.5 text-2xl font-bold text-[var(--text-primary)]">
             {activePart.principleTitle}
@@ -422,7 +456,7 @@ export function AnatomyExplorer({
 
                 <div
                   className="mt-2.5 text-xs font-extrabold"
-                  style={{ color: accent }}
+                  style={{ color: "var(--accent-primary)" }}
                 >
                   {v.headline}
                 </div>

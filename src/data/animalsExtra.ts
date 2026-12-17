@@ -1133,6 +1133,8 @@ export const EXTRA_ANIMAL_SPECIES: SpeciesEntry[] = [
       diet: "Wild palms, rainforest bananas, ginger stems, and river reeds",
     },
     wikiTitle: "Borneo_elephant",
+    taxonomicRank: "subspecies",
+    parentSpeciesNote: "Island subspecies of Asian Elephant (Elephas maximus borneensis)",
   },
 
   // ======================== APES & PRIMATES (6) ========================

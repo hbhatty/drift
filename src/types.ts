@@ -43,7 +43,8 @@ export type SilhouetteGroup =
   | "eagle"
   | "snake"
   | "elephant"
-  | "primate";
+  | "primate"
+  | "otter";
 
 export type ConservationStatus = "LC" | "NT" | "VU" | "EN" | "CR";
 
@@ -123,6 +124,23 @@ export interface SpeciesEntry {
   animalVisuals?: AnimalVisuals;
   wikiTitle: string;
   imageObjectPosition?: string;
+  taxonomicRank?: "species" | "subspecies";
+  parentSpeciesNote?: string;
+}
+
+export interface LineageAuditInfo {
+  familyId: string;
+  originCoords: [number, number]; // [lng, lat]
+  originRegion: string;
+  ancestorName: string;
+  ancestorEra: string;
+  ancestorSummary: string;
+  realSpeciesTotal: number;
+  isComplete: boolean;
+  completenessLabel: string;
+  taxonomyNote: string;
+  taxonomySourceLabel: string;
+  taxonomySourceUrl: string;
 }
 
 export interface FamilyGroup {
@@ -259,6 +277,7 @@ export interface FamilyAnatomySpec {
     | "snake"
     | "elephant"
     | "primate"
+    | "otter"
     | "maple"
     | "oak"
     | "pine"

@@ -3,11 +3,11 @@ import { useState } from "react";
 import { getCharacterImagePath, getPopCultureForSpecies } from "../data";
 import type { MediaMedium, PopCultureCharacter } from "../data/popCulture";
 
-const MEDIUM_STYLE: Record<MediaMedium, { bg: string; text: string }> = {
-  Anime: { bg: "#ec4899", text: "#ffffff" },
-  Movie: { bg: "#0077ff", text: "#ffffff" },
-  Series: { bg: "#8b5cf6", text: "#ffffff" },
-  Game: { bg: "#10b981", text: "#ffffff" },
+const MEDIUM_LABEL: Record<MediaMedium, string> = {
+  Anime: "ANIME",
+  Movie: "MOVIE",
+  Series: "SERIES",
+  Game: "GAME",
 };
 
 export function PopCultureStrip({
@@ -24,31 +24,24 @@ export function PopCultureStrip({
   const extra = cast.length - shown.length;
 
   return (
-    <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+    <div className="flex flex-wrap items-center gap-1.5">
       {shown.map((c) => {
-        const st = MEDIUM_STYLE[c.medium];
         const img = getCharacterImagePath(c.id);
         return (
           <span
             key={c.id}
-            className="inline-flex items-center gap-1.5 rounded-2xl border-2 border-[#1b1826] bg-[#fff7ed] py-0.5 pr-2.5 pl-1 text-[11px] font-extrabold text-[#1b1826] shadow-[0_2px_0_#1b1826] dark:bg-[#2a243d] dark:text-white"
+            className="inline-flex items-center gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--accent-warm-soft)] py-0.5 pr-2.5 pl-1 text-[11px] font-extrabold text-[var(--accent-warm-text)]"
           >
             {img && (
               <img
                 src={img}
                 alt={c.character}
                 loading="lazy"
-                className="h-6 w-6 shrink-0 rounded-full border-[1.5px] border-[#1b1826] bg-white object-cover object-top"
+                className="h-6 w-6 shrink-0 rounded-full border border-[var(--border-strong)] bg-white object-cover object-top"
               />
             )}
-            <span
-              className="rounded px-1 py-0.2 text-[9px] font-black uppercase"
-              style={{ backgroundColor: st.bg, color: st.text }}
-            >
-              {c.medium}
-            </span>
             <span>{c.character}</span>
-            <span className="font-semibold opacity-65">({c.work})</span>
+            <span className="font-semibold opacity-75">({c.work})</span>
           </span>
         );
       })}
@@ -70,31 +63,30 @@ export function PopCulturePanel({ speciesId }: { speciesId: string }) {
   const zoomedImg = zoomed ? getCharacterImagePath(zoomed.id) : null;
 
   return (
-    <div className="rounded-2xl border-2 border-[var(--border-strong)] bg-[#fff7ed] p-4 shadow-[0_3px_0_var(--border-strong)] dark:bg-[#262038]">
+    <div className="rounded-2xl border-2 border-[var(--border-strong)] bg-[var(--bg-muted)] p-4">
       <div className="flex items-center justify-between gap-2">
         <span className="font-display text-lg font-bold text-[var(--text-primary)]">
-          🎬 Played By / Famous Characters
+          🎬 Famous Characters
         </span>
-        <span className="rounded-full border border-[#1b1826] bg-[#facc15] px-2.5 py-0.5 text-[10px] font-extrabold text-[#1b1826]">
+        <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--accent-warm-soft)] px-2.5 py-0.5 text-[10px] font-extrabold text-[var(--accent-warm-text)]">
           TAP PIC TO ZOOM
         </span>
       </div>
 
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {cast.map((c) => {
-          const st = MEDIUM_STYLE[c.medium];
           const img = getCharacterImagePath(c.id);
           return (
             <div
               key={c.id}
-              className="flex items-start gap-3 rounded-2xl border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] p-3"
+              className="flex items-start gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3"
             >
               {img && (
                 <button
                   type="button"
                   onClick={() => setZoomed(c)}
                   title={`Zoom ${c.character}`}
-                  className="group relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 border-[var(--border-strong)] bg-[#f8fafc] shadow-[0_2px_0_var(--border-strong)] transition-transform hover:scale-105"
+                  className="group relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 border-[var(--border-strong)] bg-white shadow-[0_2px_0_var(--shadow-strong)] transition-transform hover:scale-105"
                 >
                   <img
                     src={img}
@@ -110,14 +102,11 @@ export function PopCulturePanel({ speciesId }: { speciesId: string }) {
                   <span className="font-display text-base leading-tight font-bold text-[var(--text-primary)]">
                     {c.character}
                   </span>
-                  <span
-                    className="rounded-lg border border-[#1b1826] px-2 py-0.5 text-[10px] font-extrabold uppercase"
-                    style={{ backgroundColor: st.bg, color: st.text }}
-                  >
-                    {c.medium}
+                  <span className="rounded-lg bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-extrabold text-[var(--accent-soft-text)] uppercase">
+                    {MEDIUM_LABEL[c.medium]}
                   </span>
                 </div>
-                <div className="mt-0.5 text-xs font-extrabold text-[var(--accent-warm)]">
+                <div className="mt-0.5 text-xs font-extrabold text-[var(--accent-primary)]">
                   {c.work}
                 </div>
                 <p className="mt-1 text-xs leading-snug font-semibold text-[var(--text-secondary)]">
@@ -143,12 +132,12 @@ export function PopCulturePanel({ speciesId }: { speciesId: string }) {
               type="button"
               onClick={() => setZoomed(null)}
               aria-label="Close character zoom"
-              className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-xl border-2 border-[#1b1826] bg-white text-[#1b1826] hover:bg-[#ffedd5]"
+              className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <div className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border-2 border-[var(--border-strong)] bg-[#f8fafc]">
+            <div className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border-2 border-[var(--border-strong)] bg-white">
               <img
                 src={zoomedImg}
                 alt={`${zoomed.character} (${zoomed.work})`}
@@ -161,17 +150,11 @@ export function PopCulturePanel({ speciesId }: { speciesId: string }) {
                 <h4 className="font-display text-xl font-bold text-[var(--text-primary)]">
                   {zoomed.character}
                 </h4>
-                <span
-                  className="rounded-lg border border-[#1b1826] px-2 py-0.5 text-[10px] font-extrabold uppercase"
-                  style={{
-                    backgroundColor: MEDIUM_STYLE[zoomed.medium].bg,
-                    color: MEDIUM_STYLE[zoomed.medium].text,
-                  }}
-                >
-                  {zoomed.medium}
+                <span className="rounded-lg bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-extrabold text-[var(--accent-soft-text)] uppercase">
+                  {MEDIUM_LABEL[zoomed.medium]}
                 </span>
               </div>
-              <div className="text-xs font-extrabold text-[var(--accent-warm)]">
+              <div className="text-xs font-extrabold text-[var(--accent-primary)]">
                 {zoomed.work}
               </div>
               <p className="mt-1.5 text-xs leading-relaxed font-semibold text-[var(--text-secondary)]">

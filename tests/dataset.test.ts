@@ -16,6 +16,8 @@ import {
   EXTINCT_SPECIES,
   FAMILIES,
   FAMILIES_BY_ID,
+  LINEAGE_AUDIT_BY_FAMILY_ID,
+  LINEAGE_AUDIT_LIST,
   MEDIA_MANIFEST,
   POP_CULTURE_BY_SPECIES,
   SPECIES_BY_ID,
@@ -23,11 +25,15 @@ import {
 } from "../src/data";
 
 describe("WildBranch dataset integrity", () => {
-  it("contains rich animal and tree variations across 19 lineages", () => {
-    expect(FAMILIES.length).toBe(19);
-    expect(ANIMAL_SPECIES.length).toBeGreaterThanOrEqual(70);
+  it("contains rich animal and tree variations across 20 lineages", () => {
+    expect(FAMILIES.length).toBe(20);
+    expect(ANIMAL_SPECIES.length).toBeGreaterThanOrEqual(85);
     expect(TREE_SPECIES.length).toBeGreaterThanOrEqual(25);
     expect(ALL_SPECIES.length).toBe(ANIMAL_SPECIES.length + TREE_SPECIES.length);
+    expect(LINEAGE_AUDIT_LIST).toHaveLength(FAMILIES.length);
+    for (const f of FAMILIES) {
+      expect(LINEAGE_AUDIT_BY_FAMILY_ID[f.id], `Missing audit metadata for ${f.id}`).toBeDefined();
+    }
   });
 
   it("has unique IDs, matching family domains, and valid world-atlas ISO country codes", () => {

@@ -6,6 +6,7 @@ export interface LineageTheme {
 }
 
 export const LINEAGE_THEMES: Record<string, LineageTheme> = {
+  otters: { emoji: "🦦", color: "#0f766e", softBg: "#ccfbf1", shortName: "Otters" },
   bears: { emoji: "🐻", color: "#f59e0b", softBg: "#fef3c7", shortName: "Bears" },
   cats: { emoji: "🦁", color: "#ff5c28", softBg: "#ffedd5", shortName: "Big Cats" },
   sharks: { emoji: "🦈", color: "#0077ff", softBg: "#dbeafe", shortName: "Sharks" },

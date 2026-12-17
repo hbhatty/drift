@@ -188,21 +188,21 @@ export function PlayView({
   if (!session) {
     return (
       <div className="space-y-8">
-        <section
-          className="bubbly-card p-6 text-white"
-          style={{ backgroundColor: "#ec4899" }}
-        >
+        <section className="bubbly-card p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h1 className="font-display text-3xl font-bold drop-shadow-[0_2px_0_rgba(27,24,38,0.3)] sm:text-4xl">
-                🎮 Play &amp; Guess the Species!
+              <span className="inline-block rounded-full bg-[var(--accent-soft)] px-3 py-0.5 text-[11px] font-extrabold text-[var(--accent-soft-text)]">
+                🎮 PLAY &amp; DISCOVER
+              </span>
+              <h1 className="font-display mt-2 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+                Where in the World Did It Evolve?
               </h1>
-              <p className="mt-1 max-w-2xl text-sm font-bold text-white/95">
-                Pinpoint countries on the map, spot sibling variations, or pair animals with trees from the same homeland.
+              <p className="mt-1 max-w-2xl text-sm font-semibold text-[var(--text-secondary)]">
+                Pinpoint native homelands on the world map, spot sibling species, or pair animals with trees from the same region.
               </p>
             </div>
 
-            <div className="flex items-center gap-3 rounded-2xl border-2 border-[#1b1826] bg-white px-4 py-2 font-mono-data text-xs font-extrabold text-[#1b1826] shadow-[0_3px_0_#1b1826]">
+            <div className="flex items-center gap-3 rounded-2xl border-2 border-[var(--border-strong)] bg-[var(--accent-warm-soft)] px-4 py-2 font-mono-data text-xs font-extrabold text-[var(--accent-warm-text)]">
               <span>🏅 {rank.title}</span>
               <span>·</span>
               <span>
@@ -257,37 +257,37 @@ export function PlayView({
           </div>
         </div>
 
-        {/* 3 Bubbly Playable Mode Cards */}
+        {/* 3 Calm Bubbly Playable Mode Cards */}
         <div className="grid gap-5 md:grid-cols-3">
           {[
             {
               mode: "where-in-world" as GameMode,
               emoji: "🗺️",
-              color: "#0077ff",
+              featured: true,
               title: "Where in the World?",
-              subtitle: "Click on the live map",
+              subtitle: "Main map challenge",
               description:
-                "Study a photo of an animal or tree, then click its native country right on the world map!",
+                "Study a photo of an animal or tree and its habitat clues, then click its homeland right on the world map.",
               best: progress.bestScores["where-in-world"],
             },
             {
               mode: "variation-showdown" as GameMode,
-              emoji: "🔥",
-              color: "#ff5c28",
-              title: "Variation Showdown",
-              subtitle: "Same-family photo challenge",
+              emoji: "🦦",
+              featured: false,
+              title: "Sibling Species",
+              subtitle: "Same-family challenge",
               description:
-                "Face 4 variations from the exact same lineage—4 sharks, 4 maples, or 4 bears—and pick the right one!",
+                "Compare 4 species from the exact same lineage—4 otters, 4 bears, or 4 maples—and pick the one that matches the environment.",
               best: progress.bestScores["variation-showdown"],
             },
             {
               mode: "biome-detective" as GameMode,
-              emoji: "🌍",
-              color: "#10b981",
+              emoji: "🌳",
+              featured: false,
               title: "Homeland Pairs",
-              subtitle: "Match animals & trees",
+              subtitle: "Animals & native trees",
               description:
-                "Given an animal from Japan, Canada, or Brazil, spot the native tree that shares its country!",
+                "Given an animal from Canada, Japan, or Brazil, match it with the native tree that evolved in the same country.",
               best: progress.bestScores["biome-detective"],
             },
           ].map((card) => (
@@ -295,37 +295,43 @@ export function PlayView({
               key={card.mode}
               className="bubbly-card flex flex-col justify-between overflow-hidden"
             >
-              <div>
-                <div
-                  className="flex items-center justify-between border-b-[2.5px] border-[var(--border-strong)] px-5 py-3 text-white"
-                  style={{ backgroundColor: card.color }}
-                >
-                  <span className="text-2xl">{card.emoji}</span>
-                  <span className="rounded-full bg-black/20 px-2.5 py-0.5 text-[11px] font-extrabold">
+              <div className="p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[var(--border-strong)] bg-[var(--accent-soft)] text-2xl">
+                    {card.emoji}
+                  </span>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+                      card.featured
+                        ? "bg-[var(--accent-warm-soft)] text-[var(--accent-warm-text)]"
+                        : "bg-[var(--bg-muted)] text-[var(--text-secondary)]"
+                    }`}
+                  >
                     {card.subtitle}
                   </span>
                 </div>
-                <div className="p-5">
-                  <h2 className="font-display text-2xl font-bold text-[var(--text-primary)]">
-                    {card.title}
-                  </h2>
-                  <p className="mt-2 text-sm leading-snug font-semibold text-[var(--text-secondary)]">
-                    {card.description}
-                  </p>
-                </div>
+                <h2 className="font-display mt-4 text-2xl font-bold text-[var(--text-primary)]">
+                  {card.title}
+                </h2>
+                <p className="mt-2 text-sm leading-snug font-semibold text-[var(--text-secondary)]">
+                  {card.description}
+                </p>
               </div>
 
-              <div className="flex items-center justify-between border-t-2 border-[var(--border-subtle)] px-5 py-3.5">
+              <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-muted)]/60 px-5 py-3.5">
                 <span className="font-mono-data text-xs font-extrabold text-[var(--text-muted)]">
                   Best: {card.best > 0 ? `${card.best}` : "—"}
                 </span>
                 <button
                   type="button"
                   onClick={() => startMode(card.mode)}
-                  style={{ backgroundColor: card.color }}
-                  className="btn-push inline-flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-extrabold text-white"
+                  style={{
+                    backgroundColor: "var(--accent-primary)",
+                    color: "var(--accent-primary-text)",
+                  }}
+                  className="btn-push inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold"
                 >
-                  Play Now
+                  Play
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>

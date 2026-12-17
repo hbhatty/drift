@@ -1,5 +1,6 @@
 import type { SpeciesEntry } from "../types";
 import { EXTRA_ANIMAL_SPECIES } from "./animalsExtra";
+import { OTTER_AND_MISSING_BEAR_SPECIES } from "./ottersAndAudit";
 
 const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
   // ======================== FOXES (6) ========================
@@ -1144,6 +1145,7 @@ const CORE_ANIMAL_SPECIES: SpeciesEntry[] = [
 ];
 
 export const ANIMAL_SPECIES: SpeciesEntry[] = [
+  ...OTTER_AND_MISSING_BEAR_SPECIES,
   ...CORE_ANIMAL_SPECIES,
   ...EXTRA_ANIMAL_SPECIES,
 ];

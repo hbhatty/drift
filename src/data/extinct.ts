@@ -1,6 +1,8 @@
 import type { ExtinctSpeciesEntry } from "../types";
+import { OTTER_EXTINCT_SPECIES } from "./ottersAndAudit";
 
 export const EXTINCT_SPECIES: ExtinctSpeciesEntry[] = [
+  ...OTTER_EXTINCT_SPECIES,
   // ======================== FOXES ========================
   {
     id: "ext-tibetan-hyper-fox",

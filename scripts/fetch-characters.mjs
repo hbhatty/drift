@@ -11,6 +11,11 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 // - fandom: [subdomain, pageTitle] (with optional fallbacks array)
 // - wiki: Wikipedia page title
 const CHARACTER_SOURCES = [
+  // OTTERS
+  { id: "pascal-otter", fandom: [["animalcrossing", "Pascal"]] },
+  { id: "oshawott", poke: 501 },
+  { id: "lylla-otter", fandom: [["marvelcinematicuniverse", "Lylla"], ["marvel", "Lylla_(Earth-616)"]] },
+
   // FOXES
   { id: "kurama", fandom: [["naruto", "Kurama"]] },
   { id: "nick-wilde", fandom: [["disney", "Nick_Wilde"], ["zootopia", "Nick_Wilde"]] },
