@@ -25,7 +25,7 @@ import {
   TREE_SPECIES,
 } from "../src/data";
 
-describe("WildBranch dataset integrity", () => {
+describe("Drift dataset integrity", () => {
   it("contains rich animal and tree variations across 20 lineages", () => {
     expect(FAMILIES.length).toBe(20);
     expect(ANIMAL_SPECIES.length).toBeGreaterThanOrEqual(85);

@@ -1,9 +1,9 @@
 {
-  "name": "wildbranch",
+  "name": "drift",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Visual atlas and game exploring animal species and tree variations across countries.",
+  "description": "Interactive visual atlas exploring how animal and tree species spread and adapt across Earth.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

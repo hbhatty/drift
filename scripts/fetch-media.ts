@@ -7,7 +7,7 @@ import type { MediaCredit } from "../src/types";
 const ALL_SPECIES = [...ANIMAL_SPECIES, ...TREE_SPECIES];
 const OUT_DIR = path.resolve("public/images/species");
 const MANIFEST_PATH = path.resolve("src/data/media-manifest.json");
-const USER_AGENT = "WildBranchAtlas/1.0 (educational natural history app; https://example.local)";
+const USER_AGENT = "DriftAtlas/1.0 (educational natural history app; https://example.local)";
 
 function stripHtml(input: string): string {
   return input

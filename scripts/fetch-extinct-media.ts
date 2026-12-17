@@ -4,7 +4,7 @@ import { EXTINCT_SPECIES } from "../src/data/extinct";
 
 const OUT_DIR = path.resolve("public/images/extinct");
 const MANIFEST_PATH = path.resolve("src/data/extinct-media-manifest.json");
-const USER_AGENT = "WildBranchAtlas/1.0 (educational natural history app; https://example.local)";
+const USER_AGENT = "DriftAtlas/1.0 (educational natural history app; https://example.local)";
 
 function stripHtml(input: string): string {
   return input

@@ -1,6 +1,6 @@
 import type { GameMode, JournalProgress } from "../types";
 
-const STORAGE_KEY = "wildbranch_journal_v1";
+const STORAGE_KEY = "drift_journal_v1";
 
 export const DEFAULT_PROGRESS: JournalProgress = {
   discoveredIds: [],

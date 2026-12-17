@@ -128,7 +128,7 @@ async function fetchFandomThumb(subdomain, title) {
     decodeURIComponent(title)
   )}&prop=pageimages&pithumbsize=500&redirects=1&format=json`;
   const res = await fetch(url, {
-    headers: { "User-Agent": "WildBranch/1.0" },
+    headers: { "User-Agent": "Drift/1.0" },
     signal: AbortSignal.timeout(10000),
   });
   if (!res.ok) return null;
@@ -144,7 +144,7 @@ async function fetchFandomSearchThumb(subdomain, query) {
     query
   )}&srlimit=3&format=json`;
   const sRes = await fetch(sUrl, {
-    headers: { "User-Agent": "WildBranch/1.0" },
+    headers: { "User-Agent": "Drift/1.0" },
     signal: AbortSignal.timeout(10000),
   });
   if (!sRes.ok) return null;
@@ -162,7 +162,7 @@ async function fetchCommonsSearchThumb(query) {
     query
   )}&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json`;
   const res = await fetch(url, {
-    headers: { "User-Agent": "WildBranch/1.0" },
+    headers: { "User-Agent": "Drift/1.0" },
     signal: AbortSignal.timeout(10000),
   });
   if (!res.ok) return null;
@@ -197,7 +197,7 @@ async function fetchWikiThumb(title) {
     title
   )}&prop=pageimages&pithumbsize=500&redirects=1&format=json`;
   const res = await fetch(url, {
-    headers: { "User-Agent": "WildBranch/1.0" },
+    headers: { "User-Agent": "Drift/1.0" },
     signal: AbortSignal.timeout(10000),
   });
   if (!res.ok) return null;
@@ -222,7 +222,7 @@ function detectExt(buf) {
 
 async function downloadImage(url, id) {
   const res = await fetch(url, {
-    headers: { "User-Agent": "WildBranch/1.0" },
+    headers: { "User-Agent": "Drift/1.0" },
     signal: AbortSignal.timeout(12000),
   });
   if (!res.ok) return null;
