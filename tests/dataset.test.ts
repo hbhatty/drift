@@ -9,7 +9,6 @@ import {
   ANIMAL_SPECIES,
   BIOMES,
   CHARACTER_MEDIA_MANIFEST,
-  COMPARISON_PRESETS,
   COUNTRIES,
   EVOLUTION_BY_FAMILY_ID,
   EVOLUTION_TIMELINES,
@@ -24,6 +23,7 @@ import {
   SPECIES_BY_ID,
   TREE_SPECIES,
 } from "../src/data";
+import { makeCurve, normalizeIso } from "../src/utils/worldAtlas";
 
 describe("Drift dataset integrity", () => {
   it("contains rich animal and tree variations across 20 lineages", () => {
@@ -98,14 +98,11 @@ describe("Drift dataset integrity", () => {
     }
   });
 
-  it("has valid comparison presets", () => {
-    expect(COMPARISON_PRESETS.length).toBeGreaterThanOrEqual(6);
-    for (const preset of COMPARISON_PRESETS) {
-      expect(preset.speciesIds.length).toBeGreaterThanOrEqual(2);
-      for (const id of preset.speciesIds) {
-        expect(SPECIES_BY_ID[id], `Invalid preset species ${id}`).toBeDefined();
-      }
-    }
+  it("normalizes ISO codes and builds SVG map arcs safely", () => {
+    expect(normalizeIso(4)).toBe("004");
+    expect(normalizeIso("124")).toBe("124");
+    expect(normalizeIso(undefined)).toBe("");
+    expect(makeCurve([0, 100], [200, 100])).toMatch(/^M 0 100 Q 100 \d+(\.\d+)? 200 100$/);
   });
 
   it("has complete clickable anatomy parts covering every family and species", () => {

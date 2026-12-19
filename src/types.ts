@@ -153,22 +153,6 @@ export interface FamilyGroup {
   accentColor: string;
 }
 
-export interface ComparisonPreset {
-  id: string;
-  title: string;
-  subtitle: string;
-  speciesIds: string[];
-}
-
-export type AppView =
-  | "explore"
-  | "parts"
-  | "rankings"
-  | "timeline"
-  | "atlas"
-  | "compare"
-  | "play";
-
 export type EvolutionStageKey =
   | "deep-past"
   | "big-split"
@@ -226,23 +210,6 @@ export interface ExtinctSpeciesEntry {
   powerStats: [number, number, number, number]; // aligned with domain statLabels
   signatureEdge: string;
   wikiTitle: string;
-}
-
-export interface RankedSpeciesCard {
-  id: string;
-  name: string;
-  scientificName: string;
-  domain: Domain;
-  familyId: string;
-  isExtinct: boolean;
-  eraBadge: string;
-  locationLabel: string;
-  sizeLabel: string;
-  imagePath: string | null;
-  imageObjectPosition?: string;
-  power: PowerBreakdown;
-  livingSpecies?: SpeciesEntry;
-  extinctSpecies?: ExtinctSpeciesEntry;
 }
 
 export interface PartVariationNote {

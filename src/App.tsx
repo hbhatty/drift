@@ -1,5 +1,5 @@
 import { Moon, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { ExtinctDetailModal } from "./components/ExtinctDetailModal";
 import { SpeciesDetailModal } from "./components/SpeciesDetailModal";
 import { APP_NAME, APP_TAGLINE } from "./config";
@@ -16,8 +16,11 @@ import {
   recordGameResult,
   saveProgress,
 } from "./utils/storage";
-import { PlayView } from "./views/PlayView";
 import { SpreadExplorerView } from "./views/SpreadExplorerView";
+
+const PlayView = lazy(() =>
+  import("./views/PlayView").then((m) => ({ default: m.PlayView }))
+);
 
 type CleanTab = "explore" | "play";
 
@@ -179,11 +182,19 @@ export function App() {
         )}
 
         {tab === "play" && (
-          <PlayView
-            progress={progress}
-            onFinishGame={handleFinishGame}
-            onSelectSpecies={handleSelectSpecies}
-          />
+          <Suspense
+            fallback={
+              <div className="py-16 text-center text-sm text-[var(--text-muted)]">
+                Loading games...
+              </div>
+            }
+          >
+            <PlayView
+              progress={progress}
+              onFinishGame={handleFinishGame}
+              onSelectSpecies={handleSelectSpecies}
+            />
+          </Suspense>
         )}
       </main>
 
@@ -200,7 +211,6 @@ export function App() {
       <SpeciesDetailModal
         species={selectedSpecies}
         onClose={() => setSelectedSpecies(null)}
-        onSelectSpecies={handleSelectSpecies}
       />
 
       {/* Extinct Specimen Modal */}

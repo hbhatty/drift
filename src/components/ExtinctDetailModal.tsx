@@ -1,8 +1,8 @@
 import { ArrowRight, ExternalLink, X } from "lucide-react";
-import { useEffect } from "react";
 import { FAMILIES_BY_ID, SPECIES_BY_ID, getMediaForSpecies } from "../data";
 import type { ExtinctSpeciesEntry, SpeciesEntry } from "../types";
 import { evaluateExtinctPower, getExtinctMedia } from "../utils/powerRanking";
+import { Modal } from "./Modal";
 import { PopCulturePanel } from "./PopCultureCast";
 
 interface ExtinctDetailModalProps {
@@ -16,15 +16,6 @@ export function ExtinctDetailModal({
   onClose,
   onSelectLivingSpecies,
 }: ExtinctDetailModalProps) {
-  useEffect(() => {
-    if (!extinct) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [extinct, onClose]);
-
   if (!extinct) return null;
 
   const media = getExtinctMedia(extinct.id);
@@ -33,17 +24,12 @@ export function ExtinctDetailModal({
   const closestLiving = SPECIES_BY_ID[extinct.closestLivingId];
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-xs sm:p-6"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${extinct.name} extinct specimen sheet`}
+    <Modal
+      open
+      onClose={onClose}
+      ariaLabel={`${extinct.name} extinct specimen sheet`}
+      panelClassName="rounded-lg"
     >
-      <div
-        className="editorial-modal relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-lg"
-        onClick={(e) => e.stopPropagation()}
-      >
         <div className="relative h-64 w-full overflow-hidden bg-[var(--bg-muted)] sm:h-72">
           {media ? (
             <img
@@ -198,7 +184,6 @@ export function ExtinctDetailModal({
             </button>
           )}
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

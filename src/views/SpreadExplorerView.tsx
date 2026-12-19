@@ -5,11 +5,20 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { AnatomyExplorer } from "../components/AnatomyExplorer";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { PopCultureStrip } from "../components/PopCultureCast";
-import { SpreadTimelineView } from "../components/SpreadTimelineView";
 import { WorldMap } from "../components/WorldMap";
+
+const AnatomyExplorer = lazy(() =>
+  import("../components/AnatomyExplorer").then((m) => ({
+    default: m.AnatomyExplorer,
+  }))
+);
+const SpreadTimelineView = lazy(() =>
+  import("../components/SpreadTimelineView").then((m) => ({
+    default: m.SpreadTimelineView,
+  }))
+);
 import {
   ALL_SPECIES,
   ANATOMY_BY_FAMILY_ID,
@@ -571,12 +580,20 @@ export function SpreadExplorerView({
       {/* ==================== VIEW 2: UNIFIED TIMELINE ==================== */}
       {subMode === "timeline" &&
         (spreadTimeline ? (
-          <SpreadTimelineView
-            timeline={spreadTimeline}
-            extinctRelatives={familyExtinct}
-            onSelectSpecies={onSelectSpecies}
-            onSelectExtinct={onSelectExtinct}
-          />
+          <Suspense
+            fallback={
+              <div className="py-12 text-center text-sm text-[var(--text-muted)]">
+                Loading timeline...
+              </div>
+            }
+          >
+            <SpreadTimelineView
+              timeline={spreadTimeline}
+              extinctRelatives={familyExtinct}
+              onSelectSpecies={onSelectSpecies}
+              onSelectExtinct={onSelectExtinct}
+            />
+          </Suspense>
         ) : fallbackTimeline ? (
           <section className="animate-pop grid gap-6 lg:grid-cols-[1.3fr_1fr]">
             <div className="bubbly-card space-y-5 p-6">
@@ -714,10 +731,18 @@ export function SpreadExplorerView({
       {/* ==================== VIEW 3: ANATOMY ==================== */}
       {subMode === "anatomy" && anatomySpec && (
         <section className="animate-pop">
-          <AnatomyExplorer
-            spec={anatomySpec}
-            onSelectSpecies={onSelectSpecies}
-          />
+          <Suspense
+            fallback={
+              <div className="py-12 text-center text-sm text-[var(--text-muted)]">
+                Loading anatomy explorer...
+              </div>
+            }
+          >
+            <AnatomyExplorer
+              spec={anatomySpec}
+              onSelectSpecies={onSelectSpecies}
+            />
+          </Suspense>
         </section>
       )}
     </div>

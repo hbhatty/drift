@@ -10,17 +10,13 @@ import {
   getMediaForSpecies,
 } from "../data";
 import type { SpeciesEntry } from "../types";
+import { Modal } from "./Modal";
 import { PopCulturePanel } from "./PopCultureCast";
 import { WorldMap } from "./WorldMap";
 
 interface SpeciesDetailModalProps {
   species: SpeciesEntry | null;
-  isCompared?: boolean;
   onClose: () => void;
-  onSelectSpecies: (species: SpeciesEntry) => void;
-  onToggleCompare?: (speciesId: string) => void;
-  onOpenCountryInAtlas?: (isoNumeric: string) => void;
-  onOpenParts?: (familyId: string, partId?: string | null) => void;
 }
 
 export function SpeciesDetailModal({
@@ -33,12 +29,7 @@ export function SpeciesDetailModal({
     if (!species) return;
     const spec = ANATOMY_BY_FAMILY_ID[species.familyId];
     setSelectedPartId(spec?.parts[0]?.id ?? "");
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [species, onClose]);
+  }, [species]);
 
   if (!species) return null;
 
@@ -59,17 +50,7 @@ export function SpeciesDetailModal({
   );
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs sm:p-6"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${species.name} details`}
-    >
-      <div
-        className="editorial-modal relative max-h-[90vh] w-full max-w-3xl overflow-y-auto"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <Modal open onClose={onClose} ariaLabel={`${species.name} details`}>
         {/* Clean Hero Photo */}
         <div className="relative h-64 w-full overflow-hidden bg-[var(--bg-muted)] sm:h-80">
           <img
@@ -360,7 +341,6 @@ export function SpeciesDetailModal({
             />
           </div>
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

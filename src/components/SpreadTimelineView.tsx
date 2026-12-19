@@ -1,4 +1,3 @@
-import { geoGraticule10, geoNaturalEarth1, geoPath } from "d3-geo";
 import {
   ArrowLeft,
   ArrowRight,
@@ -8,9 +7,6 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { feature } from "topojson-client";
-import type { GeometryCollection, Topology } from "topojson-specification";
-import worldAtlasRaw from "world-atlas/countries-110m.json";
 import {
   BIOMES,
   COUNTRIES,
@@ -20,39 +16,15 @@ import {
 import type { LineageSpreadTimeline } from "../data/spreadTimelines";
 import type { ExtinctSpeciesEntry, SpeciesEntry } from "../types";
 import { getExtinctMedia } from "../utils/powerRanking";
-
-interface CountryFeature {
-  type: "Feature";
-  id?: string | number;
-  properties: { name?: string };
-  geometry: any;
-}
-
-const topology = worldAtlasRaw as unknown as Topology<{
-  countries: GeometryCollection<{ name: string }>;
-}>;
-
-const ALL_COUNTRY_FEATURES = (
-  feature(topology, topology.objects.countries) as unknown as {
-    features: CountryFeature[];
-  }
-).features;
+import {
+  ALL_COUNTRY_FEATURES,
+  createAtlasProjection,
+  makeCurve,
+  normalizeIso,
+} from "../utils/worldAtlas";
 
 const MAP_WIDTH = 960;
 const MAP_HEIGHT = 445;
-
-function normalizeIso(id: string | number | undefined): string {
-  if (id === undefined || id === null) return "";
-  return String(id).padStart(3, "0");
-}
-
-function makeCurve(p1: [number, number], p2: [number, number]): string {
-  const midX = (p1[0] + p2[0]) / 2;
-  const dist = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
-  const lift = Math.min(76, dist * 0.22);
-  const midY = (p1[1] + p2[1]) / 2 - lift;
-  return `M ${p1[0]} ${p1[1]} Q ${midX} ${midY} ${p2[0]} ${p2[1]}`;
-}
 
 interface SpreadTimelineViewProps {
   timeline: LineageSpreadTimeline;
@@ -108,16 +80,9 @@ export function SpreadTimelineView({
     return () => window.removeEventListener("keydown", onKey);
   }, [totalSteps]);
 
-  const projection = useMemo(() => {
-    return geoNaturalEarth1()
-      .scale(172)
-      .translate([MAP_WIDTH / 2, MAP_HEIGHT / 2 + 16]);
-  }, []);
-
-  const pathGenerator = useMemo(() => geoPath(projection), [projection]);
-  const graticulePath = useMemo(
-    () => pathGenerator(geoGraticule10()) ?? "",
-    [pathGenerator]
+  const { projection, pathGenerator, graticulePath } = useMemo(
+    () => createAtlasProjection(MAP_WIDTH, MAP_HEIGHT, 172, 16),
+    []
   );
 
   const projectedOrigin = useMemo(() => {
